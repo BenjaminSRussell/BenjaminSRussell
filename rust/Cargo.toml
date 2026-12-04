@@ -1,0 +1,10 @@
+[package]
+name = "readme-render"
+version = "0.1.0"
+edition = "2021"
+description = "Rust port of the inline-figure and marker-block engine in scripts/render_readme.py"
+publish = false
+
+[dependencies]
+regex = "1"
+serde_json = "1"
