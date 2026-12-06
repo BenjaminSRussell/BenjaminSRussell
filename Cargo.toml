@@ -1,0 +1,29 @@
+[package]
+name = "bsr"
+version = "0.1.0"
+edition = "2024"
+description = "BenjaminSRussell profile README generator and chart tooling (Rust port of scripts/)"
+license = "MIT"
+publish = false
+
+[lib]
+name = "bsr"
+path = "src/lib.rs"
+
+[[bin]]
+name = "bsr"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+regex = "1"
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
+similar = "2"
+toml = { version = "0.8", features = ["preserve_order"] }
+
+[profile.release]
+lto = true
+codegen-units = 1
+
+[dev-dependencies]
+sha2 = "0.10"
