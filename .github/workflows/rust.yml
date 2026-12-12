@@ -1,0 +1,46 @@
+name: rust
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  bsr:
+    name: bsr (README generator)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Format
+        run: cargo fmt --all --check
+
+      - name: Lint
+        run: cargo clippy --all-targets -- -D warnings
+
+      - name: Test (unit, parity against the committed Python golden, CLI end-to-end)
+        run: cargo test --all-targets
+
+      - name: Build release binary
+        run: cargo build --release
+
+      - name: CLI on the committed inputs (check must pass; stdout must be the README)
+        run: |
+          ./target/release/bsr --root . readme --check
+          ./target/release/bsr --root . readme --stdout > "$RUNNER_TEMP/readme-stdout.md"
+          cmp README.md "$RUNNER_TEMP/readme-stdout.md"
+
+      - name: Audit dependencies
+        run: |
+          cargo install cargo-audit --locked
+          cargo audit
