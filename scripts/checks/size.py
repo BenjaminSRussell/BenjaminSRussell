@@ -6,6 +6,8 @@ Per-sheet targets (hero 170/60 …) are warnings."""
 from __future__ import annotations
 
 import gzip
+
+import pathutil
 import hashlib
 import os
 import re
@@ -67,5 +69,5 @@ def check(ctx) -> list[Finding]:
             if report.get("stats_sha") and report["stats_sha"] != sha:
                 out.append(fail("REPORT-STATS", "report.stats_sha is not the sha256 of assets/stats.json: rebuild"))
         except OSError:
-            out.append(error("REPORT-STATS", f"cannot read {os.path.relpath(ctx.stats_path, ctx.root)}"))
+            out.append(error("REPORT-STATS", f"cannot read {pathutil.display_path(ctx.stats_path, ctx.root)}"))
     return out

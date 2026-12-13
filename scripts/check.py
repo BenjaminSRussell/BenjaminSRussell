@@ -33,6 +33,8 @@ import os
 import pkgutil
 import re
 import sys
+
+import pathutil
 import time
 import tomllib
 import traceback
@@ -283,7 +285,7 @@ def main(ci: bool = False, release: bool = False, dev: bool = False, only: list[
     ctx = make_ctx(root, only_sheets or None, ci=ci, release=release, dev=dev, out_dir=out_dir, report_path=report_path)
     findings: list[Finding] = []
     if not ctx.svgs:
-        findings.append(error("NO-SHEETS", f"no SVGs under {os.path.relpath(ctx.out_dir, root)}; run build_assets.py first"))
+        findings.append(error("NO-SHEETS", f"no SVGs under {pathutil.display_path(ctx.out_dir, root)}; run build_assets.py first"))
     if ctx.report is None:
         findings.append(error("NO-REPORT", "assets/build-report.json missing or unreadable"))
     ran: list[tuple[str, str, int, float]] = []

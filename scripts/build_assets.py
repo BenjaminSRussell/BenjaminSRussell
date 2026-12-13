@@ -36,6 +36,8 @@ import json
 import os
 import re
 import sys
+
+import pathutil
 import tomllib
 from dataclasses import dataclass, field
 from typing import Any, Callable
@@ -271,7 +273,7 @@ def bounds_problems(ctx: Ctx, w: int, h: int) -> list[str]:
 
 def _rel(path: str) -> str:
     """Repo-relative when inside the repo, absolute otherwise (never a ../../ trail)."""
-    rel = os.path.relpath(os.path.abspath(path), ROOT)
+    rel = pathutil.display_path(os.path.abspath(path), ROOT)
     return os.path.abspath(path) if rel.startswith("..") else rel
 
 
@@ -437,7 +439,7 @@ def main(editions: list[str] | None = None, no_sounding: bool = False, heartbeat
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1
     report = {"built": built_stamp(data), "release": E.RELEASE, "stats_sha": stats_sha,
-              "stats": os.path.relpath(stats_path, ROOT), "no_sounding": no_sounding,
+              "stats": pathutil.display_path(stats_path, ROOT), "no_sounding": no_sounding,
               "motion_enabled": not force_still, "poem": [], "sheets": {}, "problems": problems}
     poem: dict[str, str] = {}
     for name in names:
