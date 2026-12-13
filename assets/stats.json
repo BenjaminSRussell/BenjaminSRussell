@@ -1,13 +1,13 @@
 {
  "schema": 2,
- "updated_at": "2026-12-13T17:26:41Z",
+ "updated_at": "2026-12-13T21:41:45Z",
  "taken": "2026-12-13",
- "run_id": "49140378183",
+ "run_id": "49167543322",
  "provenance": {
   "mode": "live",
   "failed_at": null,
   "soundings_taken": {
-   "taken": 2,
+   "taken": 3,
    "of": 150
   },
   "instruments": {
@@ -17,14 +17,14 @@
    "pypi": "live",
    "releases": "live"
   },
-  "graphql_at": "2026-12-13T17:26:42Z"
+  "graphql_at": "2026-12-13T21:41:48Z"
  },
  "login": "BenjaminSRussell",
  "account_since": "2024-10-08",
  "repo_count": 22,
- "followers": 51,
+ "followers": 49,
  "stars": 4,
- "calendar_total": 2612,
+ "calendar_total": 2674,
  "calendar_weeks": [
   {
    "start": "2025-12-15",
@@ -232,26 +232,26 @@
   },
   {
    "start": "2026-12-06",
-   "n": 596
+   "n": 636
   },
   {
    "start": "2026-12-13",
-   "n": 158
+   "n": 187
   }
  ],
  "calendar": {
   "from": "2025-12-15",
   "to": "2026-12-13",
-  "commits": 2246,
+  "commits": 2308,
   "issues": 4114,
-  "pull_requests": 2100,
+  "pull_requests": 2107,
   "reviews": 25,
   "restricted": 0,
-  "all": 8492,
+  "all": 8561,
   "commits_by_repo": {
+   "game_engine": 607,
    "Data_science_dev": 573,
-   "game_engine": 549,
-   "Scrapy": 439,
+   "Scrapy": 443,
    "BenjaminSRussell": 184,
    "cozy-game": 107,
    "ideal-url-organizer": 60,
@@ -277,18 +277,18 @@
  "languages": [
   {
    "name": "C",
-   "share": 0.4622,
+   "share": 0.4621,
    "bytes": 29112339
   },
   {
    "name": "JavaScript",
-   "share": 0.1249,
-   "bytes": 7867151
+   "share": 0.1248,
+   "bytes": 7864667
   },
   {
    "name": "Python",
-   "share": 0.1218,
-   "bytes": 7673034
+   "share": 0.1219,
+   "bytes": 7677401
   },
   {
    "name": "Swift",
@@ -297,13 +297,13 @@
   },
   {
    "name": "Rust",
-   "share": 0.0949,
-   "bytes": 5978237
+   "share": 0.0952,
+   "bytes": 5997715
   },
   {
    "name": "Other",
    "share": 0.0899,
-   "bytes": 5660499
+   "bytes": 5663534
   }
  ],
  "repos": [
@@ -651,22 +651,22 @@
    "name": "Scrapy",
    "aliases": [],
    "slot": null,
-   "commits": 712,
-   "merges": 128,
+   "commits": 716,
+   "merges": 129,
    "coauthored": {
-    "count": 409,
-    "share": 0.574,
-    "agent": 158,
+    "count": 412,
+    "share": 0.575,
+    "agent": 161,
     "names": {
      "Claude Haiku 5.5": 114,
      "Claude Sonnet 5": 28,
-     "Claude Opus 5.5": 10,
+     "Claude Opus 5.5": 13,
      "Claude Sonnet 5.5": 4,
      "Claude": 2,
      "dependabot[bot]": 1
     }
    },
-   "all_hands": 793,
+   "all_hands": 797,
    "others": [
     {
      "name": "google-labs-jules[bot]",
@@ -780,7 +780,7 @@
     0,
     0,
     82,
-    73
+    77
    ],
    "week_days": [
     0,
@@ -1030,7 +1030,7 @@
     {
      "d": "2026-12-09",
      "h": 20,
-     "n": 15
+     "n": 17
     },
     {
      "d": "2026-12-11",
@@ -1045,12 +1045,12 @@
     {
      "d": "2026-12-13",
      "h": 10,
-     "n": 15
+     "n": 17
     }
    ],
    "tz_offsets": {
     "-0400": 556,
-    "-0500": 156
+    "-0500": 160
    },
    "active": true,
    "dormant": false,
@@ -1067,8 +1067,8 @@
      "author": "Benjamin Russell"
     }
    ],
-   "tests": 568,
-   "test_functions": 3311,
+   "tests": 569,
+   "test_functions": 3320,
    "workflows": 15,
    "manifest": {
     "files": [
@@ -1116,9 +1116,9 @@
     ]
    },
    "lines": {
-    "Python": 125204,
+    "Python": 125494,
     "JavaScript": 14680,
-    "Rust": 12874,
+    "Rust": 13097,
     "HTML": 5218,
     "Shell": 3934,
     "CSS": 311,
@@ -1126,13 +1126,13 @@
    },
    "stale_branch_count": 1,
    "ci": {
-    "workflow": "CI/CD Pipeline",
-    "conclusion": "failure",
+    "workflow": "CI Markdown Links",
+    "conclusion": "success",
     "date": "2026-12-13",
-    "url": "https://github.com/BenjaminSRussell/Scrapy/actions/runs/49134946634",
+    "url": "https://github.com/BenjaminSRussell/Scrapy/actions/runs/49167306128",
     "recent": [
-     "failure",
-     "failure",
+     "success",
+     "success",
      "failure",
      "failure",
      "failure"
@@ -1153,20 +1153,20 @@
    "name": "game_engine",
    "aliases": [],
    "slot": null,
-   "commits": 548,
-   "merges": 88,
+   "commits": 608,
+   "merges": 109,
    "coauthored": {
-    "count": 34,
-    "share": 0.062,
-    "agent": 12,
+    "count": 72,
+    "share": 0.118,
+    "agent": 50,
     "names": {
+     "Claude Haiku 5.5": 41,
      "Claude Haiku 4.5": 5,
-     "Claude Haiku 5.5": 4,
-     "Claude Opus 5.5": 2,
+     "Claude Opus 5.5": 3,
      "Claude Sonnet 5.5": 1
     }
    },
-   "all_hands": 644,
+   "all_hands": 704,
    "others": [
     {
      "name": "google-labs-jules[bot]",
@@ -1181,7 +1181,7 @@
    ],
    "first": "2026-01-04",
    "last": "2026-12-13",
-   "commit_days": 15,
+   "commit_days": 16,
    "months_active": 4,
    "hours": [
     1,
@@ -1194,16 +1194,16 @@
     0,
     3,
     1,
-    1,
+    0,
     1,
     1,
     0,
     1,
     0,
+    2,
     1,
     1,
     1,
-    0,
     1,
     1,
     0,
@@ -1211,7 +1211,7 @@
    ],
    "weekdays": [
     3,
-    3,
+    4,
     3,
     1,
     1,
@@ -1270,7 +1270,7 @@
     0,
     0,
     3,
-    5
+    65
    ],
    "week_days": [
     0,
@@ -1324,7 +1324,7 @@
     0,
     0,
     2,
-    2
+    3
    ],
    "days": [
     {
@@ -1393,21 +1393,26 @@
      "n": 2
     },
     {
+     "d": "2026-12-08",
+     "h": 19,
+     "n": 39
+    },
+    {
      "d": "2026-12-12",
      "h": 11,
      "n": 1
     },
     {
      "d": "2026-12-13",
-     "h": 10,
-     "n": 4
+     "h": 16,
+     "n": 25
     }
    ],
    "tz_offsets": {
-    "-0500": 520,
+    "-0500": 580,
     "-0400": 28
    },
-   "active": false,
+   "active": true,
    "dormant": false,
    "archived": false,
    "stale": false,
@@ -1426,7 +1431,7 @@
     "deps": []
    },
    "lines": {
-    "C": 180100,
+    "C": 181485,
     "Swift": 87485,
     "GLSL": 4528,
     "Python": 4478,
@@ -1440,10 +1445,10 @@
    "months": {
     "2026-01": 8,
     "2026-10": 2,
-    "2026-12": 1
+    "2026-12": 2
    },
    "first_ns": "2026-01-04",
-   "last_ns": "2026-12-02",
+   "last_ns": "2026-12-08",
    "main_language": "C"
   },
   {
@@ -1461,15 +1466,15 @@
      "Claude Opus 5.5": 1
     }
    },
-   "all_hands": 194,
+   "all_hands": 195,
    "others": [
     {
-     "name": "Claude",
-     "commits": 1,
+     "name": "github-actions[bot]",
+     "commits": 2,
      "bot": true
     },
     {
-     "name": "github-actions[bot]",
+     "name": "Claude",
      "commits": 1,
      "bot": true
     }
@@ -2119,13 +2124,13 @@
     "workflow": "CI",
     "conclusion": "success",
     "date": "2026-12-13",
-    "url": "https://github.com/BenjaminSRussell/Rust-sitemap/actions/runs/49135799910",
+    "url": "https://github.com/BenjaminSRussell/Rust-sitemap/actions/runs/49140350287",
     "recent": [
      "success",
      "success",
      "success",
      "success",
-     "failure"
+     "success"
     ]
    },
    "months": {
@@ -7580,16 +7585,16 @@
    "first": null
   }
  ],
- "commits": 3035,
- "merges": 638,
+ "commits": 3099,
+ "merges": 660,
  "coauthored_total": {
-  "count": 1221,
-  "share": 0.402,
-  "agent": 542,
-  "agent_share": 0.179,
+  "count": 1262,
+  "share": 0.407,
+  "agent": 583,
+  "agent_share": 0.188,
   "names": {
-   "Claude Haiku 5.5": 331,
-   "Claude Opus 5.5": 75,
+   "Claude Haiku 5.5": 368,
+   "Claude Opus 5.5": 79,
    "Claude Sonnet 5.5": 72,
    "Claude Sonnet 5": 45,
    "Claude Fable 5": 10,
@@ -7607,10 +7612,10 @@
   },
   "automation": {
    "dependabot[bot]": 9,
-   "github-actions[bot]": 2
+   "github-actions[bot]": 3
   }
  },
- "all_hands": 3370,
+ "all_hands": 3435,
  "first_commit": "2025-09-25",
  "days_surveyed": 444,
  "hours": [
@@ -7624,16 +7629,16 @@
   4,
   6,
   4,
-  19,
+  18,
   15,
   23,
   16,
   25,
   13,
-  15,
+  16,
   14,
   18,
-  12,
+  13,
   18,
   12,
   10,
@@ -7641,7 +7646,7 @@
  ],
  "weekdays": [
   33,
-  23,
+  24,
   43,
   29,
   39,
@@ -7651,7 +7656,7 @@
  "hours_basis": "author-local commit-days",
  "tz_offsets": {
   "-0400": 1668,
-  "-0500": 1367
+  "-0500": 1431
  },
  "variation": {
   "hour": 20,
@@ -7659,7 +7664,7 @@
   "prior_hour": 14,
   "annual_change": 6,
   "basis_days": [
-   170,
+   171,
    81
   ],
   "min_basis_days": 60
@@ -8120,11 +8125,11 @@
   },
   {
    "start": "2026-12-07",
-   "n": 419,
+   "n": 483,
    "days": 6,
-   "sweep": 249,
+   "sweep": 272,
    "repos": {
-    "Scrapy": 73,
+    "Scrapy": 77,
     "Data-visualizer": 9,
     "Rust-sitemap": 10,
     "Wheel": 1,
@@ -8139,7 +8144,7 @@
     "rust_llm_logger": 7,
     "BenjaminSRussell": 6,
     "Data_science_dev": 213,
-    "game_engine": 5,
+    "game_engine": 65,
     "cozy-game": 6,
     "2d-swift-widgets": 9,
     "excel-and-vba": 5
@@ -8362,9 +8367,9 @@
  ],
  "sweep_threshold": 5,
  "calendar_check": {
-  "clone": 2688,
-  "calendar": 2231,
-  "disagreement": 0.205,
+  "clone": 2752,
+  "calendar": 2293,
+  "disagreement": 0.2,
   "from": "2025-12-15",
   "to": "2026-12-13",
   "basis": "commits by the account on the default branch of the surveyed public repositories, 52 weeks: clones vs GitHub contributionsCollection"

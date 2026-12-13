@@ -49,7 +49,7 @@ rustmapper export-sitemap --data-dir ./data \
 **[Scrapy](https://github.com/BenjaminSRussell/Scrapy)** is a multi-stage crawl platform built on the Scrapy framework.
 
 <!-- facts:Scrapy:start -->
-*Built on deltalake, redis, psycopg2, prometheus-client, datasketch · 3,311 tests · CI failed 13 Dec 2026 · 125k lines of Python · last commit 11 Dec 2026*
+*Built on deltalake, redis, psycopg2, prometheus-client, datasketch · 3,320 tests · CI passed 13 Dec 2026 · 125k lines of Python · last commit 11 Dec 2026*
 <!-- facts:Scrapy:end -->
 
 - A scout spider goes first; analysis and summarization workers follow, each its own stage.
@@ -98,7 +98,7 @@ Found a mistake? [Open an issue](https://github.com/BenjaminSRussell/BenjaminSRu
 
 <a name="data"></a>
 <!-- survey:start -->
-<sub>Measured 13 Dec 2026 from clones of 22 public repositories, my commits on their default branches; bulk-edit days (9–10 Nov 2025, 1, 7 and 13 Oct 2026, 30 Nov 2026, 4–5 and 12–13 Dec 2026, when one change touched most repositories) are left out of the chart · 18 % of my commits carry an AI co-author trailer; 324 more were written by coding agents (Claude, jules) and are not counted as mine · regenerated weekly.</sub>
+<sub>Measured 13 Dec 2026 from clones of 22 public repositories, my commits on their default branches; bulk-edit days (9–10 Nov 2025, 1, 7 and 13 Oct 2026, 30 Nov 2026, 4–5 and 12–13 Dec 2026, when one change touched most repositories) are left out of the chart · 19 % of my commits carry an AI co-author trailer; 324 more were written by coding agents (Claude, jules) and are not counted as mine · regenerated weekly.</sub>
 <!-- survey:end -->
 
 <!-- license:start -->
