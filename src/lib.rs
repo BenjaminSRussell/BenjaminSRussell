@@ -1,7 +1,18 @@
 //! `bsr`: the BenjaminSRussell profile's README generator and chart tooling, ported from `scripts/` (Python).
 
 pub mod alts;
+pub mod build_assets;
+pub mod chartlib;
 pub mod date;
+pub mod edition;
+pub mod font;
+pub mod hero;
 pub mod logsim;
+pub mod pyfmt;
+pub mod pyjson;
+pub mod pyrand;
 pub mod pyv;
 pub mod readme;
+pub mod timeline;
+pub mod tokens;
+pub mod typeset;
