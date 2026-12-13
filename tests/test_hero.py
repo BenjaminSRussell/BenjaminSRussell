@@ -29,6 +29,8 @@ import tokens  # noqa: E402
 from sheets import hero  # noqa: E402
 
 STATS = os.path.join(ROOT, "assets", "stats.json")
+# Pinned copy of the stats the hero assertions were written against (commit e9b111a); see tests/fixtures.
+FIXTURE_STATS = os.path.join(ROOT, "tests", "fixtures", "stats.json")
 CFG = os.path.join(ROOT, "chart.toml")
 LIVE = os.environ.get("HERO_LIVE_STATS",
                       "/tmp/claude-0/-home-user-BenjaminSRussell/707a62e9-865e-57a2-81be-b65fd4820b14/scratchpad/v92/live-stats.json")
@@ -72,12 +74,12 @@ class HeroBuild(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.tmp = tempfile.mkdtemp(prefix="hero-test-")
-        cls.problems, cls.report, cls.out = _build(cls.tmp, "v9")
+        cls.problems, cls.report, cls.out = _build(cls.tmp, "v9", stats=FIXTURE_STATS)
         cls.svg = {}
         for name in ALL:
             with open(os.path.join(cls.out, f"hero-{name}.svg"), encoding="utf-8") as fh:
                 cls.svg[name] = fh.read()
-        with open(STATS, encoding="utf-8") as fh:
+        with open(FIXTURE_STATS, encoding="utf-8") as fh:
             cls.stats = json.load(fh)
         with open(CFG, "rb") as fh:
             cls.cfg = tomllib.load(fh)
@@ -113,7 +115,7 @@ class HeroBuild(unittest.TestCase):
 
     def test_builds_clean_and_deterministic(self):
         self.assertEqual(self.problems, 0, self.report["problems"])
-        n, _rep, again = _build(self.tmp, "again", editions=["day", "phone-night"])
+        n, _rep, again = _build(self.tmp, "again", stats=FIXTURE_STATS, editions=["day", "phone-night"])
         self.assertEqual(n, 0)
         for name in ("day", "phone-night"):
             with open(os.path.join(again, f"hero-{name}.svg"), encoding="utf-8") as fh:
@@ -159,7 +161,7 @@ class HeroBuild(unittest.TestCase):
         p = os.path.join(self.tmp, "cfg7.toml")
         with open(p, "w", encoding="utf-8") as fh:
             fh.write(re.sub(r"(?m)^named_min = \d+", "named_min = 7", text))
-        n, rep, _out = _build(self.tmp, "nm7", cfg_path=p, editions=["day"])
+        n, rep, _out = _build(self.tmp, "nm7", stats=FIXTURE_STATS, cfg_path=p, editions=["day"])
         self.assertEqual(n, 0)
         rows = rep["sheets"]["hero-day"]["hero"]["rows"]
         named = [r["name"] for r in rows if not r["more"]]
