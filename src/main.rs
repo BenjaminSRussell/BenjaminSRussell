@@ -1,4 +1,7 @@
+use bsr::build_assets;
+use bsr::pyfmt::Num;
 use bsr::readme::{self, Env};
+use bsr::typeset::{Opts, Typeset};
 use clap::{Parser, Subcommand};
 use similar::TextDiff;
 use std::path::{Path, PathBuf};
@@ -38,6 +41,65 @@ enum Cmd {
         #[arg(long)]
         no_sheet_alts: bool,
     },
+    /// Build the chart sheets (the hero, every edition) and the build report, as scripts/build_assets.py
+    Charts {
+        /// Sheet names (default: the hero)
+        names: Vec<String>,
+        /// Comma-separated sheet names
+        #[arg(long)]
+        sheets: Option<String>,
+        /// Comma-separated edition names (default: every edition)
+        #[arg(long)]
+        editions: Option<String>,
+        /// Output folder (default assets/v9)
+        #[arg(long)]
+        out: Option<PathBuf>,
+        /// Build report path (default assets/build-report.json)
+        #[arg(long)]
+        report: Option<PathBuf>,
+        #[arg(long)]
+        cfg: Option<PathBuf>,
+        #[arg(long)]
+        stats: Option<PathBuf>,
+        /// Draw from cache (marks the report and stats as cache-failed)
+        #[arg(long)]
+        no_sounding: bool,
+        /// Type the heartbeat line on the log (default; accepted for parity, the hero has no log)
+        #[arg(long, conflicts_with = "no_heartbeat")]
+        heartbeat: bool,
+        #[arg(long)]
+        no_heartbeat: bool,
+        /// Print sheets and editions, build nothing
+        #[arg(long)]
+        list: bool,
+        #[arg(short, long)]
+        quiet: bool,
+    },
+    /// Set a line of text as outlines (scripts/typeset.py): prints the glyph defs and the run, or its width
+    Typeset {
+        text: String,
+        /// Type role (display, label, ...)
+        #[arg(long, default_value = "label")]
+        role: String,
+        #[arg(long, default_value = "desk")]
+        scale: String,
+        #[arg(long, default_value = "day")]
+        edition: String,
+        #[arg(long, default_value_t = 0.0)]
+        x: f64,
+        #[arg(long, default_value_t = 0.0)]
+        y: f64,
+        #[arg(long)]
+        size: Option<f64>,
+        #[arg(long)]
+        tracking: Option<f64>,
+        /// start, middle or end
+        #[arg(long, default_value = "start")]
+        anchor: String,
+        /// Print only the advance width
+        #[arg(long)]
+        width: bool,
+    },
 }
 
 struct ReadmeArgs {
@@ -74,7 +136,128 @@ fn main() -> ExitCode {
             };
             run_readme(&root, &args)
         }
+        Cmd::Charts {
+            names,
+            sheets,
+            editions,
+            out,
+            report,
+            cfg,
+            stats,
+            no_sounding,
+            heartbeat: _,
+            no_heartbeat: _,
+            list,
+            quiet,
+        } => {
+            if list {
+                let on_request: Vec<&str> = build_assets::ALL_SHEETS
+                    .iter()
+                    .filter(|n| !build_assets::SHEETS.contains(n))
+                    .copied()
+                    .collect();
+                println!(
+                    "sheets: {} · on request: {}",
+                    build_assets::SHEETS.join(" "),
+                    on_request.join(" ")
+                );
+                let eds: Vec<&str> = bsr::edition::EDITIONS.iter().map(|e| e.name).collect();
+                println!("editions: {}", eds.join(" "));
+                return ExitCode::SUCCESS;
+            }
+            let root = cli.root;
+            let mut sheet_list = split(sheets.as_deref()).unwrap_or_default();
+            sheet_list.extend(names);
+            let args = build_assets::Args {
+                editions: split(editions.as_deref()),
+                no_sounding,
+                sheets: if sheet_list.is_empty() {
+                    None
+                } else {
+                    Some(sheet_list)
+                },
+                out: out.unwrap_or_else(|| root.join("assets").join("v9")),
+                report: report.unwrap_or_else(|| root.join("assets").join("build-report.json")),
+                cfg: cfg.unwrap_or_else(|| root.join("chart.toml")),
+                stats: stats.unwrap_or_else(|| root.join("assets").join("stats.json")),
+                quiet,
+            };
+            match build_assets::run(&root, &args) {
+                Ok(0) => ExitCode::SUCCESS,
+                Ok(_) => ExitCode::from(1),
+                Err(e) => {
+                    eprintln!("error: {e}");
+                    ExitCode::from(1)
+                }
+            }
+        }
+        Cmd::Typeset {
+            text,
+            role,
+            scale,
+            edition,
+            x,
+            y,
+            size,
+            tracking,
+            anchor,
+            width,
+        } => {
+            let mut k = Typeset::new(&cli.root);
+            k.begin_asset("typeset", "");
+            let o = Opts {
+                edition: edition.as_str(),
+                scale: Some(scale.as_str()),
+                size: size.map(num),
+                tracking,
+                anchor: Some(anchor.as_str()),
+                ..Default::default()
+            };
+            if width {
+                return match k.text_width(&text, &role, &o) {
+                    Ok(w) => {
+                        println!("{}", bsr::pyv::float_repr(w));
+                        ExitCode::SUCCESS
+                    }
+                    Err(e) => {
+                        eprintln!("error: {e}");
+                        ExitCode::from(1)
+                    }
+                };
+            }
+            match k.text(&text, num(x), num(y), &role, &o) {
+                Ok(run) => {
+                    println!("<defs>{}</defs>", k.glyph_defs());
+                    println!("{run}");
+                    ExitCode::SUCCESS
+                }
+                Err(e) => {
+                    eprintln!("error: {e}");
+                    ExitCode::from(1)
+                }
+            }
+        }
     }
+}
+
+/// A command-line number as Python would hold it: whole numbers as int.
+fn num(v: f64) -> Num {
+    if v == v.trunc() && v.abs() < 1e15 {
+        Num::I(v as i64)
+    } else {
+        Num::F(v)
+    }
+}
+
+/// `_split`: comma- or space-separated names.
+fn split(s: Option<&str>) -> Option<Vec<String>> {
+    let s = s?;
+    let v: Vec<String> = s
+        .split(|c: char| c == ',' || c.is_whitespace())
+        .filter(|p| !p.is_empty())
+        .map(str::to_string)
+        .collect();
+    if s.is_empty() { None } else { Some(v) }
 }
 
 /// Python reads text with universal newlines (CRLF and lone CR become LF); the file keeps its own style on write.
