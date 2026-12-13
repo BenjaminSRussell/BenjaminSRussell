@@ -56,8 +56,9 @@ pub(crate) fn node(args: &[String], cwd: &Path) -> Result<(i32, String, String),
         .map_err(|e| format!("FileNotFoundError: {e}"))?;
     Ok((
         o.status.code().unwrap_or(-1),
-        String::from_utf8_lossy(&o.stdout).into_owned(),
-        String::from_utf8_lossy(&o.stderr).into_owned(),
+        // text=True: universal newlines
+        super::universal_newlines(&String::from_utf8_lossy(&o.stdout)),
+        super::universal_newlines(&String::from_utf8_lossy(&o.stderr)),
     ))
 }
 
