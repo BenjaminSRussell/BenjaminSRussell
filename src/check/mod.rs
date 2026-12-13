@@ -25,6 +25,7 @@ pub mod log;
 pub mod motion;
 pub mod perf;
 pub mod position;
+mod pytext;
 pub mod readme;
 pub mod size;
 pub mod strings;
