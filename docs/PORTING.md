@@ -27,7 +27,9 @@ bsr charts --no-sounding --heartbeat   # was: python3 scripts/build_assets.py --
 
 `tests/golden/gen_charts_golden.py` runs the Python build on `tests/fixtures/stats.json` and writes the goldens to
 `tests/golden/charts/`; `cargo test` checks every SVG (by Python's own sha256 and by text) and the report byte for byte.
-The report's two path fields (`svg`, `stats`) come from `os.path.relpath`, which uses the OS separator; Rust does the
+The test and the generator copy the fixture and chart.toml with LF line ends, as the workflow's Linux checkout
+has them: a Windows checkout (core.autocrlf) carries CRLF, which changes the stats' sha256 the sheets print. The
+goldens made this way by Python on Windows and on Linux are byte-identical. The report's two path fields (`svg`, `stats`) come from `os.path.relpath`, which uses the OS separator; Rust does the
 same, and the goldens store them with `/` so the test runs on any OS.
 
 `tests/golden/charts_parity.sh <bsr binary>` runs Python and Rust side by side on 15 input sets: the fixture
