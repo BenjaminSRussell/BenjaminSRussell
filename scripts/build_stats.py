@@ -24,6 +24,8 @@ import os
 import re
 import subprocess
 import sys
+
+import pathutil
 import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -81,7 +83,7 @@ def soundings_taken(path: str = STATS_PATH, days: int = SOUNDING_WINDOW_DAYS) ->
         return None
     try:
         out = subprocess.run(["git", "-C", ROOT, "log", f"--since={days} days ago", "--format=%cs", "--",
-                              os.path.relpath(path, ROOT)], capture_output=True, text=True, timeout=30)
+                              pathutil.display_path(path, ROOT)], capture_output=True, text=True, timeout=30)
     except (OSError, subprocess.TimeoutExpired):
         return None
     if out.returncode != 0:

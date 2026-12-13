@@ -22,6 +22,8 @@ import os
 import shutil
 import subprocess
 import sys
+
+import pathutil
 import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -55,7 +57,7 @@ def collect(root: str = ROOT, report_path: str = REPORT, social_dir: str = SOCIA
         src = rel if os.path.isabs(rel) else os.path.join(root, rel)
         if not os.path.isfile(src):
             raise PublishError(f"report names {rel}, which is not on disk")
-        dst = os.path.relpath(src, root) if not os.path.isabs(rel) else os.path.join("assets", "v9", os.path.basename(src))
+        dst = pathutil.display_path(src, root) if not os.path.isabs(rel) else os.path.join("assets", "v9", os.path.basename(src))
         files.append((src, dst.replace(os.sep, "/")))
     if not files:
         raise PublishError("the build report names no sheets")

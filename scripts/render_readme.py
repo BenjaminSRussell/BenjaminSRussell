@@ -25,6 +25,8 @@ import difflib
 import os
 import re
 import sys
+
+import pathutil
 import tomllib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -640,7 +642,7 @@ def cli(argv: list[str] | None = None) -> int:
         return 1
     with open(a.readme, "w", encoding="utf-8") as fh:
         fh.write(after)
-    print(f"wrote {os.path.relpath(a.readme, ROOT)}")
+    print(f"wrote {pathutil.display_path(a.readme, ROOT)}")
     return 0
 
 
