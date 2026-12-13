@@ -3,6 +3,7 @@
 pub mod alts;
 pub mod build_assets;
 pub mod chartlib;
+pub mod check;
 pub mod date;
 pub mod edition;
 pub mod font;
