@@ -25,6 +25,7 @@ pub mod log;
 pub mod motion;
 pub mod perf;
 pub mod position;
+mod pytext;
 pub mod readme;
 pub mod size;
 pub mod strings;
@@ -255,10 +256,10 @@ pub fn make_ctx(
         names.sort();
         for fname in names {
             if let Some(stem) = fname.strip_suffix(".svg") {
-                if let Some(only) = only_sheets {
-                    if !only.iter().any(|s| s == Ctx::sheet_of(stem)) {
-                        continue;
-                    }
+                if let Some(only) = only_sheets
+                    && !only.iter().any(|s| s == Ctx::sheet_of(stem))
+                {
+                    continue;
                 }
                 svgs.push((stem.to_string(), out_dir.join(&fname)));
             }
