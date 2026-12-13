@@ -24,6 +24,9 @@ import render_readme  # noqa: E402
 
 CFG = os.path.join(ROOT, "chart.toml")
 STATS = os.path.join(ROOT, "assets", "stats.json")
+# Pinned copy of the stats the README assertions were written against (commit e9b111a). The live file
+# is rewritten by the weekly job, so assertions on its values break every week.
+FIXTURE_STATS = os.path.join(ROOT, "tests", "fixtures", "stats.json")
 
 
 class BuildAssets(unittest.TestCase):
@@ -194,7 +197,7 @@ class Gate(unittest.TestCase):
 
 class Readme(unittest.TestCase):
     def setUp(self):
-        self.cfg, self.stats = render_readme.load(CFG, STATS)
+        self.cfg, self.stats = render_readme.load(CFG, FIXTURE_STATS)
 
     def test_picture_order(self):
         hero = render_readme.picture("hero", self.cfg, 'A "boat" & co').splitlines()
