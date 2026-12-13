@@ -181,12 +181,12 @@ fn main() -> ExitCode {
                 .as_deref()
                 .filter(|t| !t.is_empty())
                 .map(check::split_list);
-            if let Some(t) = &tiers {
-                if t.iter().any(|x| !check::TIERS.contains(&x.as_str())) {
-                    eprint!("{}", check::USAGE);
-                    eprintln!("check.py: error: tiers must be among ('fast', 'render', 'perf')");
-                    return ExitCode::from(2);
-                }
+            if let Some(t) = &tiers
+                && t.iter().any(|x| !check::TIERS.contains(&x.as_str()))
+            {
+                eprint!("{}", check::USAGE);
+                eprintln!("check.py: error: tiers must be among ('fast', 'render', 'perf')");
+                return ExitCode::from(2);
             }
             let summary = summary.or_else(|| {
                 std::env::var_os("GITHUB_STEP_SUMMARY")
