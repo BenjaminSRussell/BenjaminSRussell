@@ -1,7 +1,7 @@
 {
  "built": "2026-10-09T17:03:31Z",
  "release": "v9",
- "stats_sha": "04764ec42acc8a88b3d049adce2c6295c609b4277b86f6f2236c14dd5985420e",
+ "stats_sha": "50069f85a723b1b471e34e623e36f406229b7d14de62cda7dea4e2652367140e",
  "stats": "tests/fixtures/stats.json",
  "no_sounding": false,
  "motion_enabled": true,
@@ -11,7 +11,7 @@
  "sheets": {
   "hero-day": {
    "svg": "assets/v9/hero-day.svg",
-   "sha256": "0cc54a898c7b0a04e1aadeb03bf84b0e8b57977d699cb2eac3ff724e62e85caf",
+   "sha256": "f8c5cf06153a6578b7a02db20ebb4d11761fdd7090cffad3c16398e14fa879a2",
    "w": 1280,
    "h": 624,
    "form": "desk",
@@ -2321,7 +2321,7 @@
   },
   "hero-night": {
    "svg": "assets/v9/hero-night.svg",
-   "sha256": "0d24d2cd957ddb3d25edc16c5134ee14f1866c8bdfcdf214259a6762e2add505",
+   "sha256": "539407064785599316a04c6accaf31add4684fcd26d5d75984434cf03476d480",
    "w": 1280,
    "h": 624,
    "form": "desk",
@@ -4631,7 +4631,7 @@
   },
   "hero-still-day": {
    "svg": "assets/v9/hero-still-day.svg",
-   "sha256": "ed47744820713d37e85bcc4a82ae5fd808b099a370b38b342cc0145220b1031b",
+   "sha256": "a84c393368db4cce63f7fe213215f1d5b4a074c2f89e4372e8aee9f21e2a7652",
    "w": 1280,
    "h": 624,
    "form": "still",
@@ -6941,7 +6941,7 @@
   },
   "hero-still-night": {
    "svg": "assets/v9/hero-still-night.svg",
-   "sha256": "da0b7d6ed1acc3f0b7652797d069e05216a26c6577e453ee34d159fdb846760a",
+   "sha256": "c6326901cb15483d7d37993cdab8126632cbe2fb4076fcc3788db6b2abe68769",
    "w": 1280,
    "h": 624,
    "form": "still",
@@ -6949,7 +6949,7 @@
    "sheet": "hero",
    "kind": "chart",
    "bytes": 69430,
-   "gz": 12641,
+   "gz": 12640,
    "elements": 489,
    "paths": 100,
    "breaks": [
@@ -9251,7 +9251,7 @@
   },
   "hero-phone-day": {
    "svg": "assets/v9/hero-phone-day.svg",
-   "sha256": "5effe63f416a4436ca086bcc0b7802403c15ef71e2b9aadd45f403b08632340a",
+   "sha256": "2ff3bfec39b0a3127b6601bc40f2b32b9168fcf1162662f15307e8a713a6bfd0",
    "w": 720,
    "h": 1126,
    "form": "phone",
@@ -11533,7 +11533,7 @@
   },
   "hero-phone-night": {
    "svg": "assets/v9/hero-phone-night.svg",
-   "sha256": "f748bf20efdaa2745eeb1c5d812ac921b75b8015484e736bd97a2ce723f1b326",
+   "sha256": "492b9ba449322a91233d0530d7d2a35c288d49f167c9308b5548db98625b60ee",
    "w": 720,
    "h": 1126,
    "form": "phone",
@@ -11541,7 +11541,7 @@
    "sheet": "hero",
    "kind": "chart",
    "bytes": 72561,
-   "gz": 13864,
+   "gz": 13863,
    "elements": 468,
    "paths": 115,
    "breaks": [
@@ -13815,7 +13815,7 @@
   },
   "hero-phone-still-day": {
    "svg": "assets/v9/hero-phone-still-day.svg",
-   "sha256": "3a1cc5dd4a1baf21d2920f7f493284597d932cc3dfac3041cf2ad882d4c7b0ae",
+   "sha256": "d3131b81bb7ac210dae125103f2096a29c87b6557d8ebf70acf7102a99e5349d",
    "w": 720,
    "h": 1126,
    "form": "phone",
@@ -13823,7 +13823,7 @@
    "sheet": "hero",
    "kind": "chart",
    "bytes": 70541,
-   "gz": 13628,
+   "gz": 13627,
    "elements": 468,
    "paths": 115,
    "breaks": [
@@ -16097,7 +16097,7 @@
   },
   "hero-phone-still-night": {
    "svg": "assets/v9/hero-phone-still-night.svg",
-   "sha256": "7f82db8a8381b3ebfd5ee859545133864e604b6427b04679410022276b0c7aaf",
+   "sha256": "5a5408ea6bd601315162e7e315731a1174c55ee70cf4f291d0a3bd9c4ac93819",
    "w": 720,
    "h": 1126,
    "form": "phone",
@@ -16105,7 +16105,7 @@
    "sheet": "hero",
    "kind": "chart",
    "bytes": 72416,
-   "gz": 13754,
+   "gz": 13753,
    "elements": 467,
    "paths": 115,
    "breaks": [

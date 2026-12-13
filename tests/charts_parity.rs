@@ -33,6 +33,14 @@ fn normalise_report(text: &str) -> String {
         .join("\n")
 }
 
+/// Copy a text input with LF line ends, as the workflow's Linux checkout has it: a CRLF checkout would change
+/// the stats' sha256, which the sheets and the report print.
+fn copy_lf(from: &Path, to: &Path) {
+    let data = std::fs::read(from).unwrap();
+    let text = String::from_utf8(data).unwrap().replace("\r\n", "\n");
+    std::fs::write(to, text).unwrap();
+}
+
 /// Goldens may be checked out with CRLF (core.autocrlf); the build writes LF.
 fn read_golden(p: &Path) -> String {
     std::fs::read_to_string(p).unwrap().replace("\r\n", "\n")
@@ -45,17 +53,16 @@ fn hero_editions_and_report_match_python() {
     let root = PathBuf::from(env!("CARGO_TARGET_TMPDIR")).join("charts-golden");
     let _ = std::fs::remove_dir_all(&root);
     std::fs::create_dir_all(root.join("tests").join("fixtures")).unwrap();
-    std::fs::copy(repo.join("chart.toml"), root.join("chart.toml")).unwrap();
+    copy_lf(&repo.join("chart.toml"), &root.join("chart.toml"));
     copy_dir(
         &repo.join("scripts").join("fonts"),
         &root.join("scripts").join("fonts"),
     );
     let stats = root.join("tests").join("fixtures").join("stats.json");
-    std::fs::copy(
-        repo.join("tests").join("fixtures").join("stats.json"),
+    copy_lf(
+        &repo.join("tests").join("fixtures").join("stats.json"),
         &stats,
-    )
-    .unwrap();
+    );
 
     // SAFETY: this is the only test in this binary that reads these variables.
     unsafe {

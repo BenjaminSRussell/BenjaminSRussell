@@ -19,13 +19,22 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 OUT = os.path.join(HERE, "charts")
 
 
+def copy_lf(src: str, dst: str) -> None:
+    """Copy a text input with LF line ends, as the workflow's Linux checkout has it (a Windows checkout may
+    carry CRLF, which would change the stats' sha256 that the sheets and the report print)."""
+    with open(src, "rb") as fh:
+        data = fh.read().replace(b"\r\n", b"\n")
+    with open(dst, "wb") as fh:
+        fh.write(data)
+
+
 def main() -> int:
     with tempfile.TemporaryDirectory() as tmp:
-        shutil.copy(os.path.join(ROOT, "chart.toml"), tmp)
+        copy_lf(os.path.join(ROOT, "chart.toml"), os.path.join(tmp, "chart.toml"))
         shutil.copytree(os.path.join(ROOT, "scripts"), os.path.join(tmp, "scripts"),
                         ignore=shutil.ignore_patterns("__pycache__"))
         os.makedirs(os.path.join(tmp, "tests", "fixtures"))
-        shutil.copy(os.path.join(ROOT, "tests", "fixtures", "stats.json"), os.path.join(tmp, "tests", "fixtures"))
+        copy_lf(os.path.join(ROOT, "tests", "fixtures", "stats.json"), os.path.join(tmp, "tests", "fixtures", "stats.json"))
         env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
         env.pop("SOURCE_DATE_EPOCH", None)
         env.pop("MOTION", None)
