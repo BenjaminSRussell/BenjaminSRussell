@@ -91,3 +91,20 @@ fn write(v: &Value, indent: usize, level: usize, out: &mut String) {
         }
     }
 }
+
+/// `json.dump(obj, fh, indent=n)` (the default `ensure_ascii=True`): every non-ASCII character as `\uXXXX`,
+/// astral ones as a surrogate pair. Non-ASCII can only occur inside strings, so escaping the whole text is exact.
+pub fn dumps_ascii(v: &Value, indent: usize) -> String {
+    let mut out = String::new();
+    for c in dumps(v, indent).chars() {
+        if c.is_ascii() {
+            out.push(c);
+        } else {
+            let mut buf = [0u16; 2];
+            for u in c.encode_utf16(&mut buf) {
+                out.push_str(&format!("\\u{u:04x}"));
+            }
+        }
+    }
+    out
+}

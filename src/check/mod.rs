@@ -255,10 +255,8 @@ pub fn make_ctx(
         names.sort();
         for fname in names {
             if let Some(stem) = fname.strip_suffix(".svg") {
-                if let Some(only) = only_sheets {
-                    if !only.iter().any(|s| s == Ctx::sheet_of(stem)) {
-                        continue;
-                    }
+                if only_sheets.is_some_and(|only| !only.iter().any(|s| s == Ctx::sheet_of(stem))) {
+                    continue;
                 }
                 svgs.push((stem.to_string(), out_dir.join(&fname)));
             }
