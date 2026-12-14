@@ -407,12 +407,12 @@ fn cargo_deps(text: &str) -> Option<Vec<String>> {
 fn pyproject_deps(text: &str) -> Option<Vec<String>> {
     let d: toml::Table = text.parse().ok()?;
     let mut out: Vec<String> = vec![];
-    if let Some(proj) = toml_table(&d, "project")? {
-        if let Some(deps) = proj.get("dependencies").filter(|v| toml_truthy(v)) {
-            for s in toml_iter(deps)? {
-                if let Some(n) = pep508_name(s.as_str()?) {
-                    out.push(n);
-                }
+    if let Some(proj) = toml_table(&d, "project")?
+        && let Some(deps) = proj.get("dependencies").filter(|v| toml_truthy(v))
+    {
+        for s in toml_iter(deps)? {
+            if let Some(n) = pep508_name(s.as_str()?) {
+                out.push(n);
             }
         }
     }
@@ -563,10 +563,11 @@ pub fn scan_head(head_dir: &Path, repo: &str, lines_cfg: Option<&LinesCfg>) -> V
             continue;
         }
         let size: u64 = parts[3].parse().unwrap_or(0);
-        if let Some(lang) = language(path) {
-            if size <= MAX_FILE_BYTES && !excluded(path, repo, lines_cfg) {
-                wanted.push((parts[2].to_string(), lang, path.to_string()));
-            }
+        if let Some(lang) = language(path)
+            && size <= MAX_FILE_BYTES
+            && !excluded(path, repo, lines_cfg)
+        {
+            wanted.push((parts[2].to_string(), lang, path.to_string()));
         }
     }
     if wanted.is_empty() {

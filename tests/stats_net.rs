@@ -318,7 +318,7 @@ fn compact_dumps_matches_json_dumps() {
     let v = json!({"a": [1, 2.5, null, true], "b": "caf\u{e9} \u{1F600} \"q\"\n\u{1f}", "c": {}});
     assert_eq!(
         github::dumps_compact(&v),
-        r#"{"a": [1, 2.5, null, true], "b": "café 😀 \"q\"\n\u001f", "c": {}}"#
+        r#"{"a": [1, 2.5, null, true], "b": "caf\u00e9 \ud83d\ude00 \"q\"\n\u001f", "c": {}}"#
     );
 }
 

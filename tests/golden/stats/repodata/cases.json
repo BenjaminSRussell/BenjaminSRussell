@@ -1,0 +1,272 @@
+[
+ {
+  "case": "one_failed",
+  "names": [
+   "gone"
+  ],
+  "results": {
+   "gone": null
+  },
+  "rc": 0,
+  "stdout": "repo                           ben   all  days modal h  first        last        others\ngone                             —     —     —       —  clone failed or no history\n0 repos · 0 commits (author-filtered) · 0 all hands · 0 commit-days · modal author-local hour 0h\n",
+  "json": "[]\n"
+ },
+ {
+  "case": "one",
+  "names": [
+   "alpha"
+  ],
+  "results": {
+   "alpha": {
+    "name": "alpha",
+    "commits": 12,
+    "all_hands": 14,
+    "commit_days": 5,
+    "hours": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     0,
+     0,
+     0,
+     0,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "first": "2025-01-02",
+    "last": "2026-12-01",
+    "others": [
+     {
+      "name": "dependabot[bot]",
+      "commits": 2,
+      "bot": true
+     }
+    ],
+    "_git_dir": "/tmp/x",
+    "_commits": []
+   }
+  },
+  "rc": 0,
+  "stdout": "repo                           ben   all  days modal h  first        last        others\nalpha                           12    14     5       9  2025-01-02  2026-12-01  dependabot[bot] 2·bot\n1 repos · 12 commits (author-filtered) · 14 all hands · 5 commit-days · modal author-local hour 9h\n",
+  "json": "[\n {\n  \"name\": \"alpha\",\n  \"commits\": 12,\n  \"all_hands\": 14,\n  \"commit_days\": 5,\n  \"hours\": [\n   0,\n   0,\n   0,\n   0,\n   0,\n   0,\n   0,\n   0,\n   0,\n   3,\n   0,\n   0,\n   0,\n   0,\n   3,\n   0,\n   0,\n   0,\n   0,\n   0,\n   0,\n   0,\n   1,\n   0\n  ],\n  \"first\": \"2025-01-02\",\n  \"last\": \"2026-12-01\",\n  \"others\": [\n   {\n    \"name\": \"dependabot[bot]\",\n    \"commits\": 2,\n    \"bot\": true\n   }\n  ]\n }\n]\n"
+ },
+ {
+  "case": "mixed",
+  "names": [
+   "alpha",
+   "beta-long-repository-name-over-28",
+   "gamma",
+   "delta"
+  ],
+  "results": {
+   "alpha": {
+    "name": "alpha",
+    "commits": 12,
+    "all_hands": 14,
+    "commit_days": 5,
+    "hours": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     0,
+     0,
+     0,
+     0,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "first": "2025-01-02",
+    "last": "2026-12-01",
+    "others": [],
+    "_git_dir": "/tmp/x",
+    "_commits": []
+   },
+   "beta-long-repository-name-over-28": {
+    "name": "beta-long-repository-name-over-28",
+    "commits": 123456,
+    "all_hands": 7,
+    "commit_days": 0,
+    "hours": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "first": "2024-05-06",
+    "last": "2024-05-06",
+    "others": [],
+    "_git_dir": "/tmp/x",
+    "_commits": []
+   },
+   "gamma": null,
+   "delta": {
+    "name": "delta",
+    "commits": 3,
+    "all_hands": 5,
+    "commit_days": 2,
+    "hours": [
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2
+    ],
+    "first": "2025-01-02",
+    "last": "2026-12-01",
+    "others": [
+     {
+      "name": "Zoë Ünïcode",
+      "commits": 1,
+      "bot": false
+     },
+     {
+      "name": "github-actions[bot]",
+      "commits": 9,
+      "bot": true
+     }
+    ],
+    "_git_dir": "/tmp/x",
+    "_commits": [],
+    "lines": {
+     "rust": 120,
+     "python": 3
+    },
+    "language": "Rust",
+    "notes": "naïve — dash"
+   }
+  },
+  "rc": 0,
+  "stdout": "repo                           ben   all  days modal h  first        last        others\nalpha                           12    14     5       9  2025-01-02  2026-12-01  \nbeta-long-repository-name-over-28 123456     7     0    None  2024-05-06  2024-05-06  \ngamma                            —     —     —       —  clone failed or no history\ndelta                            3     5     2      23  2025-01-02  2026-12-01  Zoë Ünïcode 1, github-actions[bot] 9·bot\n3 repos · 123471 commits (author-filtered) · 26 all hands · 7 commit-days · modal author-local hour 9h\n",
+  "json": "[\n {\n  \"name\": \"alpha\",\n  \"commits\": 12,\n  \"all_hands\": 14,\n  \"commit_days\": 5,\n  \"hours\": [\n   0,\n   0,\n   0,\n   0,\n   0,\n   0,\n   0,\n   0,\n   0,\n   3,\n   0,\n   0,\n   0,\n   0,\n   3,\n   0,\n   0,\n   0,\n   0,\n   0,\n   0,\n   0,\n   0,\n   0\n  ],\n  \"first\": \"2025-01-02\",\n  \"last\": \"2026-12-01\",\n  \"others\": []\n },\n {\n  \"name\": \"beta-long-repository-name-over-28\",\n  \"commits\": 123456,\n  \"all_hands\": 7,\n  \"commit_days\": 0,\n  \"hours\": [\n   0,\n   0,\n   0,\n   0,\n   0,\n   0,\n   0,\n   0,\n   0,\n   0,\n   0,\n   0,\n   0,\n   0,\n   0,\n   0,\n   0,\n   0,\n   0,\n   0,\n   0,\n   0,\n   0,\n   0\n  ],\n  \"first\": \"2024-05-06\",\n  \"last\": \"2024-05-06\",\n  \"others\": []\n },\n {\n  \"name\": \"delta\",\n  \"commits\": 3,\n  \"all_hands\": 5,\n  \"commit_days\": 2,\n  \"hours\": [\n   1,\n   0,\n   0,\n   0,\n   0,\n   0,\n   0,\n   0,\n   0,\n   0,\n   0,\n   0,\n   0,\n   0,\n   0,\n   0,\n   0,\n   0,\n   0,\n   0,\n   0,\n   0,\n   0,\n   2\n  ],\n  \"first\": \"2025-01-02\",\n  \"last\": \"2026-12-01\",\n  \"others\": [\n   {\n    \"name\": \"Zo\\u00eb \\u00dcn\\u00efcode\",\n    \"commits\": 1,\n    \"bot\": false\n   },\n   {\n    \"name\": \"github-actions[bot]\",\n    \"commits\": 9,\n    \"bot\": true\n   }\n  ],\n  \"lines\": {\n   \"rust\": 120,\n   \"python\": 3\n  },\n  \"language\": \"Rust\",\n  \"notes\": \"na\\u00efve \\u2014 dash\"\n }\n]\n"
+ },
+ {
+  "case": "repeat",
+  "names": [
+   "alpha",
+   "alpha"
+  ],
+  "results": {
+   "alpha": {
+    "name": "alpha",
+    "commits": 1,
+    "all_hands": 1,
+    "commit_days": 1,
+    "hours": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "first": "2025-01-02",
+    "last": "2026-12-01",
+    "others": [],
+    "_git_dir": "/tmp/x",
+    "_commits": []
+   }
+  },
+  "rc": 0,
+  "stdout": "repo                           ben   all  days modal h  first        last        others\nalpha                            1     1     1       5  2025-01-02  2026-12-01  \nalpha                            1     1     1       5  2025-01-02  2026-12-01  \n2 repos · 2 commits (author-filtered) · 2 all hands · 2 commit-days · modal author-local hour 5h\n",
+  "json": "[\n {\n  \"name\": \"alpha\",\n  \"commits\": 1,\n  \"all_hands\": 1,\n  \"commit_days\": 1,\n  \"hours\": [\n   0,\n   0,\n   0,\n   0,\n   0,\n   1,\n   0,\n   0,\n   0,\n   0,\n   0,\n   0,\n   0,\n   0,\n   0,\n   0,\n   0,\n   0,\n   0,\n   0,\n   0,\n   0,\n   0,\n   0\n  ],\n  \"first\": \"2025-01-02\",\n  \"last\": \"2026-12-01\",\n  \"others\": []\n },\n {\n  \"name\": \"alpha\",\n  \"commits\": 1,\n  \"all_hands\": 1,\n  \"commit_days\": 1,\n  \"hours\": [\n   0,\n   0,\n   0,\n   0,\n   0,\n   1,\n   0,\n   0,\n   0,\n   0,\n   0,\n   0,\n   0,\n   0,\n   0,\n   0,\n   0,\n   0,\n   0,\n   0,\n   0,\n   0,\n   0,\n   0\n  ],\n  \"first\": \"2025-01-02\",\n  \"last\": \"2026-12-01\",\n  \"others\": []\n }\n]\n"
+ },
+ {
+  "case": "empty_record",
+  "names": [
+   "blank"
+  ],
+  "results": {
+   "blank": {}
+  },
+  "rc": 0,
+  "stdout": "repo                           ben   all  days modal h  first        last        others\nblank                            —     —     —       —  clone failed or no history\n0 repos · 0 commits (author-filtered) · 0 all hands · 0 commit-days · modal author-local hour 0h\n",
+  "json": "[]\n"
+ }
+]

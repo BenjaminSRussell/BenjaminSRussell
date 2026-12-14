@@ -13,6 +13,7 @@ pub mod derive;
 pub mod github;
 pub mod pypi;
 pub mod releases;
+pub mod repodata;
 pub mod run;
 pub mod survey;
 pub mod tree;

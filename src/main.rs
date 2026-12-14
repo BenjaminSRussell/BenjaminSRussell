@@ -137,6 +137,16 @@ enum Cmd {
         /// Survey only these repositories
         repos: Vec<String>,
     },
+    /// Survey the repositories themselves and print a table, as scripts/fetch_repodata.py (does not write stats.json)
+    Survey {
+        /// Write the records (without history) to this file
+        #[arg(long = "json")]
+        json_out: Option<PathBuf>,
+        #[arg(long, default_value_t = 6)]
+        workers: usize,
+        /// Repositories to survey (default: the repos in assets/stats.json)
+        repos: Vec<String>,
+    },
     /// The chart's gate, as scripts/check.py: exit 0 pass, 1 fail, 2 pass with warnings, 3 could not check
     Check {
         /// All three tiers
@@ -246,6 +256,25 @@ fn main() -> ExitCode {
                 workdir: None,
             };
             match bsr::stats::run::main(&root, &opts) {
+                Ok(_) => ExitCode::SUCCESS,
+                Err(e) => {
+                    eprintln!("{e}");
+                    ExitCode::from(1)
+                }
+            }
+        }
+        Cmd::Survey {
+            json_out,
+            workers,
+            repos,
+        } => {
+            let root = build_assets::abspath(&cli.root);
+            let opts = bsr::stats::repodata::Opts {
+                repos,
+                json_out,
+                workers,
+            };
+            match bsr::stats::repodata::main(&root, &opts) {
                 Ok(_) => ExitCode::SUCCESS,
                 Err(e) => {
                     eprintln!("{e}");

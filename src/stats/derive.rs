@@ -97,7 +97,7 @@ impl Counter {
     /// `dict(counter.most_common())`: count descending, ties in insertion order.
     fn most_common(&self) -> Value {
         let mut v: Vec<&(String, i64)> = self.0.iter().collect();
-        v.sort_by(|a, b| b.1.cmp(&a.1));
+        v.sort_by_key(|kv| std::cmp::Reverse(kv.1));
         Counter::object(v)
     }
     /// `dict(sorted(counter.items(), key=lambda kv: (-kv[1], kv[0])))`.

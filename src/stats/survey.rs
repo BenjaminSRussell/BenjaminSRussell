@@ -396,7 +396,7 @@ fn most_common<I: IntoIterator<Item = String>>(items: I) -> Vec<(String, i64)> {
             }
         }
     }
-    out.sort_by(|a, b| b.1.cmp(&a.1));
+    out.sort_by_key(|kv| std::cmp::Reverse(kv.1));
     out
 }
 

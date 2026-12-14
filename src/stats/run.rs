@@ -239,10 +239,11 @@ pub fn ensure_log(stats: &Value, path: &Path) -> Result<Value, Exit> {
         json!("0.0.0")
     };
     let existing = crate::pyload::load(path).ok();
-    if let Some(e) = existing.as_ref().filter(|e| t(e)) {
-        if pyops::eq(get(e, "schema"), &json!(2)) && t(get(e, "measured")) {
-            return Ok(e.clone());
-        }
+    if let Some(e) = existing.as_ref().filter(|e| t(e))
+        && pyops::eq(get(e, "schema"), &json!(2))
+        && t(get(e, "measured"))
+    {
+        return Ok(e.clone());
     }
     let ex = existing.clone().unwrap_or(Value::Null);
     let machine = get(&ex, "machine");
@@ -378,18 +379,18 @@ pub fn main(root: &Path, o: &Opts) -> Result<Value, Exit> {
             "cache has no dated GraphQL fetch: followers, stars, account_since and calendar figures are not carried"
         );
     }
-    if mode == "live" {
-        if let Some(tok) = token.as_deref() {
-            let window = (week_starts(taken, WEEKS)[0], taken);
-            match github::fetch(tok, &owner, Some(window), &mut github::gql) {
-                Ok(v) => {
-                    gh = v;
-                    instruments["graphql"] = json!("live");
-                }
-                Err(exc) => {
-                    println!("graphql failed, keeping cached fields: {exc}");
-                    mode = "cache".into();
-                }
+    if mode == "live"
+        && let Some(tok) = token.as_deref()
+    {
+        let window = (week_starts(taken, WEEKS)[0], taken);
+        match github::fetch(tok, &owner, Some(window), &mut github::gql) {
+            Ok(v) => {
+                gh = v;
+                instruments["graphql"] = json!("live");
+            }
+            Err(exc) => {
+                println!("graphql failed, keeping cached fields: {exc}");
+                mode = "cache".into();
             }
         }
     }
@@ -506,7 +507,7 @@ pub fn main(root: &Path, o: &Opts) -> Result<Value, Exit> {
                     let gd = rec
                         .as_object_mut()
                         .and_then(|o| o.shift_remove("_git_dir"))
-                        .filter(|v| t(v))
+                        .filter(t)
                         .map(|v| PathBuf::from(pyops::s(&v)));
                     if let Some(gd) = &gd {
                         git_dirs.insert(name.clone(), gd.clone());

@@ -140,7 +140,11 @@ mod tests {
         assert_eq!(f["languages"], json!([]));
         assert_eq!(f["stars"], Value::Null);
         assert_eq!(
-            f.as_object().unwrap().keys().last().map(String::as_str),
+            f.as_object()
+                .unwrap()
+                .keys()
+                .next_back()
+                .map(String::as_str),
             Some("graphql_at")
         );
     }
