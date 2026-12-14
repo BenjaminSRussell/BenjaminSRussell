@@ -99,6 +99,11 @@ impl Date {
     }
 
     /// `strftime("%b %Y")`.
+    /// `date.isoformat()`.
+    pub fn iso(&self) -> String {
+        format!("{:04}-{:02}-{:02}", self.y, self.m, self.d)
+    }
+
     pub fn b_y(&self) -> String {
         format!("{} {}", MONTHS_MIXED[(self.m - 1) as usize], self.y)
     }

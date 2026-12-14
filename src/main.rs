@@ -119,6 +119,24 @@ enum Cmd {
         #[arg(short, long)]
         message: Option<String>,
     },
+    /// Take the day's soundings and write assets/stats.json v2, as scripts/build_stats.py
+    Stats {
+        #[arg(long, value_parser = ["live", "cache", "cache-failed"])]
+        mode: Option<String>,
+        /// Output (default assets/stats.json)
+        #[arg(long)]
+        out: Option<PathBuf>,
+        /// The previous stats.json to carry fields from (default: assets/stats.json)
+        #[arg(long)]
+        cache: Option<PathBuf>,
+        /// Do not touch assets/log.json
+        #[arg(long)]
+        no_log: bool,
+        #[arg(long, default_value_t = 6)]
+        workers: usize,
+        /// Survey only these repositories
+        repos: Vec<String>,
+    },
     /// The chart's gate, as scripts/check.py: exit 0 pass, 1 fail, 2 pass with warnings, 3 could not check
     Check {
         /// All three tiers
@@ -205,6 +223,32 @@ fn main() -> ExitCode {
                 Ok(code) => ExitCode::from(code as u8),
                 Err(e) => {
                     eprintln!("{}", e.render());
+                    ExitCode::from(1)
+                }
+            }
+        }
+        Cmd::Stats {
+            mode,
+            out,
+            cache,
+            no_log,
+            workers,
+            repos,
+        } => {
+            let root = build_assets::abspath(&cli.root);
+            let opts = bsr::stats::run::Opts {
+                mode,
+                out: out.unwrap_or_else(|| root.join("assets").join("stats.json")),
+                cache,
+                write_log: !no_log,
+                workers,
+                repos,
+                workdir: None,
+            };
+            match bsr::stats::run::main(&root, &opts) {
+                Ok(_) => ExitCode::SUCCESS,
+                Err(e) => {
+                    eprintln!("{e}");
                     ExitCode::from(1)
                 }
             }
