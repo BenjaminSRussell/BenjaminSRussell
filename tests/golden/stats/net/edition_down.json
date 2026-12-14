@@ -1,0 +1,13 @@
+{
+  "result": null,
+  "request": {
+    "url": "https://pypi.org/pypi/fakepkg/json",
+    "headers": [
+      [
+        "user-agent",
+        "profile-stats (+https://github.com/BenjaminSRussell/BenjaminSRussell)"
+      ]
+    ],
+    "timeout": 20
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "result": {
+    "account_since": "2024-02-29",
+    "followers": 42,
+    "stars": 11,
+    "repo_count": 4,
+    "repo_meta": {
+      "alpha": {
+        "default_branch": "main",
+        "stars": 7,
+        "archived": false,
+        "pushed": "2026-11-30",
+        "created": "2023-04-05",
+        "language": "Rust",
+        "languages": {
+          "Rust": 90000,
+          "Python": 30000,
+          "Shell": 1234
+        }
+      },
+      "beta": {
+        "default_branch": "main",
+        "stars": 0,
+        "archived": false,
+        "pushed": null,
+        "created": null,
+        "language": null,
+        "languages": {}
+      },
+      "gamma": {
+        "default_branch": "trunk",
+        "stars": 3,
+        "archived": true,
+        "pushed": "2026-11-30",
+        "created": null,
+        "language": "Rust",
+        "languages": {
+          "Python": 5000,
+          "TypeScript": 777,
+          "HTML": 4321,
+          "CSS": 99,
+          "Go": 3
+        }
+      },
+      "delta": {
+        "default_branch": "main",
+        "stars": 1,
+        "archived": false,
+        "pushed": "2026-11-30",
+        "created": "2023-04-05",
+        "language": null,
+        "languages": {
+          "Rust": 1,
+          "Nix": 10
+        }
+      }
+    },
+    "languages": [
+      {
+        "name": "Rust",
+        "share": 0.6847,
+        "bytes": 90001
+      },
+      {
+        "name": "Python",
+        "share": 0.2663,
+        "bytes": 35000
+      },
+      {
+        "name": "HTML",
+        "share": 0.0329,
+        "bytes": 4321
+      },
+      {
+        "name": "Shell",
+        "share": 0.0094,
+        "bytes": 1234
+      },
+      {
+        "name": "TypeScript",
+        "share": 0.0059,
+        "bytes": 777
+      },
+      {
+        "name": "Other",
+        "share": 0.0009,
+        "bytes": 112
+      }
+    ],
+    "calendar_weeks": [
+      {
+        "start": "2025-12-07",
+        "n": 5
+      },
+      {
+        "start": "2025-12-14",
+        "n": 0
+      }
+    ],
+    "calendar_total": 510,
+    "calendar": {
+      "from": "2025-12-15",
+      "to": "2026-12-13",
+      "commits": 321,
+      "issues": 4,
+      "pull_requests": 12,
+      "reviews": 2,
+      "restricted": 55,
+      "all": 399,
+      "commits_by_repo": {
+        "alpha": 100,
+        "beta": 3
+      },
+      "commits_elsewhere": 16
+    },
+    "fetched_at": "2026-12-13T08:09:10Z"
+  },
+  "calls": [
+    [
+      "user",
+      {
+        "login": "FakeUser"
+      }
+    ],
+    [
+      "year",
+      {
+        "login": "FakeUser",
+        "from": "2024-01-01T00:00:00Z",
+        "to": "2024-12-31T23:59:59Z"
+      }
+    ],
+    [
+      "year",
+      {
+        "login": "FakeUser",
+        "from": "2025-01-01T00:00:00Z",
+        "to": "2025-12-31T23:59:59Z"
+      }
+    ],
+    [
+      "year",
+      {
+        "login": "FakeUser",
+        "from": "2026-01-01T00:00:00Z",
+        "to": "2026-12-31T23:59:59Z"
+      }
+    ],
+    [
+      "window",
+      {
+        "login": "FakeUser",
+        "from": "2025-12-15T00:00:00Z",
+        "to": "2026-12-13T23:59:59Z"
+      }
+    ]
+  ]
+}

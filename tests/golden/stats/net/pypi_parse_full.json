@@ -1,0 +1,38 @@
+{
+  "result": {
+    "project": "fakepkg",
+    "version": "0.2.0",
+    "date": "2026-06-01",
+    "releases": 5,
+    "status": "beta",
+    "wheels": [
+      "cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64",
+      "cp312-abi3-macosx_11_0_arm64",
+      "py3-none-any",
+      "cp311-cp311-win_amd64"
+    ],
+    "uploads": [
+      {
+        "version": "0.0.1",
+        "date": "2025-12-31",
+        "time": "2025-12-31T23:59:59"
+      },
+      {
+        "version": "0.1.5",
+        "date": "2026-03-01",
+        "time": "2026-03-01T09:00:00"
+      },
+      {
+        "version": "0.1.0",
+        "date": "2026-03-01",
+        "time": "2026-03-01T10:00:00"
+      },
+      {
+        "version": "0.2.0",
+        "date": "2026-06-01",
+        "time": "2026-06-01T09:00:00"
+      }
+    ],
+    "stale": false
+  }
+}

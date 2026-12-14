@@ -24,6 +24,7 @@ serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
 sha2 = "0.10"
 similar = "2"
 toml = { version = "0.8", features = ["preserve_order"] }
+ureq = { version = "2.12", default-features = false, features = ["tls", "proxy-from-env"] }
 
 [profile.release]
 lto = true

@@ -1,0 +1,13 @@
+{
+  "result": [
+    {
+      "tag_name": "v1"
+    }
+  ],
+  "calls": [
+    [
+      "repos/FakeUser/alpha/releases?per_page=100",
+      "t0ken"
+    ]
+  ]
+}

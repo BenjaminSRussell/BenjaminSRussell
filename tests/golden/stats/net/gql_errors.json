@@ -1,0 +1,26 @@
+{
+  "raised": true,
+  "request": {
+    "url": "https://api.github.com/graphql",
+    "headers": [
+      [
+        "user-agent",
+        "profile-stats (+https://github.com/BenjaminSRussell/BenjaminSRussell)"
+      ],
+      [
+        "accept",
+        "application/vnd.github+json"
+      ],
+      [
+        "authorization",
+        "bearer t0ken"
+      ],
+      [
+        "content-type",
+        "application/json"
+      ]
+    ],
+    "body": "{\"query\": \"\\nquery($login: String!) {\\n  user(login: $login) {\\n    createdAt\\n    followers { totalCount }\\n    repositories(first: 100, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC) {\\n      totalCount\\n      nodes {\\n        name\\n        stargazerCount\\n        isArchived\\n        pushedAt\\n        createdAt\\n        defaultBranchRef { name }\\n        primaryLanguage { name }\\n        languages(first: 8, orderBy: {field: SIZE, direction: DESC}) { edges { size node { name } } }\\n      }\\n    }\\n  }\\n}\", \"variables\": {\"login\": \"FakeUser\"}}",
+    "timeout": 30
+  }
+}
