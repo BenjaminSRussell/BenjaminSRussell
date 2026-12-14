@@ -204,7 +204,7 @@ fn main() -> ExitCode {
             match bsr::publish::publish(&root, &opts) {
                 Ok(code) => ExitCode::from(code as u8),
                 Err(e) => {
-                    eprintln!("ERROR: {}", e.0);
+                    eprintln!("{}", e.render());
                     ExitCode::from(1)
                 }
             }

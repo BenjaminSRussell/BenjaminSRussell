@@ -35,6 +35,10 @@ pcase() { # pcase <label> <mutation> [publish args...]
   local rs_local; rs_local=$(git -C "$d/run" rev-parse -q --verify refs/heads/chart 2>/dev/null || echo none)
   local ok=1
   [ $pe = $re ] && [ "$py_ref" = "$rs_ref" ] && [ "$py_local" = "$rs_local" ] || ok=0
+  if [[ "$label" == *"(crash)" ]]; then   # Python's traceback: compare its last line only
+    tail -n 1 "$d/py.err" > "$d/py.err1"; mv "$d/py.err1" "$d/py.err"
+    tail -n 1 "$d/rs.err" > "$d/rs.err1"; mv "$d/rs.err1" "$d/rs.err"
+  fi
   for s in out err; do
     diff <(tr -d '\r' < "$d/py.$s" | grep -v '^To \|^ + \|^ \* \[new branch\]') \
          <(tr -d '\r' < "$d/rs.$s" | grep -v '^To \|^ + \|^ \* \[new branch\]') > "$d/diff.$s" || ok=0
@@ -56,7 +60,7 @@ pcase "other branch" ':' --branch preview
 pcase "push to a missing remote" ':' --remote nowhere
 pcase "no report" 'rm assets/build-report.json' --dry-run
 pcase "broken report" 'echo "{" > assets/build-report.json' --dry-run
-pcase "report not JSON object list" 'echo "[]" > assets/build-report.json' --dry-run
+pcase "report is a list (crash)" 'echo "[]" > assets/build-report.json' --dry-run
 pcase "problems" 'python3 -c "import json;p=\"assets/build-report.json\";r=json.load(open(p,encoding=\"utf-8\"));r[\"problems\"]=[\"a\",\"b\"];open(p,\"w\",encoding=\"utf-8\").write(json.dumps(r))"' --dry-run
 pcase "sheet without svg" 'python3 -c "import json;p=\"assets/build-report.json\";r=json.load(open(p,encoding=\"utf-8\"));r[\"sheets\"][\"hero-day\"][\"svg\"]=\"\";open(p,\"w\",encoding=\"utf-8\").write(json.dumps(r))"' --dry-run
 pcase "svg missing on disk" 'rm assets/v9/hero-night.svg' --dry-run

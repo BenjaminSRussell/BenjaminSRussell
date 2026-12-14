@@ -17,14 +17,30 @@ pub const BRANCH: &str = "chart";
 const BOT_NAME: &str = "github-actions[bot]";
 const BOT_EMAIL: &str = "41898282+github-actions[bot]@users.noreply.github.com";
 
-/// `PublishError`: printed as `ERROR: <msg>`, exit 1.
+/// `PublishError`: printed as `ERROR: <msg>`, exit 1. A `crash` is an exception Python does not catch: its
+/// last traceback line, printed as is (exit 1 too).
 #[derive(Debug)]
-pub struct PublishError(pub String);
+pub struct PublishError(pub String, pub bool);
+
+impl PublishError {
+    pub fn crash(msg: String) -> PublishError {
+        PublishError(msg, true)
+    }
+
+    /// What goes to stderr.
+    pub fn render(&self) -> String {
+        if self.1 {
+            format!("Traceback (most recent call last):\n{}", self.0)
+        } else {
+            format!("ERROR: {}", self.0)
+        }
+    }
+}
 
 type R<T> = Result<T, PublishError>;
 
 fn err<T>(msg: impl Into<String>) -> R<T> {
-    Err(PublishError(msg.into()))
+    Err(PublishError(msg.into(), false))
 }
 
 fn path_str(p: &Path) -> String {
@@ -42,8 +58,15 @@ pub fn collect(root: &Path, report_path: &Path, social_dir: &Path) -> R<Vec<(Pat
         PublishError(format!(
             "no usable build report at {}: {e}",
             path_str(report_path)
-        ))
+        ), false)
     })?;
+    if !report.is_object() {
+        // Python: report.get(...) on a list/str/number is an uncaught AttributeError (exit 1, traceback).
+        return Err(PublishError::crash(format!(
+            "AttributeError: '{}' object has no attribute 'get'",
+            crate::pyv::type_name(&report)
+        )));
+    }
     let problems = get(&report, "problems");
     if truthy(problems) {
         let n = match problems {
@@ -91,7 +114,7 @@ pub fn collect(root: &Path, report_path: &Path, social_dir: &Path) -> R<Vec<(Pat
     files.push((report_path.to_path_buf(), "build-report.json".into()));
     if social_dir.is_dir() {
         let mut names: Vec<String> = std::fs::read_dir(social_dir)
-            .map_err(|e| PublishError(e.to_string()))?
+            .map_err(|e| PublishError(e.to_string(), false))?
             .filter_map(|e| e.ok())
             .map(|e| e.file_name().to_string_lossy().into_owned())
             .collect();
@@ -133,12 +156,12 @@ fn git(args: &[&str], cwd: &Path, env: &[(&str, String)], capture: bool) -> R<St
             args.join(" "),
             code.unwrap_or(-1),
             stderr.trim()
-        ))
+        ), false)
     };
     if capture {
         let o = c
             .output()
-            .map_err(|e| PublishError(format!("FileNotFoundError: {e}")))?;
+            .map_err(|e| PublishError(format!("FileNotFoundError: {e}"), false))?;
         let stderr = universal_newlines(&String::from_utf8_lossy(&o.stderr));
         if !o.status.success() {
             return Err(fail(o.status.code(), &stderr));
@@ -152,7 +175,7 @@ fn git(args: &[&str], cwd: &Path, env: &[(&str, String)], capture: bool) -> R<St
             .stdout(Stdio::inherit())
             .stderr(Stdio::inherit())
             .status()
-            .map_err(|e| PublishError(format!("FileNotFoundError: {e}")))?;
+            .map_err(|e| PublishError(format!("FileNotFoundError: {e}"), false))?;
         if !st.success() {
             return Err(fail(st.code(), ""));
         }
@@ -194,12 +217,12 @@ pub fn publish(root: &Path, o: &Opts) -> R<i32> {
     ));
     let res = (|| -> R<i32> {
         let staging = tmp.join("tree");
-        std::fs::create_dir_all(&staging).map_err(|e| PublishError(e.to_string()))?;
+        std::fs::create_dir_all(&staging).map_err(|e| PublishError(e.to_string(), false))?;
         for (src, dst) in &files {
             let out = staging.join(dst);
             std::fs::create_dir_all(out.parent().unwrap())
-                .map_err(|e| PublishError(e.to_string()))?;
-            std::fs::copy(src, &out).map_err(|e| PublishError(e.to_string()))?;
+                .map_err(|e| PublishError(e.to_string(), false))?;
+            std::fs::copy(src, &out).map_err(|e| PublishError(e.to_string(), false))?;
         }
         let env = [
             ("GIT_INDEX_FILE", path_str(&tmp.join("index"))),
@@ -217,12 +240,12 @@ pub fn publish(root: &Path, o: &Opts) -> R<i32> {
         for line in listing.lines() {
             let (meta, path) = line
                 .split_once('\t')
-                .ok_or_else(|| PublishError("ValueError: not enough values to unpack".into()))?;
+                .ok_or_else(|| PublishError("ValueError: not enough values to unpack".into(), false))?;
             let size: u64 = meta
                 .split_whitespace()
                 .last()
                 .and_then(|s| s.parse().ok())
-                .ok_or_else(|| PublishError(format!("ValueError: invalid size in {meta:?}")))?;
+                .ok_or_else(|| PublishError(format!("ValueError: invalid size in {meta:?}"), false))?;
             println!("  {:5} KB  {path}", size / 1024);
         }
         let short = |s: &str| s.chars().take(12).collect::<String>();
