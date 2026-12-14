@@ -134,7 +134,7 @@ impl Timeline {
         round_n((t / self.quantum).round_ties_even() * self.quantum, 6)
     }
 
-    fn on_grid(&self, t: f64) -> bool {
+    pub fn on_grid(&self, t: f64) -> bool {
         (t - self.snap(t)).abs() < GRID_TOL
     }
 
