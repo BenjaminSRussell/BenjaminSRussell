@@ -803,6 +803,18 @@ pub fn symbol_defs(theme: &Theme, prefix: &str, edition: &str) -> String {
     parts.concat()
 }
 
+// ---- ported for sheet: instruments ----
+
+/// `symbols.tick(theme)`: a gutter tick for a chart's own lists (v9.2, sheet 5), one short PEN dash with no
+/// charted meaning, so it is in no legend. A sheet puts it in its own `<defs>` as `<g id="{prefix}-sym-tick">`
+/// and places it with [`use_sym`].
+pub fn tick(theme: &Theme) -> String {
+    format!(
+        "<path d=\"M-3.5 0H3.5\" fill=\"none\" {}/>",
+        stroke_o("PEN", theme.ink, 0.85)
+    )
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

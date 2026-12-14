@@ -6,11 +6,12 @@ touches the committed assets/), and writes every SVG plus build-report.json to o
 
     tests/golden/charts/        the default build (the hero, every edition)
     tests/golden/charts_blank/  `_blank`, every edition
+    tests/golden/charts_instruments/  `instruments`, every edition
 
 The report's two path fields ("svg", "stats") use the OS separator in Python (os.path.relpath); they are
 written with "/" so the goldens are the same on every OS, and the Rust test normalises its own the same way.
 
-usage: python3 tests/golden/gen_charts_golden.py
+usage: python3 tests/golden/gen_charts_golden.py [folder ...]   (default: every folder)
 """
 import os
 import shutil
@@ -25,6 +26,7 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 BUILDS = [
     ("charts", []),
     ("charts_blank", ["_blank"]),
+    ("charts_instruments", ["instruments"]),
 ]
 
 
@@ -73,7 +75,14 @@ def build(folder: str, extra: list[str]) -> int:
 
 
 def main() -> int:
+    only = sys.argv[1:]
+    unknown = [f for f in only if f not in {folder for folder, _ in BUILDS}]
+    if unknown:
+        print(f"unknown golden folders: {', '.join(unknown)}", file=sys.stderr)
+        return 2
     for folder, extra in BUILDS:
+        if only and folder not in only:
+            continue
         rc = build(folder, extra)
         if rc:
             return rc
