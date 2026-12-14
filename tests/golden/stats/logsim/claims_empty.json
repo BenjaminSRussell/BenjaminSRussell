@@ -1,0 +1,25 @@
+{
+ "ok": {
+  "workers": {
+   "value": "256–1024",
+   "unit": "permits",
+   "source": "Rust-sitemap:src/governor.rs",
+   "sha": null,
+   "measured": false
+  },
+  "shards": {
+   "value": "num_cpus",
+   "unit": "shards",
+   "source": "Rust-sitemap:src/frontier.rs",
+   "sha": null,
+   "measured": false
+  },
+  "scrape_interval": {
+   "value": null,
+   "unit": "s",
+   "source": null,
+   "sha": null,
+   "measured": false
+  }
+ }
+}

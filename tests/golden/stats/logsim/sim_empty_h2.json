@@ -1,0 +1,104 @@
+{
+ "ok": [
+  {
+   "time": "1402",
+   "t": -60,
+   "kind": "cmd",
+   "text": "pip install rustmapper",
+   "log": null,
+   "speed": null,
+   "wind": null,
+   "in_flight": null
+  },
+  {
+   "time": "1402",
+   "t": -60,
+   "kind": "out",
+   "text": "Successfully installed rustmapper-0.1.3",
+   "log": null,
+   "speed": null,
+   "wind": null,
+   "in_flight": null
+  },
+  {
+   "time": "1403",
+   "t": 0,
+   "kind": "crawl",
+   "text": "rustmapper crawl --start-url http://127.0.0.1:8080 --workers 512",
+   "log": 0,
+   "speed": null,
+   "wind": null,
+   "in_flight": null
+  },
+  {
+   "time": "1403",
+   "t": 0,
+   "kind": "out",
+   "text": "seeded · sitemap · 2 host · robots.txt read · delay 0.5 s · frontier {shards} shards · wal on",
+   "log": 0,
+   "speed": 2.0,
+   "wind": null,
+   "in_flight": null
+  },
+  {
+   "time": "1405",
+   "t": 120,
+   "kind": "health",
+   "text": "fetched 240",
+   "log": 240,
+   "speed": 2.0,
+   "wind": null,
+   "in_flight": null
+  },
+  {
+   "time": "1430",
+   "t": 1620,
+   "kind": "remark",
+   "text": "remarks · nothing to report",
+   "log": 3240,
+   "speed": 2.0,
+   "wind": null,
+   "in_flight": null
+  },
+  {
+   "time": "1431",
+   "t": 1680,
+   "kind": "beat",
+   "text": "Nothing on fire.",
+   "log": 3360,
+   "speed": 2.0,
+   "wind": null,
+   "in_flight": null
+  },
+  {
+   "time": "complete",
+   "t": null,
+   "kind": "out",
+   "text": "crawl complete · plateau · {log} urls",
+   "log": null,
+   "speed": null,
+   "wind": null,
+   "in_flight": null
+  },
+  {
+   "time": "1433",
+   "t": 1800,
+   "kind": "cmd",
+   "text": "rustmapper export-sitemap --data-dir ./data --output sitemap.xml",
+   "log": 3600,
+   "speed": null,
+   "wind": null,
+   "in_flight": null
+  },
+  {
+   "time": "1433",
+   "t": 1800,
+   "kind": "out",
+   "text": "wrote sitemap.xml · 3,600 urls",
+   "log": 3600,
+   "speed": 2.0,
+   "wind": null,
+   "in_flight": null
+  }
+ ]
+}

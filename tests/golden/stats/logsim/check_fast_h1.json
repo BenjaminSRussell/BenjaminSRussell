@@ -1,0 +1,6 @@
+{
+ "ok": [
+  "profile.shards 4 != machine.cores 8 (decision 14)",
+  "profile.rate_rps 9.0 > 2.0·hosts"
+ ]
+}

@@ -1,0 +1,6 @@
+{
+ "ok": [
+  "entries[5] Δposition 10040 > rate·Δt·1.02 = 2",
+  "entries[5] measured:true but no stored log"
+ ]
+}
