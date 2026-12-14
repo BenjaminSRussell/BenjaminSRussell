@@ -1,0 +1,2146 @@
+{
+ "repos": [
+  {
+   "name": "Data_science_dev",
+   "aliases": [],
+   "slot": null,
+   "commits": 819,
+   "merges": 248,
+   "coauthored": {
+    "count": 409,
+    "share": 0.499,
+    "agent": 191,
+    "names": {
+     "Claude Haiku 5.5": 162,
+     "Claude Opus 5.5": 28,
+     "Claude Haiku 4.5": 1
+    }
+   },
+   "all_hands": 819,
+   "others": [],
+   "first": "2025-12-15",
+   "last": "2026-12-13",
+   "commit_days": 24,
+   "months_active": 6,
+   "hours": [
+    0,
+    1,
+    0,
+    0,
+    2,
+    1,
+    0,
+    1,
+    0,
+    2,
+    0,
+    2,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    3,
+    4,
+    2,
+    2,
+    1,
+    1
+   ],
+   "weekdays": [
+    4,
+    5,
+    5,
+    3,
+    3,
+    2,
+    2
+   ],
+   "weeks": [
+    5,
+    3,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    108,
+    37,
+    5,
+    0,
+    0,
+    308,
+    37,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    102,
+    213
+   ],
+   "week_days": [
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    4,
+    2,
+    1,
+    0,
+    0,
+    2,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    4,
+    5
+   ],
+   "days": [
+    {
+     "d": "2025-12-15",
+     "h": 17,
+     "n": 5
+    },
+    {
+     "d": "2025-12-22",
+     "h": 11,
+     "n": 3
+    },
+    {
+     "d": "2026-01-09",
+     "h": 18,
+     "n": 1
+    },
+    {
+     "d": "2026-09-01",
+     "h": 21,
+     "n": 44
+    },
+    {
+     "d": "2026-09-02",
+     "h": 7,
+     "n": 26
+    },
+    {
+     "d": "2026-09-03",
+     "h": 4,
+     "n": 30
+    },
+    {
+     "d": "2026-09-04",
+     "h": 1,
+     "n": 8
+    },
+    {
+     "d": "2026-09-08",
+     "h": 22,
+     "n": 7
+    },
+    {
+     "d": "2026-09-09",
+     "h": 5,
+     "n": 30
+    },
+    {
+     "d": "2026-09-15",
+     "h": 9,
+     "n": 5
+    },
+    {
+     "d": "2026-10-07",
+     "h": 12,
+     "n": 198
+    },
+    {
+     "d": "2026-10-08",
+     "h": 4,
+     "n": 110
+    },
+    {
+     "d": "2026-10-13",
+     "h": 23,
+     "n": 2
+    },
+    {
+     "d": "2026-10-14",
+     "h": 19,
+     "n": 34
+    },
+    {
+     "d": "2026-10-15",
+     "h": 19,
+     "n": 1
+    },
+    {
+     "d": "2026-11-30",
+     "h": 18,
+     "n": 43
+    },
+    {
+     "d": "2026-12-04",
+     "h": 21,
+     "n": 11
+    },
+    {
+     "d": "2026-12-05",
+     "h": 19,
+     "n": 4
+    },
+    {
+     "d": "2026-12-06",
+     "h": 20,
+     "n": 44
+    },
+    {
+     "d": "2026-12-07",
+     "h": 19,
+     "n": 26
+    },
+    {
+     "d": "2026-12-08",
+     "h": 18,
+     "n": 27
+    },
+    {
+     "d": "2026-12-09",
+     "h": 20,
+     "n": 42
+    },
+    {
+     "d": "2026-12-12",
+     "h": 11,
+     "n": 112
+    },
+    {
+     "d": "2026-12-13",
+     "h": 9,
+     "n": 6
+    }
+   ],
+   "tz_offsets": {
+    "-0400": 495,
+    "-0500": 324
+   },
+   "active": false,
+   "dormant": false,
+   "archived": false,
+   "stale": false,
+   "stale_since": null,
+   "language": "JavaScript",
+   "stars": 0,
+   "span": "Dec 2025–",
+   "stale_branches": [],
+   "tests": 493,
+   "test_functions": 465,
+   "workflows": 1,
+   "manifest": {
+    "files": [
+     "Cargo.toml",
+     "package.json",
+     "pyproject.toml"
+    ],
+    "deps": [
+     "@floating-ui/dom",
+     "chart.js",
+     "interactjs",
+     "lit",
+     "pixi.js",
+     "three",
+     "zustand"
+    ]
+   },
+   "lines": {
+    "JavaScript": 142737,
+    "Rust": 13745,
+    "CSS": 7035,
+    "Python": 6033,
+    "HTML": 1923,
+    "Ruby": 1018,
+    "C++": 168
+   },
+   "stale_branch_count": 0,
+   "months": {
+    "2025-12": 1,
+    "2026-09": 7
+   },
+   "first_ns": "2025-12-22",
+   "last_ns": "2026-09-15",
+   "main_language": "JavaScript"
+  },
+  {
+   "name": "Scrapy",
+   "aliases": [],
+   "slot": null,
+   "commits": 712,
+   "merges": 128,
+   "coauthored": {
+    "count": 409,
+    "share": 0.574,
+    "agent": 158,
+    "names": {
+     "Claude Haiku 5.5": 114,
+     "Claude Sonnet 5": 28,
+     "Claude Opus 5.5": 10,
+     "Claude Sonnet 5.5": 4,
+     "Claude": 2,
+     "dependabot[bot]": 1
+    }
+   },
+   "all_hands": 793,
+   "others": [
+    {
+     "name": "google-labs-jules[bot]",
+     "commits": 49,
+     "bot": true
+    },
+    {
+     "name": "Claude",
+     "commits": 22,
+     "bot": true
+    },
+    {
+     "name": "dependabot[bot]",
+     "commits": 9,
+     "bot": true
+    },
+    {
+     "name": "github-actions[bot]",
+     "commits": 1,
+     "bot": true
+    }
+   ],
+   "first": "2025-09-25",
+   "last": "2026-12-13",
+   "commit_days": 42,
+   "months_active": 7,
+   "hours": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    2,
+    0,
+    1,
+    1,
+    4,
+    4,
+    2,
+    3,
+    3,
+    4,
+    4,
+    1,
+    5,
+    1,
+    3,
+    1
+   ],
+   "weekdays": [
+    6,
+    5,
+    8,
+    6,
+    7,
+    4,
+    6
+   ],
+   "weeks": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    19,
+    30,
+    0,
+    173,
+    89,
+    48,
+    0,
+    0,
+    0,
+    0,
+    0,
+    82,
+    73
+   ],
+   "week_days": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    1,
+    0,
+    2,
+    2,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    5,
+    6
+   ],
+   "days": [
+    {
+     "d": "2025-09-25",
+     "h": 15,
+     "n": 6
+    },
+    {
+     "d": "2025-09-26",
+     "h": 12,
+     "n": 1
+    },
+    {
+     "d": "2025-09-27",
+     "h": 8,
+     "n": 6
+    },
+    {
+     "d": "2025-09-28",
+     "h": 13,
+     "n": 17
+    },
+    {
+     "d": "2025-09-29",
+     "h": 15,
+     "n": 3
+    },
+    {
+     "d": "2025-09-30",
+     "h": 14,
+     "n": 6
+    },
+    {
+     "d": "2025-10-01",
+     "h": 17,
+     "n": 4
+    },
+    {
+     "d": "2025-10-02",
+     "h": 7,
+     "n": 20
+    },
+    {
+     "d": "2025-10-03",
+     "h": 13,
+     "n": 9
+    },
+    {
+     "d": "2025-10-04",
+     "h": 22,
+     "n": 18
+    },
+    {
+     "d": "2025-10-05",
+     "h": 0,
+     "n": 19
+    },
+    {
+     "d": "2025-10-06",
+     "h": 16,
+     "n": 13
+    },
+    {
+     "d": "2025-10-07",
+     "h": 12,
+     "n": 5
+    },
+    {
+     "d": "2025-10-08",
+     "h": 17,
+     "n": 5
+    },
+    {
+     "d": "2025-10-09",
+     "h": 12,
+     "n": 2
+    },
+    {
+     "d": "2025-10-10",
+     "h": 18,
+     "n": 2
+    },
+    {
+     "d": "2025-10-13",
+     "h": 13,
+     "n": 7
+    },
+    {
+     "d": "2025-10-14",
+     "h": 16,
+     "n": 33
+    },
+    {
+     "d": "2025-10-15",
+     "h": 8,
+     "n": 2
+    },
+    {
+     "d": "2025-10-16",
+     "h": 16,
+     "n": 16
+    },
+    {
+     "d": "2025-10-17",
+     "h": 14,
+     "n": 3
+    },
+    {
+     "d": "2025-11-09",
+     "h": 17,
+     "n": 1
+    },
+    {
+     "d": "2026-09-18",
+     "h": 13,
+     "n": 17
+    },
+    {
+     "d": "2026-09-20",
+     "h": 22,
+     "n": 2
+    },
+    {
+     "d": "2026-09-21",
+     "h": 11,
+     "n": 30
+    },
+    {
+     "d": "2026-10-07",
+     "h": 18,
+     "n": 82
+    },
+    {
+     "d": "2026-10-08",
+     "h": 5,
+     "n": 91
+    },
+    {
+     "d": "2026-10-13",
+     "h": 23,
+     "n": 3
+    },
+    {
+     "d": "2026-10-14",
+     "h": 20,
+     "n": 86
+    },
+    {
+     "d": "2026-10-21",
+     "h": 20,
+     "n": 21
+    },
+    {
+     "d": "2026-10-22",
+     "h": 17,
+     "n": 27
+    },
+    {
+     "d": "2026-11-30",
+     "h": 20,
+     "n": 13
+    },
+    {
+     "d": "2026-12-02",
+     "h": 20,
+     "n": 10
+    },
+    {
+     "d": "2026-12-04",
+     "h": 21,
+     "n": 16
+    },
+    {
+     "d": "2026-12-05",
+     "h": 18,
+     "n": 5
+    },
+    {
+     "d": "2026-12-06",
+     "h": 22,
+     "n": 38
+    },
+    {
+     "d": "2026-12-07",
+     "h": 19,
+     "n": 15
+    },
+    {
+     "d": "2026-12-08",
+     "h": 18,
+     "n": 13
+    },
+    {
+     "d": "2026-12-09",
+     "h": 20,
+     "n": 15
+    },
+    {
+     "d": "2026-12-11",
+     "h": 15,
+     "n": 11
+    },
+    {
+     "d": "2026-12-12",
+     "h": 12,
+     "n": 4
+    },
+    {
+     "d": "2026-12-13",
+     "h": 10,
+     "n": 15
+    }
+   ],
+   "tz_offsets": {
+    "-0400": 556,
+    "-0500": 156
+   },
+   "active": false,
+   "dormant": false,
+   "archived": false,
+   "stale": false,
+   "stale_since": null,
+   "language": "Python",
+   "stars": 1,
+   "span": "Sep 2025–",
+   "stale_branches": [
+    {
+     "name": "fix/144-lean-docker-extras",
+     "last": "2025-11-09",
+     "author": "Benjamin Russell"
+    }
+   ],
+   "tests": 568,
+   "test_functions": 3311,
+   "workflows": 15,
+   "manifest": {
+    "files": [
+     "Scraping_project/pyproject.toml",
+     "stage2_events/Cargo.toml"
+    ],
+    "deps": [
+     "scrapy",
+     "deltalake",
+     "pyarrow",
+     "pandas",
+     "numpy",
+     "playwright",
+     "scrapy-playwright",
+     "httpx",
+     "aiohttp",
+     "beautifulsoup4",
+     "lxml",
+     "datasketch",
+     "yake",
+     "networkx",
+     "psycopg2-binary",
+     "redis",
+     "confluent-kafka",
+     "prometheus-client",
+     "kubernetes",
+     "pyyaml",
+     "tqdm",
+     "python-dotenv",
+     "click",
+     "psutil",
+     "python-dateutil",
+     "typing-extensions",
+     "pydantic",
+     "jsonlines",
+     "itemadapter",
+     "requests",
+     "w3lib",
+     "twisted",
+     "tenacity",
+     "scraper",
+     "serde_json",
+     "regex",
+     "unicode-normalization"
+    ]
+   },
+   "lines": {
+    "Python": 125204,
+    "JavaScript": 14680,
+    "Rust": 12874,
+    "HTML": 5218,
+    "Shell": 3934,
+    "CSS": 311,
+    "SQL": 232
+   },
+   "stale_branch_count": 1,
+   "ci": {
+    "workflow": "CI/CD Pipeline",
+    "conclusion": "failure",
+    "date": "2026-12-13",
+    "url": "https://github.com/BenjaminSRussell/Scrapy/actions/runs/49134946634",
+    "recent": [
+     "failure",
+     "failure",
+     "failure",
+     "failure",
+     "failure"
+    ]
+   },
+   "months": {
+    "2025-09": 6,
+    "2025-10": 15,
+    "2025-11": 1,
+    "2026-10": 2,
+    "2026-12": 1
+   },
+   "first_ns": "2025-09-25",
+   "last_ns": "2026-12-11",
+   "main_language": "Python"
+  },
+  {
+   "name": "game_engine",
+   "aliases": [],
+   "slot": null,
+   "commits": 548,
+   "merges": 88,
+   "coauthored": {
+    "count": 34,
+    "share": 0.062,
+    "agent": 12,
+    "names": {
+     "Claude Haiku 4.5": 5,
+     "Claude Haiku 5.5": 4,
+     "Claude Opus 5.5": 2,
+     "Claude Sonnet 5.5": 1
+    }
+   },
+   "all_hands": 644,
+   "others": [
+    {
+     "name": "google-labs-jules[bot]",
+     "commits": 95,
+     "bot": true
+    },
+    {
+     "name": "Claude",
+     "commits": 1,
+     "bot": true
+    }
+   ],
+   "first": "2026-01-04",
+   "last": "2026-12-13",
+   "commit_days": 15,
+   "months_active": 4,
+   "hours": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1
+   ],
+   "weekdays": [
+    3,
+    3,
+    3,
+    1,
+    1,
+    1,
+    3
+   ],
+   "weeks": [
+    0,
+    0,
+    1,
+    233,
+    278,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    28,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    5
+   ],
+   "week_days": [
+    0,
+    0,
+    1,
+    5,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    2
+   ],
+   "days": [
+    {
+     "d": "2026-01-04",
+     "h": 8,
+     "n": 1
+    },
+    {
+     "d": "2026-01-05",
+     "h": 12,
+     "n": 9
+    },
+    {
+     "d": "2026-01-06",
+     "h": 8,
+     "n": 6
+    },
+    {
+     "d": "2026-01-07",
+     "h": 14,
+     "n": 16
+    },
+    {
+     "d": "2026-01-09",
+     "h": 9,
+     "n": 1
+    },
+    {
+     "d": "2026-01-11",
+     "h": 17,
+     "n": 201
+    },
+    {
+     "d": "2026-01-12",
+     "h": 8,
+     "n": 32
+    },
+    {
+     "d": "2026-01-13",
+     "h": 16,
+     "n": 246
+    },
+    {
+     "d": "2026-10-13",
+     "h": 23,
+     "n": 5
+    },
+    {
+     "d": "2026-10-14",
+     "h": 0,
+     "n": 21
+    },
+    {
+     "d": "2026-10-15",
+     "h": 18,
+     "n": 2
+    },
+    {
+     "d": "2026-11-30",
+     "h": 20,
+     "n": 1
+    },
+    {
+     "d": "2026-12-02",
+     "h": 21,
+     "n": 2
+    },
+    {
+     "d": "2026-12-12",
+     "h": 11,
+     "n": 1
+    },
+    {
+     "d": "2026-12-13",
+     "h": 10,
+     "n": 4
+    }
+   ],
+   "tz_offsets": {
+    "-0500": 520,
+    "-0400": 28
+   },
+   "active": false,
+   "dormant": true,
+   "archived": false,
+   "stale": false,
+   "stale_since": null,
+   "language": "C",
+   "stars": 0,
+   "span": "Jan 2026–",
+   "stale_branches": [],
+   "tests": 7,
+   "test_functions": null,
+   "workflows": 1,
+   "manifest": {
+    "files": [
+     "Package.swift"
+    ],
+    "deps": []
+   },
+   "lines": {
+    "C": 180100,
+    "Swift": 87485,
+    "GLSL": 4528,
+    "Python": 4478,
+    "Metal": 3688,
+    "Objective-C": 1498,
+    "Shell": 334,
+    "C++": 308,
+    "Lua": 151
+   },
+   "stale_branch_count": 0,
+   "months": {
+    "2026-01": 7
+   },
+   "first_ns": "2026-01-04",
+   "last_ns": "2026-01-13",
+   "main_language": "C"
+  },
+  {
+   "name": "BenjaminSRussell",
+   "aliases": [],
+   "slot": null,
+   "commits": 192,
+   "merges": 5,
+   "coauthored": {
+    "count": 4,
+    "share": 0.021,
+    "agent": 3,
+    "names": {
+     "Claude Haiku 5.5": 2,
+     "Claude Opus 5.5": 1
+    }
+   },
+   "all_hands": 194,
+   "others": [
+    {
+     "name": "Claude",
+     "commits": 1,
+     "bot": true
+    },
+    {
+     "name": "github-actions[bot]",
+     "commits": 1,
+     "bot": true
+    }
+   ],
+   "first": "2025-11-22",
+   "last": "2026-12-13",
+   "commit_days": 15,
+   "months_active": 5,
+   "hours": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    3,
+    0,
+    0,
+    1,
+    0,
+    1,
+    2,
+    0,
+    1,
+    0
+   ],
+   "weekdays": [
+    2,
+    2,
+    1,
+    1,
+    2,
+    5,
+    2
+   ],
+   "weeks": [
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    122,
+    43,
+    0,
+    15,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    6
+   ],
+   "week_days": [
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    1,
+    0,
+    3,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    2
+   ],
+   "days": [
+    {
+     "d": "2025-11-22",
+     "h": 11,
+     "n": 1
+    },
+    {
+     "d": "2025-12-15",
+     "h": 17,
+     "n": 1
+    },
+    {
+     "d": "2025-12-27",
+     "h": 14,
+     "n": 1
+    },
+    {
+     "d": "2025-12-30",
+     "h": 20,
+     "n": 1
+    },
+    {
+     "d": "2026-09-18",
+     "h": 14,
+     "n": 92
+    },
+    {
+     "d": "2026-09-19",
+     "h": 8,
+     "n": 20
+    },
+    {
+     "d": "2026-09-20",
+     "h": 22,
+     "n": 10
+    },
+    {
+     "d": "2026-09-21",
+     "h": 10,
+     "n": 43
+    },
+    {
+     "d": "2026-10-07",
+     "h": 14,
+     "n": 4
+    },
+    {
+     "d": "2026-10-08",
+     "h": 7,
+     "n": 9
+    },
+    {
+     "d": "2026-10-09",
+     "h": 7,
+     "n": 2
+    },
+    {
+     "d": "2026-10-13",
+     "h": 20,
+     "n": 1
+    },
+    {
+     "d": "2026-12-05",
+     "h": 19,
+     "n": 1
+    },
+    {
+     "d": "2026-12-12",
+     "h": 12,
+     "n": 3
+    },
+    {
+     "d": "2026-12-13",
+     "h": 9,
+     "n": 3
+    }
+   ],
+   "tz_offsets": {
+    "-0400": 181,
+    "-0500": 11
+   },
+   "active": false,
+   "dormant": false,
+   "archived": false,
+   "stale": false,
+   "stale_since": null,
+   "language": "Python",
+   "stars": 1,
+   "span": "Nov 2025–",
+   "stale_branches": [],
+   "tests": 13,
+   "test_functions": 250,
+   "workflows": 4,
+   "manifest": {
+    "files": [
+     "Cargo.toml"
+    ],
+    "deps": [
+     "clap",
+     "regex",
+     "serde_json",
+     "similar",
+     "toml"
+    ]
+   },
+   "lines": {
+    "Python": 18712,
+    "Rust": 4095,
+    "JavaScript": 414,
+    "Shell": 65
+   },
+   "stale_branch_count": 0,
+   "months": {
+    "2025-11": 1,
+    "2025-12": 2,
+    "2026-09": 1,
+    "2026-10": 1
+   },
+   "first_ns": "2025-11-22",
+   "last_ns": "2026-10-09",
+   "main_language": "Python"
+  }
+ ],
+ "commits": 2271,
+ "merges": 469,
+ "coauthored_total": {
+  "count": 856,
+  "share": 0.377,
+  "agent": 364,
+  "agent_share": 0.16,
+  "names": {
+   "Claude Haiku 5.5": 282,
+   "Claude Opus 5.5": 41,
+   "Claude Sonnet 5": 28,
+   "Claude Haiku 4.5": 6,
+   "Claude Sonnet 5.5": 5,
+   "Claude": 2,
+   "dependabot[bot]": 1
+  }
+ },
+ "agent_authored": {
+  "total": 168,
+  "names": {
+   "google-labs-jules[bot]": 144,
+   "Claude": 24
+  },
+  "automation": {
+   "dependabot[bot]": 9,
+   "github-actions[bot]": 2
+  }
+ },
+ "all_hands": 2450,
+ "first_commit": "2025-09-25",
+ "days_surveyed": 444,
+ "hours": [
+  2,
+  1,
+  0,
+  0,
+  2,
+  2,
+  0,
+  4,
+  6,
+  4,
+  3,
+  5,
+  7,
+  4,
+  6,
+  3,
+  4,
+  7,
+  8,
+  6,
+  10,
+  4,
+  5,
+  3
+ ],
+ "weekdays": [
+  15,
+  15,
+  17,
+  11,
+  13,
+  12,
+  13
+ ],
+ "hours_basis": "author-local commit-days",
+ "tz_offsets": {
+  "-0400": 1260,
+  "-0500": 1011
+ },
+ "variation": {
+  "hour": 20,
+  "year": 2026,
+  "prior_hour": 12,
+  "annual_change": null,
+  "basis_days": [
+   73,
+   23
+  ],
+  "min_basis_days": 60
+ },
+ "weeks": [
+  {
+   "start": "2025-12-15",
+   "n": 6,
+   "days": 1,
+   "sweep": 6,
+   "repos": {
+    "Data_science_dev": 5,
+    "BenjaminSRussell": 1
+   }
+  },
+  {
+   "start": "2025-12-22",
+   "n": 4,
+   "days": 2,
+   "sweep": 0,
+   "repos": {
+    "Data_science_dev": 3,
+    "BenjaminSRussell": 1
+   }
+  },
+  {
+   "start": "2025-12-29",
+   "n": 2,
+   "days": 2,
+   "sweep": 0,
+   "repos": {
+    "game_engine": 1,
+    "BenjaminSRussell": 1
+   }
+  },
+  {
+   "start": "2026-01-05",
+   "n": 234,
+   "days": 5,
+   "sweep": 2,
+   "repos": {
+    "Data_science_dev": 1,
+    "game_engine": 233
+   }
+  },
+  {
+   "start": "2026-01-12",
+   "n": 278,
+   "days": 2,
+   "sweep": 0,
+   "repos": {
+    "game_engine": 278
+   }
+  },
+  {
+   "start": "2026-01-19",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-01-26",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-02-02",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-02-09",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-02-16",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-02-23",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-03-02",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-03-09",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-03-16",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-03-23",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-03-30",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-04-06",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-04-13",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-04-20",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-04-27",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-05-04",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-05-11",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-05-18",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-05-25",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-06-01",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-06-08",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-06-15",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-06-22",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-06-29",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-07-06",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-07-13",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-07-20",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-07-27",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-08-03",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-08-10",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-08-17",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-08-24",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-08-31",
+   "n": 108,
+   "days": 4,
+   "sweep": 0,
+   "repos": {
+    "Data_science_dev": 108
+   }
+  },
+  {
+   "start": "2026-09-07",
+   "n": 37,
+   "days": 2,
+   "sweep": 0,
+   "repos": {
+    "Data_science_dev": 37
+   }
+  },
+  {
+   "start": "2026-09-14",
+   "n": 146,
+   "days": 4,
+   "sweep": 121,
+   "repos": {
+    "Data_science_dev": 5,
+    "Scrapy": 19,
+    "BenjaminSRussell": 122
+   }
+  },
+  {
+   "start": "2026-09-21",
+   "n": 73,
+   "days": 1,
+   "sweep": 73,
+   "repos": {
+    "Scrapy": 30,
+    "BenjaminSRussell": 43
+   }
+  },
+  {
+   "start": "2026-09-28",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-10-05",
+   "n": 496,
+   "days": 3,
+   "sweep": 494,
+   "repos": {
+    "Data_science_dev": 308,
+    "Scrapy": 173,
+    "BenjaminSRussell": 15
+   }
+  },
+  {
+   "start": "2026-10-12",
+   "n": 155,
+   "days": 3,
+   "sweep": 155,
+   "repos": {
+    "Data_science_dev": 37,
+    "Scrapy": 89,
+    "game_engine": 28,
+    "BenjaminSRussell": 1
+   }
+  },
+  {
+   "start": "2026-10-19",
+   "n": 48,
+   "days": 2,
+   "sweep": 0,
+   "repos": {
+    "Scrapy": 48
+   }
+  },
+  {
+   "start": "2026-10-26",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-11-02",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-11-09",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-11-16",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-11-23",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-11-30",
+   "n": 188,
+   "days": 5,
+   "sweep": 188,
+   "repos": {
+    "Data_science_dev": 102,
+    "Scrapy": 82,
+    "game_engine": 3,
+    "BenjaminSRussell": 1
+   }
+  },
+  {
+   "start": "2026-12-07",
+   "n": 297,
+   "days": 6,
+   "sweep": 286,
+   "repos": {
+    "Data_science_dev": 213,
+    "Scrapy": 73,
+    "game_engine": 5,
+    "BenjaminSRussell": 6
+   }
+  }
+ ],
+ "tide": {
+  "hw": {
+   "start": "2026-10-05",
+   "n": 496,
+   "cause": "Data_science_dev",
+   "cause_days": 2,
+   "cause_share": 0.621,
+   "sweep_share": 0.996
+  },
+  "lw": {
+   "start": "2026-11-23",
+   "n": 0
+  },
+  "median": 0,
+  "slack": {
+   "start": "2026-11-02",
+   "end": "2026-11-29",
+   "month": "2026-11",
+   "n": 0
+  }
+ },
+ "sweeps": [
+  {
+   "date": "2025-12-15",
+   "repos": 2,
+   "names": [
+    "BenjaminSRussell",
+    "Data_science_dev"
+   ]
+  },
+  {
+   "date": "2026-01-09",
+   "repos": 2,
+   "names": [
+    "Data_science_dev",
+    "game_engine"
+   ]
+  },
+  {
+   "date": "2026-09-18",
+   "repos": 2,
+   "names": [
+    "BenjaminSRussell",
+    "Scrapy"
+   ]
+  },
+  {
+   "date": "2026-09-20",
+   "repos": 2,
+   "names": [
+    "BenjaminSRussell",
+    "Scrapy"
+   ]
+  },
+  {
+   "date": "2026-09-21",
+   "repos": 2,
+   "names": [
+    "BenjaminSRussell",
+    "Scrapy"
+   ]
+  },
+  {
+   "date": "2026-10-07",
+   "repos": 3,
+   "names": [
+    "BenjaminSRussell",
+    "Data_science_dev",
+    "Scrapy"
+   ]
+  },
+  {
+   "date": "2026-10-08",
+   "repos": 3,
+   "names": [
+    "BenjaminSRussell",
+    "Data_science_dev",
+    "Scrapy"
+   ]
+  },
+  {
+   "date": "2026-10-13",
+   "repos": 4,
+   "names": [
+    "BenjaminSRussell",
+    "Data_science_dev",
+    "Scrapy",
+    "game_engine"
+   ]
+  },
+  {
+   "date": "2026-10-14",
+   "repos": 3,
+   "names": [
+    "Data_science_dev",
+    "Scrapy",
+    "game_engine"
+   ]
+  },
+  {
+   "date": "2026-10-15",
+   "repos": 2,
+   "names": [
+    "Data_science_dev",
+    "game_engine"
+   ]
+  },
+  {
+   "date": "2026-11-30",
+   "repos": 3,
+   "names": [
+    "Data_science_dev",
+    "Scrapy",
+    "game_engine"
+   ]
+  },
+  {
+   "date": "2026-12-02",
+   "repos": 2,
+   "names": [
+    "Scrapy",
+    "game_engine"
+   ]
+  },
+  {
+   "date": "2026-12-04",
+   "repos": 2,
+   "names": [
+    "Data_science_dev",
+    "Scrapy"
+   ]
+  },
+  {
+   "date": "2026-12-05",
+   "repos": 3,
+   "names": [
+    "BenjaminSRussell",
+    "Data_science_dev",
+    "Scrapy"
+   ]
+  },
+  {
+   "date": "2026-12-06",
+   "repos": 2,
+   "names": [
+    "Data_science_dev",
+    "Scrapy"
+   ]
+  },
+  {
+   "date": "2026-12-07",
+   "repos": 2,
+   "names": [
+    "Data_science_dev",
+    "Scrapy"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "repos": 2,
+   "names": [
+    "Data_science_dev",
+    "Scrapy"
+   ]
+  },
+  {
+   "date": "2026-12-09",
+   "repos": 2,
+   "names": [
+    "Data_science_dev",
+    "Scrapy"
+   ]
+  },
+  {
+   "date": "2026-12-12",
+   "repos": 4,
+   "names": [
+    "BenjaminSRussell",
+    "Data_science_dev",
+    "Scrapy",
+    "game_engine"
+   ]
+  },
+  {
+   "date": "2026-12-13",
+   "repos": 4,
+   "names": [
+    "BenjaminSRussell",
+    "Data_science_dev",
+    "Scrapy",
+    "game_engine"
+   ]
+  }
+ ],
+ "sweep_dates": [
+  "2025-12-15",
+  "2026-01-09",
+  "2026-09-18",
+  "2026-09-20",
+  "2026-09-21",
+  "2026-10-07",
+  "2026-10-08",
+  "2026-10-13",
+  "2026-10-14",
+  "2026-10-15",
+  "2026-11-30",
+  "2026-12-02",
+  "2026-12-04",
+  "2026-12-05",
+  "2026-12-06",
+  "2026-12-07",
+  "2026-12-08",
+  "2026-12-09",
+  "2026-12-12",
+  "2026-12-13"
+ ],
+ "sweep_threshold": 2
+}
