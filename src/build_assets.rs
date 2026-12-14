@@ -36,6 +36,7 @@ pub static REGISTRY: &[&dyn Sheet] = &[
     &crate::instruments::Instruments,
     &crate::log_sheet::Log,
     &crate::footer::Footer,
+    &crate::soundings::Soundings,
 ];
 
 /// The registered sheet called `name`.

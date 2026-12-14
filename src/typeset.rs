@@ -1110,3 +1110,153 @@ impl Typeset {
         self.exclude.push((name.to_string(), x, y, w, h));
     }
 }
+
+// ---- ported for sheet: soundings ----
+
+/// `_SUBSCRIPT`: a digit's encoded subscript (U+2080-2089); anything else as is.
+fn subscript(c: char) -> char {
+    match c.to_digit(10) {
+        Some(d) => char::from_u32(0x2080 + d).unwrap_or(c),
+        None => c,
+    }
+}
+
+/// Optional arguments of `sounding()` beyond value, x and y.
+#[derive(Clone, Default)]
+pub struct SoundingOpts<'a> {
+    pub sub: Option<&'a str>,
+    /// "measured" (the default), "illustrative" or "datum"
+    pub truth: Option<&'a str>,
+    /// "texture" (the default), "label", ...
+    pub role: Option<&'a str>,
+    /// "middle" (the default)
+    pub anchor: Option<&'a str>,
+    pub edition: &'a str,
+    pub scale: Option<&'a str>,
+    pub fill: Option<&'a str>,
+    pub key: Option<String>,
+    pub opacity: Option<f64>,
+}
+
+impl Typeset {
+    /// `sounding(value, x, y, ...)`: a chart sounding through the glyph library, digits upright (measured,
+    /// datum) or italic (illustrative); `sub` in the encoded subscript digits (else 0.6x digits dropped 0.15 em);
+    /// datum underlined. The run is registered origin="sounding", semantic only for role="label".
+    pub fn sounding(
+        &mut self,
+        value: &str,
+        x: Num,
+        y: Num,
+        o: &SoundingOpts,
+    ) -> Result<String, String> {
+        let truth = o.truth.unwrap_or("measured");
+        if !matches!(truth, "measured" | "illustrative" | "datum") {
+            return Err(format!(
+                "truth must be measured|illustrative|datum, got {}",
+                repr(&Value::from(truth))
+            ));
+        }
+        let role = o.role.unwrap_or("texture");
+        let anchor = o.anchor.unwrap_or("middle");
+        let (ed, sc) = norm_edition(o.edition, o.scale);
+        let italic = truth == "illustrative";
+        let r = if role == "label" {
+            if italic { "label-italic" } else { "label" }
+        } else if role == "texture" || role == "texture-italic" {
+            if italic { "texture-italic" } else { "texture" }
+        } else {
+            role
+        };
+        let res = resolve(r, ed, Some(sc), None, None, None)?;
+        let subs: String = o
+            .sub
+            .map(|s| s.chars().map(subscript).collect())
+            .unwrap_or_default();
+        let has_subs = if subs.is_empty() {
+            true
+        } else {
+            let face = self.face(&res.font)?;
+            subs.chars()
+                .all(|c| face.font.cmap.contains_key(&(c as u32)))
+        };
+        let theme = tokens::theme(ed);
+        let fill = o.fill.unwrap_or(theme.ink);
+        let semantic = role == "label";
+        let base = Opts {
+            fill: Some(fill),
+            semantic: Some(semantic),
+            truth: Some(truth),
+            key: o.key.clone(),
+            edition: ed,
+            scale: Some(sc),
+            opacity: o.opacity,
+            ..Default::default()
+        };
+        let mut out;
+        let run_ix;
+        if has_subs {
+            let s = format!("{value}{subs}");
+            out = self.text_use(
+                &s,
+                x,
+                y,
+                r,
+                &Opts {
+                    anchor: Some(anchor),
+                    ..base.clone()
+                },
+            )?;
+            run_ix = self.runs.len() - 1;
+        } else {
+            let sub = o.sub.unwrap_or("");
+            let w_main = self.text_width(value, r, &base)?;
+            let sub_sz = Num::F(round_n(res.size.f() * 0.6, 1));
+            let w_sub = self.text_width(
+                sub,
+                r,
+                &Opts {
+                    size: Some(sub_sz),
+                    ..base.clone()
+                },
+            )?;
+            let x0 = anchor_x(x, Num::F(w_main + w_sub), anchor);
+            out = self.text_use(value, x0, y, r, &base)?;
+            run_ix = self.runs.len() - 1;
+            out += &self.text_use(
+                sub,
+                Num::F(x0.f() + w_main),
+                Num::F(y.f() + 0.15 * res.size.f()),
+                r,
+                &Opts {
+                    semantic: Some(false),
+                    truth: None,
+                    key: None,
+                    size: Some(sub_sz),
+                    ..base.clone()
+                },
+            )?;
+            if let Some(last) = self.runs.last_mut() {
+                last.origin = "sounding".into();
+            }
+            let run = &mut self.runs[run_ix];
+            run.x1 = Num::F(x0.f() + w_main + w_sub);
+            run.text = format!("{value}{subs}");
+        }
+        let run = &mut self.runs[run_ix];
+        run.origin = "sounding".into();
+        if truth == "datum" {
+            let yy = y.f() + 1.0;
+            let op = match o.opacity {
+                Some(v) => format!(" opacity=\"{}\"", float_repr(v)),
+                None => String::new(),
+            };
+            out += &format!(
+                "<path d=\"M{} {}H{}\" stroke=\"{fill}\" stroke-width=\".8\" fill=\"none\"{op}/>",
+                ntos(run.x0.f()),
+                ntos(yy),
+                ntos(run.x1.f())
+            );
+        }
+        Ok(out)
+    }
+}

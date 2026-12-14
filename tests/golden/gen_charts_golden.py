@@ -12,6 +12,7 @@ touches the committed assets/), and writes every SVG plus build-report.json to o
     tests/golden/charts_log_nosounding/   `log --no-sounding` (the profile workflow's second build)
     tests/golden/charts_log_noheartbeat/  `log --no-heartbeat` (the cursor-only branch)
     tests/golden/charts_footer/ `footer`, every edition
+    tests/golden/charts_soundings/  `soundings`, every edition
 
 The report's two path fields ("svg", "stats") use the OS separator in Python (os.path.relpath); they are
 written with "/" so the goldens are the same on every OS, and the Rust test normalises its own the same way.
@@ -36,6 +37,7 @@ BUILDS = [
     ("charts_log_nosounding", ["--no-sounding", "log"], ["assets/log.json"]),
     ("charts_log_noheartbeat", ["--no-heartbeat", "log"], ["assets/log.json"]),
     ("charts_footer", ["footer"], []),
+    ("charts_soundings", ["soundings"], []),
 ]
 
 
