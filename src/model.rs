@@ -312,6 +312,12 @@ pub fn date_fromisoformat(s: &str) -> Option<Date> {
 
 /// `validate(stats, today)` (check.py never passes `allow_failed` or a schema).
 pub fn validate(stats: &Value, today: Date) -> PyResult<Vec<String>> {
+    validate_opts(stats, today, false)
+}
+
+/// `validate(stats, today, allow_failed=...)`: build_stats re-stamps the cache as mode
+/// cache-failed and lets that mode through.
+pub fn validate_opts(stats: &Value, today: Date, allow_failed: bool) -> PyResult<Vec<String>> {
     let mut errs: Vec<String> = Vec::new();
     if !stats.is_object() {
         return Ok(vec!["stats is not an object".into()]);
@@ -337,7 +343,8 @@ pub fn validate(stats: &Value, today: Date) -> PyResult<Vec<String>> {
     let empty_obj = Value::Object(Default::default());
     let prov = py::or(g("provenance"), &empty_obj);
     let mode = py::get(prov, "mode")?;
-    if !(eq(mode, &"live".into()) || eq(mode, &"cache".into())) {
+    let failed_ok = allow_failed && eq(mode, &"cache-failed".into());
+    if !(eq(mode, &"live".into()) || eq(mode, &"cache".into()) || failed_ok) {
         errs.push(format!(
             "provenance.mode must be live|cache, got {}",
             repr(mode)
