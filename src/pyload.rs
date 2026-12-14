@@ -17,6 +17,10 @@ pub fn load(path: &Path) -> Result<Value, String> {
                 std::io::ErrorKind::NotFound => {
                     format!("[Errno 2] No such file or directory: {shown}")
                 }
+                // Windows Python opens a directory as EACCES; POSIX says EISDIR.
+                std::io::ErrorKind::IsADirectory if !cfg!(windows) => {
+                    format!("[Errno 21] Is a directory: {shown}")
+                }
                 std::io::ErrorKind::PermissionDenied | std::io::ErrorKind::IsADirectory => {
                     format!("[Errno 13] Permission denied: {shown}")
                 }
@@ -270,7 +274,12 @@ impl Parser<'_> {
                 if i >= c.len() || c[i] != ',' {
                     return Err(Err0("Expecting ',' delimiter", i));
                 }
+                let comma = i;
                 i = self.ws(i + 1);
+                if i < c.len() && c[i] == '}' {
+                    // CPython 3.13+ names the trailing comma (the version CI and the workflows run).
+                    return Err(Err0("Illegal trailing comma before end of object", comma));
+                }
             }
         }
         Ok(i + 1)
@@ -289,7 +298,11 @@ impl Parser<'_> {
                 if i >= c.len() || c[i] != ',' {
                     return Err(Err0("Expecting ',' delimiter", i));
                 }
+                let comma = i;
                 i = self.ws(i + 1);
+                if i < c.len() && c[i] == ']' {
+                    return Err(Err0("Illegal trailing comma before end of array", comma));
+                }
             }
         }
         Ok(i + 1)
@@ -316,10 +329,10 @@ mod tests {
                 "{\"a\": 1 \"b\"}",
                 Some("Expecting ',' delimiter: line 1 column 9 (char 8)"),
             ),
-            ("[1,]", Some("Expecting value: line 1 column 4 (char 3)")),
+            ("[1,]", Some("Illegal trailing comma before end of array: line 1 column 3 (char 2)")),
             (
                 "{\"a\": 1,}",
-                Some("Expecting property name enclosed in double quotes: line 1 column 9 (char 8)"),
+                Some("Illegal trailing comma before end of object: line 1 column 8 (char 7)"),
             ),
             ("{}\n{}", Some("Extra data: line 2 column 1 (char 3)")),
             (
