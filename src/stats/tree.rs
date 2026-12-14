@@ -109,10 +109,10 @@ static TEST_PATTERNS: LazyLock<Vec<Regex>> = LazyLock::new(|| {
 });
 static WORKFLOW: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"^\.github/workflows/[^/]+\.ya?ml$").unwrap());
-static RUST_TEST: LazyLock<BytesRegex> = LazyLock::new(|| {
+pub static RUST_TEST: LazyLock<BytesRegex> = LazyLock::new(|| {
     BytesRegex::new(r"(?m-u)^[ \t]*#\[[ \t]*(?:(?:tokio::)?test|rstest)[ \t]*[\](]").unwrap()
 });
-static PY_TEST: LazyLock<BytesRegex> = LazyLock::new(|| {
+pub static PY_TEST: LazyLock<BytesRegex> = LazyLock::new(|| {
     BytesRegex::new(r"(?m-u)^[ \t]*(?:async[ \t]+)?def[ \t]+test_\w*[ \t]*\(").unwrap()
 });
 static PY_COLLECTED: LazyLock<Regex> =
