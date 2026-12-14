@@ -1,7 +1,7 @@
 //! `bsr charts` against the original Python build (`tests/golden/gen_charts_golden.py`): on the committed fixture
 //! (tests/fixtures/stats.json) every edition of each ported sheet (the hero: `golden/charts`; `_blank`:
-//! `golden/charts_blank`; `instruments`: `golden/charts_instruments`) and the build report must be byte-identical
-//! to Python's.
+//! `golden/charts_blank`; `instruments`: `golden/charts_instruments`; `log`: `golden/charts_log*`, with
+//! assets/log.json) and the build report must be byte-identical to Python's.
 //!
 //! The run happens in a scratch root (chart.toml, the fonts and the fixture copied in), laid out like the repository,
 //! so the report's repo-relative paths are the same as in the golden. Those two path fields use the OS separator
@@ -51,6 +51,17 @@ fn read_golden(p: &Path) -> String {
 /// Build `sheets` (None: the default build) on the fixture in a scratch root and compare every file and the
 /// report with the Python goldens in `tests/golden/<folder>/` (which must hold `n` sheet-editions).
 fn assert_matches_python(folder: &str, sheets: Option<Vec<String>>, n: usize) {
+    assert_matches_python_with(folder, sheets, n, false, true);
+}
+
+/// [`assert_matches_python`] with the run's `--no-sounding` and `--heartbeat`/`--no-heartbeat` flags.
+fn assert_matches_python_with(
+    folder: &str,
+    sheets: Option<Vec<String>>,
+    n: usize,
+    no_sounding: bool,
+    heartbeat: bool,
+) {
     let repo = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
     let golden = repo.join("tests").join("golden").join(folder);
     let root = PathBuf::from(env!("CARGO_TARGET_TMPDIR")).join(format!("{folder}-golden"));
@@ -61,6 +72,11 @@ fn assert_matches_python(folder: &str, sheets: Option<Vec<String>>, n: usize) {
         &repo.join("scripts").join("fonts"),
         &root.join("scripts").join("fonts"),
     );
+    std::fs::create_dir_all(root.join("assets")).unwrap();
+    copy_lf(
+        &repo.join("assets").join("log.json"),
+        &root.join("assets").join("log.json"),
+    );
     let stats = root.join("tests").join("fixtures").join("stats.json");
     copy_lf(
         &repo.join("tests").join("fixtures").join("stats.json"),
@@ -69,13 +85,14 @@ fn assert_matches_python(folder: &str, sheets: Option<Vec<String>>, n: usize) {
 
     let args = Args {
         editions: None,
-        no_sounding: false,
+        no_sounding,
         sheets,
         out: root.join("assets").join("v9"),
         report: root.join("assets").join("build-report.json"),
         cfg: root.join("chart.toml"),
         stats: stats.clone(),
         quiet: true,
+        heartbeat,
     };
     let problems = build_assets::run(&root, &args).expect("build failed");
     assert_eq!(problems, 0, "the fixture builds clean in Python");
@@ -147,4 +164,24 @@ fn blank_editions_and_report_match_python() {
 fn instruments_editions_and_report_match_python() {
     clear_env();
     assert_matches_python("charts_instruments", Some(vec!["instruments".into()]), 6);
+}
+
+#[test]
+fn log_editions_and_report_match_python() {
+    clear_env();
+    assert_matches_python_with("charts_log", Some(vec!["log".into()]), 6, false, true);
+    assert_matches_python_with(
+        "charts_log_nosounding",
+        Some(vec!["log".into()]),
+        6,
+        true,
+        true,
+    );
+    assert_matches_python_with(
+        "charts_log_noheartbeat",
+        Some(vec!["log".into()]),
+        6,
+        false,
+        false,
+    );
 }

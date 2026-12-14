@@ -490,3 +490,320 @@ impl Timeline {
 fn json_strings(v: &[String]) -> Value {
     Value::Array(v.iter().cloned().map(Value::from).collect())
 }
+
+// ---- ported for sheet: log ----
+//
+// `typed()` and `cursor()` (the log's heartbeat line and its cursor), with the `set(..., exempt=True)`, the
+// `_LCG` and the `_inject` they use, and the one `anim()` shape the cursor's blink needs (a discrete 1 s
+// opacity loop). Python tags the typing records `cls="typed-burst"`, which `opening_end()` skips; this port's
+// records carry no class, so a typed-burst record is stored with `end = inf`, the other thing `opening_end()`
+// skips (nothing else reads `end`, and the records are discrete, so `continuous_windows()` skips them too).
+
+/// `_LCG`: the deterministic 31-bit typing cadence, seeded on a row index.
+struct Lcg {
+    state: u64,
+}
+
+impl Lcg {
+    fn new(seed: i64) -> Lcg {
+        Lcg {
+            state: ((seed as i128 * 2654435761 + 12345) & 0x7FFF_FFFF) as u64,
+        }
+    }
+    fn uniform(&mut self) -> f64 {
+        self.state = (self.state * 1103515245 + 12345) & 0x7FFF_FFFF;
+        self.state as f64 / 2147483648.0
+    }
+}
+
+static OPEN_TAG: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"(?s)^\s*<([A-Za-z][\w:-]*)((?:\s+[^<>]*?)?)\s*(/?)>").unwrap());
+static ANY_TAG: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"(?s)<(/?)([A-Za-z][\w:-]*)[^<>]*?(/?)>").unwrap());
+
+/// `_single_element(markup)`: (tag, attrs, self-closing, content) when `markup` is exactly one element.
+fn single_element(markup: &str) -> Option<(String, String, bool, String)> {
+    let m = OPEN_TAG.captures(markup)?;
+    let tag = m[1].to_string();
+    let attrs = m[2].to_string();
+    let selfclose = &m[3] == "/";
+    let rest = &markup[m.get(0).unwrap().end()..];
+    if selfclose {
+        return if rest.trim().is_empty() {
+            Some((tag, attrs, true, String::new()))
+        } else {
+            None
+        };
+    }
+    let mut depth = 1;
+    for mm in ANY_TAG.captures_iter(rest) {
+        if &mm[1] == "/" {
+            depth -= 1;
+            if depth == 0 {
+                let whole = mm.get(0).unwrap();
+                let content = rest[..whole.start()].to_string();
+                let trailing = &rest[whole.end()..];
+                if !trailing.trim().is_empty() || mm[2] != tag {
+                    return None;
+                }
+                return Some((tag, attrs, false, content));
+            }
+        } else if &mm[3] != "/" {
+            depth += 1;
+        }
+    }
+    None
+}
+
+/// `_inject(inner, attr, child)`: `attr` on `inner`'s own tag and `child` inside it when `inner` is one element,
+/// else both on a wrapping `<g>`.
+fn inject(inner: &str, attr: &str, child: &str) -> String {
+    let Some((tag, attrs, selfclose, content)) = single_element(inner) else {
+        return format!("<g {attr}>{child}{inner}</g>");
+    };
+    let attrs = attrs.trim_end();
+    let attr_name = attr.split('=').next().unwrap_or("");
+    let has_re = Regex::new(&format!(r#"\s{}="[^"]*""#, regex::escape(attr_name))).unwrap();
+    let spaced = format!(" {attrs}");
+    let head = if has_re.is_match(&spaced) {
+        let replaced = has_re.replace_all(&spaced, regex::NoExpand(&format!(" {attr}")));
+        format!("<{tag} {}", replaced.trim())
+    } else if !attrs.is_empty() {
+        format!("<{tag}{attrs} {attr}")
+    } else {
+        format!("<{tag} {attr}")
+    };
+    if selfclose {
+        format!("{head}>{child}</{tag}>")
+    } else {
+        format!("{head}>{child}{content}</{tag}>")
+    }
+}
+
+impl Timeline {
+    /// `_snap_begin(begin, what)`
+    fn snap_begin(&mut self, begin: f64, what: &str) -> f64 {
+        if self.on_grid(begin) {
+            return begin;
+        }
+        let s = self.snap(begin);
+        self.snapped.push((what.to_string(), begin, s));
+        s
+    }
+
+    /// `set(attr, to, begin, exempt=True)`: a typing instant, off the grid by nature.
+    fn set_exempt(&mut self, attr: &str, to: i64, begin: f64) -> Result<String, String> {
+        if begin < 0.0 {
+            return Err("begin < 0".into());
+        }
+        let geometry = GEOMETRY_ATTRS.contains(&attr);
+        self.anims.push(Anim {
+            attr: attr.to_string(),
+            begin,
+            dur: 0.0,
+            end: begin,
+            loop_: false,
+            discrete: true,
+            geometry,
+            changes: 1,
+            key_times: Vec::new(),
+            still: to,
+            name: None,
+            values: vec![to.to_string()],
+        });
+        if geometry {
+            return Err(format!(
+                "set on geometry attribute {}",
+                repr(&Value::from(attr))
+            ));
+        }
+        if !self.motion {
+            return Ok(String::new());
+        }
+        Ok(format!(
+            "<set attributeName=\"{attr}\" to=\"{to}\" begin=\"{}\"/>",
+            s(begin)
+        ))
+    }
+
+    /// `typed(s, x, y, role, begin, seed, glyphs=items)` with the default pace (36–60 ms), space (0.16 s) and
+    /// dash (0.22 s): `glyphs` is the prebuilt per-character `(fragment, advance)` list, "" for a space.
+    /// Returns (`<g class="typed">…</g>`, end, per-glyph times).
+    pub fn typed(
+        &mut self,
+        s: &str,
+        begin: f64,
+        seed: i64,
+        glyphs: &[(String, f64)],
+    ) -> Result<(String, f64, Vec<f64>), String> {
+        let (pace0, pace1, space, dash) = (0.036, 0.06, 0.16, 0.22);
+        let chars: Vec<char> = s.chars().collect();
+        if glyphs.len() != chars.len() {
+            return Err(format!(
+                "typed(): {} glyph entries for {} characters",
+                glyphs.len(),
+                chars.len()
+            ));
+        }
+        if begin < 0.0 {
+            return Err("begin < 0".into());
+        }
+        let mut rng = Lcg::new(seed);
+        let mut t = begin;
+        let mut out = String::new();
+        let mut times = Vec::with_capacity(chars.len());
+        for (i, ch) in chars.iter().enumerate() {
+            if i > 0 && chars[i - 1] == ' ' {
+                t += space;
+            }
+            if *ch == '-' && chars.get(i + 1) == Some(&'-') && (i == 0 || chars[i - 1] != '-') {
+                t += dash;
+            }
+            let frag = &glyphs[i].0;
+            let tt = round_n(t, 3);
+            times.push(tt);
+            if !frag.is_empty() {
+                if self.motion {
+                    let set = self.set_exempt("opacity", 1, tt)?;
+                    out.push_str(&inject(frag, "opacity=\"0\"", &set));
+                } else {
+                    out.push_str(frag);
+                }
+            }
+            t += pace0 + rng.uniform() * (pace1 - pace0);
+        }
+        let end = round_n(t, 3);
+        self.anims.push(Anim {
+            attr: "opacity".into(),
+            begin,
+            dur: end - begin,
+            end: f64::INFINITY, // a typed-burst: see the block comment
+            loop_: false,
+            discrete: true,
+            geometry: false,
+            changes: times.len() as i64,
+            key_times: Vec::new(),
+            still: 1,
+            name: None,
+            values: Vec::new(),
+        });
+        Ok((format!("<g class=\"typed\">{out}</g>"), end, times))
+    }
+
+    /// `anim("opacity", [1, 0], 1.0, begin, repeat="indefinite", key_times=[0, 0.5], discrete=True, still=1,
+    /// cls="loop", name=name)`: the cursor's blink.
+    fn blink(&mut self, begin: f64, name: Option<&str>) -> Result<String, String> {
+        if begin < 0.0 {
+            return Err("begin < 0".into());
+        }
+        let dur = 1.0;
+        Self::check_period(dur, "opacity loop")?;
+        let kts = [0.0, 0.5];
+        let begin = self.snap_begin(begin, "opacity begin");
+        for k in kts {
+            let inst = begin + k * dur;
+            if !self.on_grid(inst) {
+                return Err(format!(
+                    "discrete instant {} s off the {} s grid (opacity, begin {}, keyTime {})",
+                    fixed(inst, 3),
+                    crate::pyfmt::g(self.quantum),
+                    crate::pyfmt::g(begin),
+                    crate::pyfmt::g(k)
+                ));
+            }
+        }
+        let values = vec!["1".to_string(), "0".to_string()];
+        self.anims.push(Anim {
+            attr: "opacity".into(),
+            begin,
+            dur,
+            end: f64::INFINITY,
+            loop_: true,
+            discrete: true,
+            geometry: false,
+            changes: 2,
+            key_times: kts.to_vec(),
+            still: 1,
+            name: name.map(String::from),
+            values: values.clone(),
+        });
+        if !self.motion {
+            return Ok(String::new());
+        }
+        let id = name
+            .map(|n| format!("id=\"{}-{n}\" ", self.sheet))
+            .unwrap_or_default();
+        Ok(format!(
+            "<animate {id}attributeName=\"opacity\" begin=\"{}\" dur=\"{}\" repeatCount=\"indefinite\" calcMode=\"discrete\" values=\"{}\" keyTimes=\"{}\"/>",
+            s(begin),
+            s(dur),
+            values.join(";"),
+            kts.iter().map(|k| f(*k, 6)).collect::<Vec<_>>().join(";")
+        ))
+    }
+
+    /// `cursor(times, xs, y, w, h, blink_begin, fill, name=name)` (no `end_x`): a rect riding a discrete
+    /// translate through `xs` at `times`, then a 1 s blink from `blink_begin`. Still: parked at the last x.
+    #[allow(clippy::too_many_arguments)]
+    pub fn cursor(
+        &mut self,
+        times: &[f64],
+        xs: &[f64],
+        y: f64,
+        w: f64,
+        h: f64,
+        blink_begin: Option<f64>,
+        fill: &str,
+        name: Option<&str>,
+    ) -> Result<String, String> {
+        if xs.len() != times.len() {
+            return Err("cursor(): xs and times differ in length".into());
+        }
+        let last_x = *xs.last().ok_or("cursor(): no positions")?;
+        if !self.motion {
+            return Ok(format!(
+                "<rect x=\"0\" y=\"{}\" width=\"{}\" height=\"{}\" fill=\"{fill}\" transform=\"translate({} 0)\"/>",
+                f(y, 4),
+                f(w, 4),
+                f(h, 4),
+                f(last_x, 4)
+            ));
+        }
+        let (t0, t1) = (times[0], times[times.len() - 1]);
+        let dur = if t1 - t0 >= 0.001 { t1 - t0 } else { 0.001 };
+        let vals: Vec<String> = xs.iter().map(|px| format!("{} 0", f(*px, 4))).collect();
+        let kts: Vec<f64> = times.iter().map(|tt| (tt - t0) / dur).collect();
+        self.anims.push(Anim {
+            attr: "transform".into(),
+            begin: t0,
+            dur,
+            end: f64::INFINITY, // a typed-burst: see the block comment
+            loop_: false,
+            discrete: true,
+            geometry: false,
+            changes: times.len() as i64 - 1,
+            key_times: kts.clone(),
+            still: 0,
+            name: name.map(String::from),
+            values: vals.clone(),
+        });
+        let ride = format!(
+            "<animateTransform attributeName=\"transform\" type=\"translate\" begin=\"{}\" dur=\"{}\" fill=\"freeze\" calcMode=\"discrete\" values=\"{}\" keyTimes=\"{}\"/>",
+            s(t0),
+            s(dur),
+            vals.join(";"),
+            kts.iter().map(|k| f(*k, 4)).collect::<Vec<_>>().join(";")
+        );
+        let blink = match blink_begin {
+            Some(b) => self.blink(b, name.map(|n| format!("{n}-blink")).as_deref())?,
+            None => String::new(),
+        };
+        Ok(format!(
+            "<rect class=\"typed\" x=\"0\" y=\"{}\" width=\"{}\" height=\"{}\" fill=\"{fill}\" transform=\"translate({} 0)\">{ride}{blink}</rect>",
+            f(y, 4),
+            f(w, 4),
+            f(h, 4),
+            f(xs[0], 4)
+        ))
+    }
+}

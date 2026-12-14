@@ -65,7 +65,7 @@ enum Cmd {
         /// Draw from cache (marks the report and stats as cache-failed)
         #[arg(long)]
         no_sounding: bool,
-        /// Type the heartbeat line on the log (default; accepted for parity, the hero has no log)
+        /// Type the heartbeat line on the log (default)
         #[arg(long, conflicts_with = "no_heartbeat")]
         heartbeat: bool,
         #[arg(long)]
@@ -344,7 +344,7 @@ fn main() -> ExitCode {
             stats,
             no_sounding,
             heartbeat: _,
-            no_heartbeat: _,
+            no_heartbeat,
             list,
             quiet,
         } => {
@@ -379,6 +379,7 @@ fn main() -> ExitCode {
                 cfg: cfg.unwrap_or_else(|| root.join("chart.toml")),
                 stats: stats.unwrap_or_else(|| root.join("assets").join("stats.json")),
                 quiet,
+                heartbeat: !no_heartbeat,
             };
             match build_assets::run(&root, &args) {
                 Ok(0) => ExitCode::SUCCESS,

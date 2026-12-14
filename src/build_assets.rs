@@ -34,6 +34,7 @@ pub static REGISTRY: &[&dyn Sheet] = &[
     &crate::hero::Hero,
     &crate::blank::Blank,
     &crate::instruments::Instruments,
+    &crate::log_sheet::Log,
 ];
 
 /// The registered sheet called `name`.
@@ -52,6 +53,12 @@ pub struct Ctx<'a> {
     pub no_sounding: bool,
     /// `SIZES[ed.scale]`
     pub size: (i64, i64),
+    /// `load_log(cfg)`: assets/log.json, or None when missing or unreadable
+    pub log: Option<&'a Value>,
+    /// `--heartbeat` (default) / `--no-heartbeat`
+    pub heartbeat: bool,
+    /// the repository root (`ROOT`)
+    pub root: &'a Path,
 }
 
 /// A sheet's build: the document (whole, from `edition::svg`, or a bare body the runner wraps), and what
@@ -92,6 +99,8 @@ pub struct Args {
     pub cfg: PathBuf,
     pub stats: PathBuf,
     pub quiet: bool,
+    /// `--heartbeat` (default) / `--no-heartbeat`: the log types its heartbeat line
+    pub heartbeat: bool,
 }
 
 /// `os.path.abspath`: absolute, `.` and `..` folded.
@@ -267,6 +276,8 @@ fn build_one(
     stats_sha: &str,
     no_sounding: bool,
     k: &mut Typeset,
+    log: Option<&Value>,
+    heartbeat: bool,
 ) -> Result<Built, String> {
     let sheet = sh.name();
     let (w, h) = sh.size(ed.scale);
@@ -281,6 +292,9 @@ fn build_one(
         sheet,
         no_sounding,
         size: (w, h),
+        log,
+        heartbeat,
+        root,
     })?;
     let mut doc = out.doc;
     if crate::pyv::strip(&doc).is_empty() {
@@ -392,6 +406,18 @@ fn build_one(
     })
 }
 
+/// `load_log(cfg)`: `[log] path` (default assets/log.json) under the root, or None when missing or unreadable.
+fn load_log(cfg: &Value, root: &Path) -> Option<Value> {
+    let lc = get(cfg, "log");
+    let p = if has(lc, "path") {
+        crate::pyv::to_str(get(lc, "path"))
+    } else {
+        "assets/log.json".to_string()
+    };
+    let text = std::fs::read_to_string(root.join(p)).ok()?;
+    serde_json::from_str(&text).ok()
+}
+
 /// `built_stamp(data)`: SOURCE_DATE_EPOCH, else the stats' own timestamp, else now.
 fn built_stamp(data: &Value) -> String {
     if let Ok(sde) = std::env::var("SOURCE_DATE_EPOCH")
@@ -489,6 +515,7 @@ pub fn run(root: &Path, a: &Args) -> Result<usize, String> {
     let mut sheets_out = Map::new();
     let mut poem: Vec<(String, String)> = Vec::new();
     let mut k = Typeset::new(&root);
+    let log = load_log(&cfg, &root);
     for name in &names {
         let Some(sh) = sheet(name) else {
             let msg = if root
@@ -527,6 +554,8 @@ pub fn run(root: &Path, a: &Args) -> Result<usize, String> {
                 &stats_sha,
                 a.no_sounding,
                 &mut k,
+                log.as_ref(),
+                a.heartbeat,
             ) {
                 Ok(b) => b,
                 Err(e) => {
