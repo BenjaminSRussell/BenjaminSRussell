@@ -101,6 +101,24 @@ enum Cmd {
         #[arg(long)]
         width: bool,
     },
+    /// Put the sheets on the orphan `chart` branch as one force-pushed commit, as scripts/publish_chart.py
+    Publish {
+        /// Build the commit object, print the tree, push nothing
+        #[arg(long)]
+        dry_run: bool,
+        #[arg(long, default_value = bsr::publish::BRANCH)]
+        branch: String,
+        #[arg(long, default_value = "origin")]
+        remote: String,
+        /// Build report (default assets/build-report.json)
+        #[arg(long)]
+        report: Option<PathBuf>,
+        /// Social preview folder (default social/)
+        #[arg(long)]
+        social: Option<PathBuf>,
+        #[arg(short, long)]
+        message: Option<String>,
+    },
     /// The chart's gate, as scripts/check.py: exit 0 pass, 1 fail, 2 pass with warnings, 3 could not check
     Check {
         /// All three tiers
@@ -165,6 +183,31 @@ fn main() -> ExitCode {
                 no_sheet_alts,
             };
             run_readme(&root, &args)
+        }
+        Cmd::Publish {
+            dry_run,
+            branch,
+            remote,
+            report,
+            social,
+            message,
+        } => {
+            let root = build_assets::abspath(&cli.root);
+            let opts = bsr::publish::Opts {
+                branch,
+                remote,
+                dry_run,
+                report: report.unwrap_or_else(|| root.join("assets").join("build-report.json")),
+                social: social.unwrap_or_else(|| root.join("social")),
+                message,
+            };
+            match bsr::publish::publish(&root, &opts) {
+                Ok(code) => ExitCode::from(code as u8),
+                Err(e) => {
+                    eprintln!("{}", e.render());
+                    ExitCode::from(1)
+                }
+            }
         }
         Cmd::Check {
             ci,

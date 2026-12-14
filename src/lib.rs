@@ -11,6 +11,7 @@ pub mod font;
 pub mod hero;
 pub mod logsim;
 pub mod model;
+pub mod publish;
 pub mod pyfmt;
 pub mod pyjson;
 pub mod pyload;
