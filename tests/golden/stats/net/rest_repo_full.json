@@ -1,0 +1,17 @@
+{
+  "result": {
+    "stars": 7,
+    "archived": false,
+    "pushed": "2026-11-30",
+    "created": "2023-04-05",
+    "language": "Rust",
+    "fork": false,
+    "default_branch": "main"
+  },
+  "calls": [
+    [
+      "repos/FakeUser/alpha",
+      null
+    ]
+  ]
+}

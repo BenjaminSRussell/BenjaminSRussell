@@ -1,0 +1,17 @@
+{
+  "result": {
+    "stars": 0,
+    "archived": true,
+    "pushed": null,
+    "created": null,
+    "language": null,
+    "fork": false,
+    "default_branch": "main"
+  },
+  "calls": [
+    [
+      "repos/FakeUser/beta",
+      null
+    ]
+  ]
+}

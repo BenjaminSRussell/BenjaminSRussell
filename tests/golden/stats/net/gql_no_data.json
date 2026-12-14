@@ -1,0 +1,26 @@
+{
+  "raised": true,
+  "request": {
+    "url": "https://api.github.com/graphql",
+    "headers": [
+      [
+        "user-agent",
+        "profile-stats (+https://github.com/BenjaminSRussell/BenjaminSRussell)"
+      ],
+      [
+        "accept",
+        "application/vnd.github+json"
+      ],
+      [
+        "authorization",
+        "bearer t0ken"
+      ],
+      [
+        "content-type",
+        "application/json"
+      ]
+    ],
+    "body": "{\"query\": \"\\nquery($login: String!, $from: DateTime!, $to: DateTime!) {\\n  user(login: $login) {\\n    contributionsCollection(from: $from, to: $to) {\\n      totalCommitContributions\\n      totalIssueContributions\\n      totalPullRequestContributions\\n      totalPullRequestReviewContributions\\n      restrictedContributionsCount\\n      contributionCalendar { totalContributions weeks { contributionDays { contributionCount date } } }\\n      commitContributionsByRepository(maxRepositories: 100) {\\n        repository { name owner { login } isPrivate }\\n        contributions { totalCount }\\n      }\\n    }\\n  }\\n}\", \"variables\": {\"login\": \"FakeUser\"}}",
+    "timeout": 30
+  }
+}

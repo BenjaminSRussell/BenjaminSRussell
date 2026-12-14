@@ -1,0 +1,116 @@
+{
+  "result": [
+    {
+      "repo": "",
+      "tag": "",
+      "date": null,
+      "title": "no n",
+      "url": "",
+      "source": "hand"
+    },
+    {
+      "repo": "",
+      "tag": "7",
+      "date": null,
+      "title": "",
+      "url": "",
+      "source": "hand"
+    },
+    {
+      "repo": "",
+      "tag": "N0",
+      "date": null,
+      "title": "zero",
+      "url": "",
+      "source": "hand"
+    },
+    {
+      "repo": "flag",
+      "tag": "X1",
+      "date": null,
+      "title": "With tag",
+      "url": "https://example.invalid/x",
+      "source": "hand"
+    },
+    {
+      "repo": "empty",
+      "tag": "v0.0.1",
+      "date": "2025-12-31",
+      "title": "fakepkg 0.0.1 on PyPI",
+      "url": "https://pypi.org/project/fakepkg/0.0.1/",
+      "source": "pypi"
+    },
+    {
+      "repo": "FakeUser",
+      "tag": "ddddddd",
+      "date": "2026-02-01",
+      "title": "noreplyé",
+      "url": "https://github.com/FakeUser/FakeUser/commit/dddddddddddddddddddddddddddddddddddddddd",
+      "source": "commit"
+    },
+    {
+      "repo": "FakeUser",
+      "tag": "bbbbbbb",
+      "date": "2026-03-01",
+      "title": "by address, evening local",
+      "url": "https://github.com/FakeUser/FakeUser/commit/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "source": "commit"
+    },
+    {
+      "repo": "empty",
+      "tag": "v0.1.0",
+      "date": "2026-03-01",
+      "title": "fakepkg 0.1.0 on PyPI",
+      "url": "https://pypi.org/project/fakepkg/0.1.0/",
+      "source": "pypi"
+    },
+    {
+      "repo": "empty",
+      "tag": "v0.1.5",
+      "date": "2026-03-01",
+      "title": "fakepkg 0.1.5 on PyPI",
+      "url": "https://pypi.org/project/fakepkg/0.1.5/",
+      "source": "pypi"
+    },
+    {
+      "repo": "FakeUser",
+      "tag": "aaaaaaa",
+      "date": "2026-03-02",
+      "title": "later string, earlier instant? no: later",
+      "url": "https://github.com/FakeUser/FakeUser/commit/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "source": "commit"
+    },
+    {
+      "repo": "FakeUser",
+      "tag": "fffffff",
+      "date": "2026-03-02",
+      "title": "same instant as the first",
+      "url": "https://github.com/FakeUser/FakeUser/commit/ffffffffffffffffffffffffffffffffffffffff",
+      "source": "commit"
+    },
+    {
+      "repo": "",
+      "tag": "N3",
+      "date": "2026-05",
+      "title": "Light moved",
+      "url": "",
+      "source": "hand",
+      "body": "The light at the point moved.",
+      "cite": "NtM 1/26"
+    },
+    {
+      "repo": "empty",
+      "tag": "v0.2.0",
+      "date": "2026-06-01",
+      "title": "fakepkg 0.2.0 on PyPI",
+      "url": "https://pypi.org/project/fakepkg/0.2.0/",
+      "source": "pypi"
+    }
+  ],
+  "calls": [
+    [
+      "repos/FakeUser/empty/releases?per_page=100",
+      null
+    ]
+  ]
+}

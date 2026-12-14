@@ -1,0 +1,12 @@
+{
+  "result": {
+    "Rust": 90000,
+    "Python": 30000
+  },
+  "calls": [
+    [
+      "repos/FakeUser/alpha/languages",
+      "t0ken"
+    ]
+  ]
+}

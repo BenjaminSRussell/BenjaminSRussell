@@ -1,0 +1,9 @@
+{
+  "result": null,
+  "calls": [
+    [
+      "repos/FakeUser/beta/releases?per_page=100",
+      null
+    ]
+  ]
+}

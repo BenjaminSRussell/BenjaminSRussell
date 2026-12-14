@@ -1,0 +1,75 @@
+{
+  "result": {
+    "alpha": {
+      "stars": 7,
+      "archived": false,
+      "pushed": "2026-11-30",
+      "created": "2023-04-05",
+      "language": "Rust",
+      "fork": false,
+      "default_branch": "main",
+      "languages": {
+        "Rust": 90000,
+        "Python": 30000
+      }
+    },
+    "beta": {
+      "stars": 0,
+      "archived": true,
+      "pushed": null,
+      "created": null,
+      "language": null,
+      "fork": false,
+      "default_branch": "main",
+      "languages": {}
+    },
+    "eps": {
+      "stars": null,
+      "archived": false,
+      "pushed": null,
+      "created": null,
+      "language": null,
+      "fork": false,
+      "default_branch": "main",
+      "languages": {}
+    }
+  },
+  "calls": [
+    [
+      "repos/FakeUser/alpha",
+      null
+    ],
+    [
+      "repos/FakeUser/alpha/languages",
+      null
+    ],
+    [
+      "repos/FakeUser/beta",
+      null
+    ],
+    [
+      "repos/FakeUser/beta/languages",
+      null
+    ],
+    [
+      "repos/FakeUser/gamma",
+      null
+    ],
+    [
+      "repos/FakeUser/delta",
+      null
+    ],
+    [
+      "repos/FakeUser/eps",
+      null
+    ],
+    [
+      "repos/FakeUser/eps/languages",
+      null
+    ],
+    [
+      "repos/FakeUser/zeta",
+      null
+    ]
+  ]
+}

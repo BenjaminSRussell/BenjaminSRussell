@@ -1,0 +1,33 @@
+{
+  "result": {
+    "project": "fakepkg",
+    "version": "0.0.0",
+    "date": null,
+    "releases": 5,
+    "status": "9 - odd thing",
+    "wheels": [],
+    "uploads": [
+      {
+        "version": "0.0.1",
+        "date": "2025-12-31",
+        "time": "2025-12-31T23:59:59"
+      },
+      {
+        "version": "0.1.5",
+        "date": "2026-03-01",
+        "time": "2026-03-01T09:00:00"
+      },
+      {
+        "version": "0.1.0",
+        "date": "2026-03-01",
+        "time": "2026-03-01T10:00:00"
+      },
+      {
+        "version": "0.2.0",
+        "date": "2026-06-01",
+        "time": "2026-06-01T09:00:00"
+      }
+    ],
+    "stale": false
+  }
+}
