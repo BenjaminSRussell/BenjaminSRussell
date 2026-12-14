@@ -248,9 +248,12 @@ fn default_build_is_the_hero() {
         text(&o.stdout).lines().next().unwrap(),
         "sheets: hero · on request: soundings approaches log instruments footer"
     );
-    // each supporting sheet is known (its module exists), not "no sheet module"
+    // each supporting sheet not yet ported is known (its module exists), not "no sheet module"
     let t = Tmp::new("known");
-    for name in &ALL_SHEETS[1..] {
+    for name in ALL_SHEETS[1..]
+        .iter()
+        .filter(|n| bsr::build_assets::sheet(n).is_none())
+    {
         let o = build(&t.0, &[name], &[]);
         let err = text(&o.stderr);
         assert!(

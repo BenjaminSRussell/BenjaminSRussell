@@ -537,7 +537,8 @@ fn gaz_name(repo: &Value, spec: &Value) -> PyResult<String> {
     })
 }
 
-fn chart_name(name: &str, data: &Value, cfg: &Value) -> PyResult<String> {
+/// `gazetteer.name_of(repo_name, data, cfg)`: the one chart name for a repository (the hero and sheet 2 print it).
+pub fn chart_name(name: &str, data: &Value, cfg: &Value) -> PyResult<String> {
     let repos = get(data, "repos");
     let repo_items: Vec<Value> = if has(data, "repos") {
         as_seq(repos)?

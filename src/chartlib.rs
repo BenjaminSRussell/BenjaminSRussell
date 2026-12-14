@@ -803,6 +803,71 @@ pub fn symbol_defs(theme: &Theme, prefix: &str, edition: &str) -> String {
     parts.concat()
 }
 
+// ---- ported for sheet: soundings ----
+
+/// `field.monotone_path(pts, baseline)`: Fritsch–Carlson monotone cubic through points of increasing x, one-decimal
+/// coordinates; with a baseline the path closes down to it (a filled tide curve).
+pub fn monotone_path(pts: &[Pt], baseline: Option<f64>) -> String {
+    let n = pts.len();
+    if n == 0 {
+        return String::new();
+    }
+    if n == 1 {
+        return format!("M{} {}", fmt(pts[0].0), fmt(pts[0].1));
+    }
+    let xs: Vec<f64> = pts.iter().map(|p| p.0).collect();
+    let ys: Vec<f64> = pts.iter().map(|p| p.1).collect();
+    let dx: Vec<f64> = (0..n - 1).map(|i| xs[i + 1] - xs[i]).collect();
+    let dy: Vec<f64> = (0..n - 1).map(|i| ys[i + 1] - ys[i]).collect();
+    let delta: Vec<f64> = (0..n - 1)
+        .map(|i| if dx[i] != 0.0 { dy[i] / dx[i] } else { 0.0 })
+        .collect();
+    let mut m = vec![0.0f64; n];
+    m[0] = delta[0];
+    m[n - 1] = delta[n - 2];
+    for i in 1..n - 1 {
+        if delta[i - 1] * delta[i] <= 0.0 {
+            m[i] = 0.0;
+        } else {
+            let (w1, w2) = (2.0 * dx[i] + dx[i - 1], dx[i] + 2.0 * dx[i - 1]);
+            m[i] = (w1 + w2) / (w1 / delta[i - 1] + w2 / delta[i]);
+        }
+    }
+    for i in 0..n - 1 {
+        if delta[i] == 0.0 {
+            m[i] = 0.0;
+            m[i + 1] = 0.0;
+        } else {
+            let (a, b) = (m[i] / delta[i], m[i + 1] / delta[i]);
+            let s = a * a + b * b;
+            if s > 9.0 {
+                let t = 3.0 / s.sqrt();
+                m[i] = t * a * delta[i];
+                m[i + 1] = t * b * delta[i];
+            }
+        }
+    }
+    let mut out = format!("M{} {}", fmt(xs[0]), fmt(ys[0]));
+    for i in 0..n - 1 {
+        let h = dx[i];
+        let c1 = (xs[i] + h / 3.0, ys[i] + m[i] * h / 3.0);
+        let c2 = (xs[i + 1] - h / 3.0, ys[i + 1] - m[i + 1] * h / 3.0);
+        out.push_str(&format!(
+            "C{} {} {} {} {} {}",
+            fmt(c1.0),
+            fmt(c1.1),
+            fmt(c2.0),
+            fmt(c2.1),
+            fmt(xs[i + 1]),
+            fmt(ys[i + 1])
+        ));
+    }
+    if let Some(b) = baseline {
+        out.push_str(&format!("V{}H{}Z", fmt(b), fmt(xs[0])));
+    }
+    out
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
