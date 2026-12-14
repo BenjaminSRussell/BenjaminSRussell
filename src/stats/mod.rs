@@ -8,6 +8,7 @@
 use crate::date::Date;
 use serde_json::{json, Value};
 
+pub mod build;
 pub mod derive;
 pub mod github;
 pub mod pypi;
