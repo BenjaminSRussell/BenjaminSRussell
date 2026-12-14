@@ -47,7 +47,13 @@ fn scratch() -> PathBuf {
         .duration_since(UNIX_EPOCH)
         .unwrap()
         .as_nanos();
-    let p = std::env::temp_dir().join(format!("bsr-stats-build-{}-{nanos}", std::process::id()));
+    // Tests run in parallel and Windows' clock is coarse: the counter keeps two scratch dirs apart.
+    static N: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+    let n = N.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+    let p = std::env::temp_dir().join(format!(
+        "bsr-stats-build-{}-{nanos}-{n}",
+        std::process::id()
+    ));
     std::fs::create_dir_all(&p).unwrap();
     p
 }
