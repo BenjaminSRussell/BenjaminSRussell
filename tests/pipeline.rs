@@ -251,6 +251,9 @@ fn default_build_is_the_hero() {
     // each supporting sheet is known (its module exists), not "no sheet module"
     let t = Tmp::new("known");
     for name in &ALL_SHEETS[1..] {
+        if bsr::build_assets::sheet(name).is_some() {
+            continue; // ported: built by the Rust build, covered by tests/charts_parity.rs
+        }
         let o = build(&t.0, &[name], &[]);
         let err = text(&o.stderr);
         assert!(

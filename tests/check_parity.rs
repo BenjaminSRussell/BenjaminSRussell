@@ -74,6 +74,7 @@ fn fast_tier_matches_python() {
         cfg: root.join("chart.toml"),
         stats: root.join("assets").join("stats.json"),
         quiet: true,
+        heartbeat: true,
     };
     assert_eq!(build_assets::run(&root, &args).expect("build failed"), 0);
 

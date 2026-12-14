@@ -10,6 +10,7 @@ pub mod date;
 pub mod edition;
 pub mod font;
 pub mod hero;
+pub mod log_sheet;
 pub mod logsim;
 pub mod model;
 pub mod publish;
