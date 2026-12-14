@@ -1,0 +1,666 @@
+{
+  "repos": [
+    {
+      "dir": "proj",
+      "files": [
+        [
+          "src/main.rs",
+          "fn main() {}\n\n#[cfg(test)]\nmod tests {\n    #[test]\n    fn a() {}\n    #[tokio::test]\n    async fn b() {}\n    #[tokio::test(flavor = \"multi_thread\")]\n    async fn c() {}\n    #[rstest]\n    fn d() {}\n    \t#[ test ]\n    fn e() {}\n    #[testing]\n    fn not_one() {}\n    // #[test]\n    fn nor_this() {}\n}"
+        ],
+        [
+          "src/lib.rs",
+          "pub fn f() {}\n#[test]\nfn t() {}\n"
+        ],
+        [
+          "tests/integration.rs",
+          "#[test]\nfn it() {}\n#[test]\nfn it2() {}\n"
+        ],
+        [
+          "crates/a/tests/deep.rs",
+          "#[rstest]\nfn r() {}\n"
+        ],
+        [
+          "crates/a/src/lib.rs",
+          "//! a\n"
+        ],
+        [
+          "app/test_api.py",
+          "import pytest\n\ndef test_a():\n    pass\n\nasync def test_b ():\n    pass\n\n  def test_(x):\n    pass\n\ndef testx():\n    pass\n\nclass T:\n    def test_method(self):\n        pass\n"
+        ],
+        [
+          "app/thing_test.py",
+          "def test_one():\n    pass\n"
+        ],
+        [
+          "app/helpers.py",
+          "def test_not_collected():\n    pass\n"
+        ],
+        [
+          "app/win.py",
+          "a = 1\r\nb = 2\r\n"
+        ],
+        [
+          "app/lone_cr.py",
+          "a = 1\rb = 2\r"
+        ],
+        [
+          "app/.hidden.py",
+          "x = 1\n"
+        ],
+        [
+          "app/.py",
+          "not python\n"
+        ],
+        [
+          "go/server.go",
+          "package main\n"
+        ],
+        [
+          "go/server_test.go",
+          "package main\n\nfunc TestX(t *testing.T) {}\n"
+        ],
+        [
+          "web/app.ts",
+          "export {}\n"
+        ],
+        [
+          "web/view.tsx",
+          "export {}\n"
+        ],
+        [
+          "web/app.test.ts",
+          "test('x', () => {})\n"
+        ],
+        [
+          "web/c.test.tsx",
+          "test('x', () => {})\n"
+        ],
+        [
+          "web/d.test.js",
+          "test('x', () => {})\n"
+        ],
+        [
+          "web/e.spec.ts",
+          "it('x', () => {})\n"
+        ],
+        [
+          "web/f.spec.js",
+          "it('not a test file', () => {})\n"
+        ],
+        [
+          "web/main.js",
+          "1\n2\n3"
+        ],
+        [
+          "web/comp.jsx",
+          "x\n"
+        ],
+        [
+          "web/mod.mjs",
+          "x\n"
+        ],
+        [
+          "web/index.html",
+          "<p>\n</p>\n"
+        ],
+        [
+          "web/site.css",
+          "a{}\n"
+        ],
+        [
+          "web/site.scss",
+          "a{}\nb{}\n"
+        ],
+        [
+          "ios/Foo.swift",
+          "struct Foo {}\n"
+        ],
+        [
+          "ios/FooTests.swift",
+          "import XCTest\n"
+        ],
+        [
+          "native/a.c",
+          "int a;\n"
+        ],
+        [
+          "native/a.h",
+          "int a;\n"
+        ],
+        [
+          "native/b.cc",
+          "int b;\n"
+        ],
+        [
+          "native/b.cpp",
+          "int b;\n"
+        ],
+        [
+          "native/b.hpp",
+          "int b;\n"
+        ],
+        [
+          "native/bin.c",
+          "MZ\u0000\u0001binary\n"
+        ],
+        [
+          "native/late_nul.c",
+          {
+            "repeat": "a",
+            "times": 9000,
+            "tail": "\u0000\n"
+          }
+        ],
+        [
+          "native/exact.c",
+          {
+            "repeat": "a\n",
+            "times": 262144
+          }
+        ],
+        [
+          "native/huge.c",
+          {
+            "repeat": "x = 1;\n",
+            "times": 90000
+          }
+        ],
+        [
+          "scripts/run.sh",
+          "#!/bin/sh\necho\n"
+        ],
+        [
+          "scripts/run.bash",
+          "echo\n"
+        ],
+        [
+          "db/q.sql",
+          "select 1;\n"
+        ],
+        [
+          "jvm/A.java",
+          "class A {}\n"
+        ],
+        [
+          "jvm/B.kt",
+          "class B\n"
+        ],
+        [
+          "misc/a.rb",
+          "puts 1\n"
+        ],
+        [
+          "misc/empty.lua",
+          ""
+        ],
+        [
+          "misc/a.m",
+          "@end\n"
+        ],
+        [
+          "misc/s.metal",
+          "x\n"
+        ],
+        [
+          "misc/s.glsl",
+          "x\n"
+        ],
+        [
+          "misc/s.vert",
+          "x\n"
+        ],
+        [
+          "misc/s.frag",
+          "x\n"
+        ],
+        [
+          "misc/empty.zig",
+          ""
+        ],
+        [
+          "misc/a.cs",
+          "class A {}\n"
+        ],
+        [
+          "misc/a.php",
+          "<?php\n"
+        ],
+        [
+          "misc/a.r",
+          "x <- 1\n"
+        ],
+        [
+          "misc/Upper.R",
+          "y <- 2\n"
+        ],
+        [
+          "misc/UPPER.PY",
+          "z = 3\n"
+        ],
+        [
+          "misc/.bashrc",
+          "alias x=y\n"
+        ],
+        [
+          "README.md",
+          "# proj\n"
+        ],
+        [
+          "data.json",
+          "{}\n"
+        ],
+        [
+          "node_modules/pkg/test_x.py",
+          "def test_x():\n    pass\n"
+        ],
+        [
+          "vendor/lib.rs",
+          "#[test]\nfn v() {}\n"
+        ],
+        [
+          "target/gen.rs",
+          "fn g() {}\n"
+        ],
+        [
+          "build/x.c",
+          "int x;\n"
+        ],
+        [
+          "dist/y.js",
+          "y\n"
+        ],
+        [
+          ".venv/z.py",
+          "z\n"
+        ],
+        [
+          "venv/z.py",
+          "z\n"
+        ],
+        [
+          "__pycache__/m.py",
+          "m\n"
+        ],
+        [
+          "site-packages/s.py",
+          "s\n"
+        ],
+        [
+          "third_party/t.cc",
+          "t\n"
+        ],
+        [
+          "third_party/tests/x.rs",
+          "#[test]\nfn t() {}\n"
+        ],
+        [
+          "src/engine/gen.c",
+          "int gen;\nint gen2;\n"
+        ],
+        [
+          "src/engine/test_gen.py",
+          "def test_gen():\n    pass\n"
+        ],
+        [
+          "src/engineer.c",
+          "int e;\n"
+        ],
+        [
+          ".github/workflows/ci.yml",
+          "on: push\n"
+        ],
+        [
+          ".github/workflows/release.yaml",
+          "on: push\n"
+        ],
+        [
+          ".github/workflows/notes.txt",
+          "x\n"
+        ],
+        [
+          ".github/workflows/sub/x.yml",
+          "on: push\n"
+        ],
+        [
+          "Cargo.toml",
+          "[package]\nname = \"proj\"\nversion = \"0.1.0\"\n\n[dependencies]\nserde = { version = \"1\", features = [\"derive\"] }\nregex = \"1\"\n\"\" = \"1\"\n\n[dev-dependencies]\nproptest = \"1\"\n\n[target.'cfg(unix)'.dependencies]\nlibc = \"0.2\"\nregex = \"1\"\n\n[dependencies.tokio]\nversion = \"1\"\n"
+        ],
+        [
+          "crates/a/Cargo.toml",
+          "[package]\nname = \"a\"\n[dependencies]\nanyhow = \"1\"\nclap = \"4\"\n"
+        ],
+        [
+          "crates/a/deep/Cargo.toml",
+          "[dependencies]\ndeep = \"1\"\n"
+        ],
+        [
+          "pyproject.toml",
+          "[project]\nname = \"proj\"\ndependencies = [\n  \"pkg00>=1\",\n  \"pkg01>=1\",\n  \"pkg02>=1\",\n  \"pkg03>=1\",\n  \"pkg04>=1\",\n  \"pkg05>=1\",\n  \"pkg06>=1\",\n  \"pkg07>=1\",\n  \"pkg08>=1\",\n  \"pkg09>=1\",\n  \"pkg10>=1\",\n  \"pkg11>=1\",\n  \"pkg12>=1\",\n  \"pkg13>=1\",\n  \"pkg14>=1\",\n  \"pkg15>=1\",\n  \"pkg16>=1\",\n  \"pkg17>=1\",\n  \"pkg18>=1\",\n  \"pkg19>=1\",\n  \"pkg20>=1\",\n  \"pkg21>=1\",\n  \"pkg22>=1\",\n  \"pkg23>=1\",\n  \"pkg24>=1\",\n  \"pkg25>=1\",\n  \"pkg26>=1\",\n  \"pkg27>=1\",\n  \"pkg28>=1\",\n  \"pkg29>=1\",\n  \"Requests[socks] ; python_version > '3.8'\",\n]\n"
+        ],
+        [
+          "web/package.json",
+          "{\"name\": \"web\", \"dependencies\": {\"react\": \"^18\", \"zod\": \"3\"}, \"devDependencies\": {\"vitest\": \"1\"}}\n"
+        ],
+        [
+          "go/go.mod",
+          "module example.invalid/proj\n\ngo 1.22\n\nrequire (\n\tgithub.com/spf13/cobra v1.8.0\n\tgithub.com/foo/bar/v2 v2.0.1\n\tgolang.org/x/sys v0.1.0 // indirect\n)\n\nrequire gopkg.in/yaml.v3 v3.0.1\n"
+        ],
+        [
+          "ios/Package.swift",
+          "// swift-tools-version:5.9\nimport PackageDescription\nlet package = Package(\n  name: \"App\",\n  dependencies: [\n    .package(url: \"https://github.com/apple/swift-argument-parser.git\", from: \"1.0.0\"),\n    .package(name: \"Local\", path: \"../Local\"),\n  ]\n)\n"
+        ],
+        [
+          "requirements.txt",
+          "flask\n"
+        ],
+        [
+          "bad/package.json",
+          "{not json\n"
+        ]
+      ],
+      "gitlinks": [
+        "deps/sub"
+      ]
+    },
+    {
+      "dir": "docs",
+      "files": [
+        [
+          "README.md",
+          "# docs\n"
+        ],
+        [
+          "data.json",
+          "{}\n"
+        ],
+        [
+          "notes/a.txt",
+          "x\n"
+        ]
+      ]
+    },
+    {
+      "dir": "swiftish",
+      "files": [
+        [
+          "Sources/App.swift",
+          "let a = 1\nlet b = 2\n"
+        ],
+        [
+          "tools/gen.py",
+          "print(1)\n"
+        ],
+        [
+          "bin.rs",
+          "\u0000\u0000"
+        ],
+        [
+          "Package.swift",
+          "// swift-tools-version:5.9\nimport PackageDescription\nlet package = Package(\n  name: \"App\",\n  dependencies: [\n    .package(url: \"https://github.com/apple/swift-argument-parser.git\", from: \"1.0.0\"),\n    .package(name: \"Local\", path: \"../Local\"),\n  ]\n)\n"
+        ]
+      ]
+    },
+    {
+      "dir": "binonly",
+      "files": [
+        [
+          "blob.rs",
+          "\u0000x\n"
+        ]
+      ]
+    }
+  ],
+  "configs": {
+    "none": null,
+    "empty": {},
+    "empty_lines": {
+      "lines": {}
+    },
+    "empty_dirs": {
+      "lines": {
+        "exclude_dirs": []
+      }
+    },
+    "custom": {
+      "lines": {
+        "exclude_dirs": [
+          "app",
+          "web"
+        ],
+        "exclude": {
+          "proj": [
+            "/native/",
+            "go"
+          ],
+          "other": [
+            "x"
+          ],
+          "bad": "notalist",
+          "none": []
+        }
+      }
+    },
+    "string_dirs": {
+      "lines": {
+        "exclude_dirs": "ab"
+      }
+    },
+    "chart": {
+      "lines": {
+        "exclude_dirs": [
+          "node_modules",
+          "vendor",
+          "target",
+          "build",
+          "dist",
+          ".venv",
+          "venv",
+          "__pycache__",
+          "site-packages",
+          "third_party"
+        ],
+        "exclude": {
+          "game_engine": [
+            "src/engine"
+          ]
+        }
+      }
+    }
+  },
+  "runs": [
+    [
+      "proj",
+      "proj",
+      "chart"
+    ],
+    [
+      "proj",
+      "game_engine",
+      "chart"
+    ],
+    [
+      "proj",
+      "proj",
+      "none"
+    ],
+    [
+      "proj",
+      "proj",
+      "custom"
+    ],
+    [
+      "proj",
+      "proj",
+      "empty_dirs"
+    ],
+    [
+      "docs",
+      "docs",
+      "chart"
+    ],
+    [
+      "swiftish",
+      "swiftish",
+      "chart"
+    ],
+    [
+      "binonly",
+      "binonly",
+      "none"
+    ]
+  ],
+  "deps": [
+    [
+      "Cargo.toml",
+      "[package]\nname = \"proj\"\nversion = \"0.1.0\"\n\n[dependencies]\nserde = { version = \"1\", features = [\"derive\"] }\nregex = \"1\"\n\"\" = \"1\"\n\n[dev-dependencies]\nproptest = \"1\"\n\n[target.'cfg(unix)'.dependencies]\nlibc = \"0.2\"\nregex = \"1\"\n\n[dependencies.tokio]\nversion = \"1\"\n"
+    ],
+    [
+      "Cargo.toml",
+      "[package]\nname = \"a\"\n[dependencies]\nanyhow = \"1\"\nclap = \"4\"\n"
+    ],
+    [
+      "Cargo.toml",
+      "[dependencies]\na = \"1\"\n[target.x.dev-dependencies]\nb = \"1\"\n[target.y.dependencies]\nc = 1\n"
+    ],
+    [
+      "Cargo.toml",
+      "dependencies = \"x\"\n"
+    ],
+    [
+      "Cargo.toml",
+      "dependencies = 0\n[target.z.dependencies]\nq = 1\n"
+    ],
+    [
+      "Cargo.toml",
+      "dependencies = [1]\n"
+    ],
+    [
+      "Cargo.toml",
+      "target = [\"a\"]\n[dependencies]\nx = 1\n"
+    ],
+    [
+      "Cargo.toml",
+      "[dependencies]\nx = 1\n[target]\nz = 1\n"
+    ],
+    [
+      "Cargo.toml",
+      "[dependencies\nbroken"
+    ],
+    [
+      "Cargo.toml",
+      "[dependencies]\nb = 1\na = 1\nb.version = 2\n"
+    ],
+    [
+      "Cargo.toml",
+      "[dependencies]\r\nwin = \"1\"\r\n"
+    ],
+    [
+      "pyproject.toml",
+      "[project]\nname = \"proj\"\ndependencies = [\n  \"pkg00>=1\",\n  \"pkg01>=1\",\n  \"pkg02>=1\",\n  \"pkg03>=1\",\n  \"pkg04>=1\",\n  \"pkg05>=1\",\n  \"pkg06>=1\",\n  \"pkg07>=1\",\n  \"pkg08>=1\",\n  \"pkg09>=1\",\n  \"pkg10>=1\",\n  \"pkg11>=1\",\n  \"pkg12>=1\",\n  \"pkg13>=1\",\n  \"pkg14>=1\",\n  \"pkg15>=1\",\n  \"pkg16>=1\",\n  \"pkg17>=1\",\n  \"pkg18>=1\",\n  \"pkg19>=1\",\n  \"pkg20>=1\",\n  \"pkg21>=1\",\n  \"pkg22>=1\",\n  \"pkg23>=1\",\n  \"pkg24>=1\",\n  \"pkg25>=1\",\n  \"pkg26>=1\",\n  \"pkg27>=1\",\n  \"pkg28>=1\",\n  \"pkg29>=1\",\n  \"Requests[socks] ; python_version > '3.8'\",\n]\n"
+    ],
+    [
+      "pyproject.toml",
+      "[project]\ndependencies = [\"requests>=2\", \"  Django[x]\", \"-bad\", \"\\u3000spaced\", \"numpy\", \"NUMPY\"]\n[tool.poetry.dependencies]\npython = \"^3.11\"\nClick = \"8\"\n"
+    ],
+    [
+      "pyproject.toml",
+      "[project]\ndependencies = \"ab\"\n"
+    ],
+    [
+      "pyproject.toml",
+      "[project.dependencies]\nx = 1\n"
+    ],
+    [
+      "pyproject.toml",
+      "[project]\ndependencies = [1]\n"
+    ],
+    [
+      "pyproject.toml",
+      "project = \"s\"\n"
+    ],
+    [
+      "pyproject.toml",
+      "project = \"\"\n[tool.poetry.dependencies]\nA = 1\n"
+    ],
+    [
+      "pyproject.toml",
+      "[tool.poetry]\ndependencies = [\"Aa\", \"python\", \"PYTHON\"]\n"
+    ],
+    [
+      "pyproject.toml",
+      "[tool.poetry]\ndependencies = \"Py\"\n"
+    ],
+    [
+      "pyproject.toml",
+      "[tool.poetry]\ndependencies = [1]\n"
+    ],
+    [
+      "pyproject.toml",
+      "[project]\ndependencies = true\n"
+    ],
+    [
+      "pyproject.toml",
+      "tool = 1\n"
+    ],
+    [
+      "pyproject.toml",
+      "[tool]\npoetry = []\n[project]\ndependencies = [\"kept\"]\n"
+    ],
+    [
+      "package.json",
+      "{\"name\": \"web\", \"dependencies\": {\"react\": \"^18\", \"zod\": \"3\"}, \"devDependencies\": {\"vitest\": \"1\"}}\n"
+    ],
+    [
+      "package.json",
+      "{\"dependencies\": [\"a\"]}"
+    ],
+    [
+      "package.json",
+      "[1, 2]"
+    ],
+    [
+      "package.json",
+      "{not json"
+    ],
+    [
+      "package.json",
+      "{\"dependencies\": null}"
+    ],
+    [
+      "package.json",
+      "{\"dependencies\": {\"a\": 1, \"b\": 1, \"a\": 2, \"\": 3}}"
+    ],
+    [
+      "package.json",
+      "{\"dependencies\": {}}"
+    ],
+    [
+      "go.mod",
+      "module example.invalid/proj\n\ngo 1.22\n\nrequire (\n\tgithub.com/spf13/cobra v1.8.0\n\tgithub.com/foo/bar/v2 v2.0.1\n\tgolang.org/x/sys v0.1.0 // indirect\n)\n\nrequire gopkg.in/yaml.v3 v3.0.1\n"
+    ],
+    [
+      "go.mod",
+      "require (\r\n\tg/h/ v1.0.0\r\n\t/ v1\r\n\tv2 v1.0.0\r\n\tnoversion\r\n\ta/b/v3x v3.0.0\r\n)\r\nreplace a => b v1.0.0\nrequire z v1 // indirect\nrequire\tw/x v1.0.0\nrequire  y/z  v0.0.1\n"
+    ],
+    [
+      "go.mod",
+      "require (\n\tk/l v1\n\trequire m/n v2\n)\nk2/l2 v1\n"
+    ],
+    [
+      "Package.swift",
+      "// swift-tools-version:5.9\nimport PackageDescription\nlet package = Package(\n  name: \"App\",\n  dependencies: [\n    .package(url: \"https://github.com/apple/swift-argument-parser.git\", from: \"1.0.0\"),\n    .package(name: \"Local\", path: \"../Local\"),\n  ]\n)\n"
+    ],
+    [
+      "Package.swift",
+      ".package(url: \"https://x/y/\", from: \"1\")\n.package(name: \"N\", url: \"https://a/b.git\")\n.package(path: \"../Local\")\n.package(\n  url:\n  \"https://h/multi.git.git\"\n)\n.package(name:\"OnlyName\")\n.package(url: \"https://x/y\")"
+    ],
+    [
+      "requirements.txt",
+      "flask\n"
+    ],
+    [
+      "setup.py",
+      "x"
+    ]
+  ]
+}
