@@ -1,6 +1,7 @@
 //! `bsr`: the BenjaminSRussell profile's README generator and chart tooling, ported from `scripts/` (Python).
 
 pub mod alts;
+pub mod blank;
 pub mod build_assets;
 pub mod chartlib;
 pub mod check;

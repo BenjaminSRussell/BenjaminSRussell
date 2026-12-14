@@ -1,11 +1,10 @@
 //! Port of `tests/test_pipeline.py` (classes BuildAssets, Gate, Publish) to the `bsr` binary and library.
 //! Test names are the Python method names without the `test_` prefix.
 //!
-//! Python ran these on the `_blank` sheet. The Rust build has one sheet, the hero (the page's one chart);
-//! `_blank` and the five supporting sheets stay in Python (src/build_assets.rs). So every build here is
-//! the hero: eight editions (the six of `EDITION_NAMES` plus the two phone-still ones), 1280 wide on the
-//! desk and 720 wide on the phone, their height following the data, where `_blank` had six at 1280x200 and
-//! 720x120.
+//! Python ran these on the `_blank` sheet. `blank_sheet_renders_six_editions` does too (`_blank` is ported,
+//! src/blank.rs); the other builds here were written when the hero was the one Rust sheet and still build it:
+//! eight editions (the six of `EDITION_NAMES` plus the two phone-still ones), 1280 wide on the desk and 720
+//! wide on the phone, their height following the data.
 //!
 //! The `Readme` class is already ported, 1:1 by name, in `tests/readme_unit.rs`.
 //!
@@ -19,7 +18,7 @@
 //! - `test_pencil_note_edition_builds_clean` built the `log` sheet, which bsr does not build. The port runs
 //!   the same failure-path flags (`--no-sounding --heartbeat`) on the hero.
 
-use bsr::build_assets::{ALL_SHEETS, SHEETS, last_sentence};
+use bsr::build_assets::{ALL_SHEETS, SHEETS};
 use bsr::edition::{EDITION_NAMES, HERO_EXTRA, STATS_SHA_PLACEHOLDER, file_name};
 use regex::bytes::Regex;
 use serde_json::{Value, json};
@@ -130,28 +129,31 @@ fn missing_module_is_a_failure() {
 
 #[test]
 fn blank_sheet_renders_six_editions() {
-    // The hero: every edition, a report entry per file, each hashed, sized and stamped with the stats sha.
     let t = Tmp::new("editions");
-    let o = build(&t.0, &["hero"], &[]);
+    let o = build(&t.0, &["_blank"], &[]);
     assert_eq!(o.status.code(), Some(0), "{}", text(&o.stderr));
-    let eds = hero_editions();
     let mut files: Vec<String> = std::fs::read_dir(t.0.join("v9"))
         .unwrap()
         .map(|e| e.unwrap().file_name().to_string_lossy().into_owned())
         .collect();
     files.sort();
-    let mut want: Vec<String> = eds.iter().map(|e| file_name("hero", e)).collect();
+    let mut want: Vec<String> = EDITION_NAMES
+        .iter()
+        .map(|e| file_name("_blank", e))
+        .collect();
     want.sort();
     assert_eq!(files, want);
     let rep = read_json(&t.0.join("build-report.json"));
     let sheets = rep["sheets"].as_object().unwrap();
     let names: BTreeSet<String> = sheets.keys().cloned().collect();
-    let want: BTreeSet<String> = eds.iter().map(|e| format!("hero-{e}")).collect();
+    let want: BTreeSet<String> = EDITION_NAMES
+        .iter()
+        .map(|e| format!("_blank-{e}"))
+        .collect();
     assert_eq!(names, want);
     let stats_sha = sha256_hex(&std::fs::read(root().join("assets").join("stats.json")).unwrap());
     assert_eq!(rep["stats_sha"].as_str().unwrap(), stats_sha);
     let anim = Regex::new(r"<(animate|set)\b").unwrap();
-    let mut heights: std::collections::HashMap<bool, i64> = std::collections::HashMap::new();
     for (name, e) in sheets {
         let svg = Path::new(e["svg"].as_str().unwrap());
         let svg = if svg.is_absolute() {
@@ -162,16 +164,14 @@ fn blank_sheet_renders_six_editions() {
         let data = std::fs::read(&svg).unwrap();
         assert_eq!(e["sha256"].as_str().unwrap(), sha256_hex(&data), "{name}");
         assert_eq!(e["bytes"].as_u64().unwrap() as usize, data.len(), "{name}");
-        // The hero's height follows the data (one row per repository), so the width is pinned and the
-        // height must agree across the desk (or phone) editions and with the file's own viewBox.
-        let (w, h) = (e["w"].as_i64().unwrap(), e["h"].as_i64().unwrap());
-        let phone = name.contains("phone");
-        assert_eq!(w, if phone { 720 } else { 1280 }, "{name}");
-        assert!(h > 0, "{name}");
-        heights.entry(phone).or_insert(h);
-        assert_eq!(heights[&phone], h, "{name}: editions disagree on height");
+        let wh = (e["w"].as_i64().unwrap(), e["h"].as_i64().unwrap());
+        let want = if name.contains("phone") {
+            (720, 120)
+        } else {
+            (1280, 200)
+        };
+        assert_eq!(wh, want, "{name}");
         let doc = String::from_utf8(data.clone()).unwrap();
-        assert!(doc.contains(&format!("viewBox=\"0 0 {w} {h}\"")), "{name}");
         assert!(doc.contains(&stats_sha[..12]), "{name}");
         assert!(!doc.contains(STATS_SHA_PLACEHOLDER), "{name}");
         for key in [
@@ -189,14 +189,7 @@ fn blank_sheet_renders_six_editions() {
             assert!(!anim.is_match(&data), "{name}");
         }
     }
-    // the poem is the hero's one line: the last sentence of its alt
-    let poem = rep["poem"].as_array().unwrap();
-    assert_eq!(poem.len(), 1, "{poem:?}");
-    assert_eq!(
-        poem[0].as_str().unwrap(),
-        last_sentence(sheets["hero-day"]["alt"].as_str().unwrap())
-    );
-    assert!(!poem[0].as_str().unwrap().is_empty());
+    assert_eq!(rep["poem"], json!(["Nothing is charted here yet."]));
 }
 
 #[test]

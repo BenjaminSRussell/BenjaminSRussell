@@ -1,9 +1,12 @@
-//! Port of `scripts/build_assets.py` for the sheet the weekly job builds (the hero, every edition): the run,
-//! the per-sheet checks, the build report (`assets/build-report.json`) and the console lines.
-//! The five supporting sheets build on request only and stay in Python.
+//! Port of `scripts/build_assets.py`: the run, the per-sheet checks, the build report
+//! (`assets/build-report.json`) and the console lines, for the sheets in [`REGISTRY`] (the hero, which the
+//! weekly job builds, and `_blank`). The other supporting sheets build on request only and stay in Python.
+//!
+//! A sheet is a value implementing [`Sheet`] (Python's sheet-module contract). To port one, add
+//! `src/<name>.rs` (with `pub mod <name>;` in lib.rs) holding a unit struct that implements [`Sheet`], and add
+//! it to [`REGISTRY`]: that is the one line it changes here.
 
 use crate::edition::{self as E, Edition};
-use crate::hero;
 use crate::pyfmt::float_value;
 use crate::pyjson;
 use crate::pyv::{get, has, repr, truthy};
@@ -25,6 +28,56 @@ pub const ALL_SHEETS: [&str; 6] = [
     "instruments",
     "footer",
 ];
+
+/// Every sheet the Rust build can draw. A name not listed here is "not ported" (still built by Python).
+pub static REGISTRY: &[&dyn Sheet] = &[&crate::hero::Hero, &crate::blank::Blank];
+
+/// The registered sheet called `name`.
+pub fn sheet(name: &str) -> Option<&'static dyn Sheet> {
+    REGISTRY.iter().copied().find(|s| s.name() == name)
+}
+
+/// What a sheet's `build(ctx)` gets (Python's `Ctx`).
+pub struct Ctx<'a> {
+    pub ed: &'a Edition,
+    pub data: &'a Value,
+    pub cfg: &'a Value,
+    pub tl: &'a mut Timeline,
+    pub k: &'a mut Typeset,
+    pub sheet: &'static str,
+    pub no_sounding: bool,
+    /// `SIZES[ed.scale]`
+    pub size: (i64, i64),
+}
+
+/// A sheet's build: the document (whole, from `edition::svg`, or a bare body the runner wraps), and what
+/// the sheet's report hook writes into its build-report entry, in order (a key already in the entry keeps
+/// its place; a new one goes last).
+pub struct SheetOut {
+    pub doc: String,
+    pub report: Vec<(&'static str, Value)>,
+}
+
+/// The sheet contract (`scripts/sheets/<name>.py`: NAME, KIND, SIZES, BREAKS, EDITIONS, build, alt, and its
+/// `report_hooks` entry, folded into [`SheetOut::report`]).
+pub trait Sheet: Sync {
+    /// `NAME`
+    fn name(&self) -> &'static str;
+    /// `KIND`: "chart" | "strip" | "paper" | "edge"
+    fn kind(&self) -> &'static str;
+    /// `SIZES[scale]` for "desk" and "phone"
+    fn size(&self, scale: &str) -> (i64, i64);
+    /// `BREAKS`: (what, how, why)
+    fn breaks(&self) -> &'static [(&'static str, &'static str, &'static str)];
+    /// `editions_for(mod)`: the editions built, in order (default the six).
+    fn editions(&self) -> Vec<&'static str> {
+        E::EDITION_NAMES.to_vec()
+    }
+    /// `build(ctx)`. Err is the sheet's own failure, reported as `<sheet>-<edition>: <message>`.
+    fn build(&self, ctx: &mut Ctx) -> Result<SheetOut, String>;
+    /// `alt(data, cfg)`: ≤ 25 words, plain, from data.
+    fn alt(&self, data: &Value, cfg: &Value) -> String;
+}
 
 pub struct Args {
     pub editions: Option<Vec<String>>,
@@ -201,6 +254,7 @@ struct Built {
 
 #[allow(clippy::too_many_arguments)]
 fn build_one(
+    sh: &dyn Sheet,
     ed: &Edition,
     data: &Value,
     cfg: &Value,
@@ -210,11 +264,27 @@ fn build_one(
     no_sounding: bool,
     k: &mut Typeset,
 ) -> Result<Built, String> {
-    let sheet = hero::NAME;
-    let (w, h) = hero::size(ed.scale);
+    let sheet = sh.name();
+    let (w, h) = sh.size(ed.scale);
     k.begin_asset(sheet, "");
-    let mut tl = Timeline::new(sheet, ed.motion, false);
-    let (doc, hr) = hero::build(ed, data, cfg, &mut tl, k, no_sounding)?;
+    let mut tl = Timeline::new(sheet, ed.motion, sheet == "footer");
+    let out = sh.build(&mut Ctx {
+        ed,
+        data,
+        cfg,
+        tl: &mut tl,
+        k,
+        sheet,
+        no_sounding,
+        size: (w, h),
+    })?;
+    let mut doc = out.doc;
+    if crate::pyv::strip(&doc).is_empty() {
+        return Err("build() returned no document".into());
+    }
+    if !doc.contains("<svg") {
+        doc = E::svg(ed, w, h, &doc, "", sheet); // a bare body: wrap it
+    }
     let doc = E::stamp(&doc, &stats_sha[..12]);
     let mut problems: Vec<String> = Vec::new();
     match VIEWBOX.captures(&doc) {
@@ -241,11 +311,21 @@ fn build_one(
             ed.name
         ));
     }
+    let motion = tl.report();
+    if let Some(v) = motion.get("violations").and_then(Value::as_array) {
+        for p in v {
+            problems.push(format!(
+                "{sheet}-{}: motion: {}",
+                ed.name,
+                crate::pyv::to_str(p)
+            ));
+        }
+    }
     let data_bytes = doc.as_bytes();
     let (nbytes, gz) = (data_bytes.len(), E::gz_size(data_bytes));
     let (elements, paths) = (E::count_elements(&doc), E::count_paths(&doc));
     problems.extend(budget_problems(sheet, ed, nbytes, gz, elements));
-    let alt = crate::pyv::strip(&hero::alt(data, cfg)).to_string();
+    let alt = crate::pyv::strip(&sh.alt(data, cfg)).to_string();
     let relp = rel(&out_dir.join(E::file_name(sheet, ed.name)), root);
     let mut entry = Map::new();
     entry.insert("svg".into(), Value::from(relp));
@@ -258,7 +338,7 @@ fn build_one(
     entry.insert("form".into(), Value::from(ed.form()));
     entry.insert("edition".into(), Value::from(ed.name));
     entry.insert("sheet".into(), Value::from(sheet));
-    entry.insert("kind".into(), Value::from(hero::KIND));
+    entry.insert("kind".into(), Value::from(sh.kind()));
     entry.insert("bytes".into(), Value::from(nbytes));
     entry.insert("gz".into(), Value::from(gz));
     entry.insert("elements".into(), Value::from(elements));
@@ -266,7 +346,7 @@ fn build_one(
     entry.insert(
         "breaks".into(),
         Value::Array(
-            hero::BREAKS
+            sh.breaks()
                 .iter()
                 .map(|(a, b, c)| json!([a, b, c]))
                 .collect(),
@@ -285,7 +365,7 @@ fn build_one(
     entry.insert("bracket_failures".into(), Value::from(0));
     entry.insert("lock_drift".into(), json!([]));
     entry.insert("area_law".into(), Value::from("area∝commits"));
-    entry.insert("motion".into(), tl.report());
+    entry.insert("motion".into(), motion);
     // typeset_report
     entry.insert("text".into(), Value::Array(k.run_records()));
     entry.insert("exclusions".into(), Value::Array(k.exclusions_named()));
@@ -297,15 +377,10 @@ fn build_one(
     for p in k.check_budget() {
         problems.push(format!("{sheet}-{}: type budget: {p}", ed.name));
     }
-    // the hero's report hook
-    entry.insert("lights".into(), hr.lights);
-    entry.insert("symbols_used".into(), hr.symbols_used);
-    entry.insert("features".into(), hr.features);
-    entry.insert(
-        "area_law".into(),
-        Value::from("half-thickness∝commit-days per week (sweeps out)"),
-    );
-    entry.insert("hero".into(), hr.hero);
+    // the sheet's report hook
+    for (key, v) in out.report {
+        entry.insert(key.into(), v);
+    }
     Ok(Built {
         doc,
         entry,
@@ -411,7 +486,7 @@ pub fn run(root: &Path, a: &Args) -> Result<usize, String> {
     let mut poem: Vec<(String, String)> = Vec::new();
     let mut k = Typeset::new(&root);
     for name in &names {
-        if name != "hero" {
+        let Some(sh) = sheet(name) else {
             let msg = if root
                 .join("scripts")
                 .join("sheets")
@@ -427,13 +502,8 @@ pub fn run(root: &Path, a: &Args) -> Result<usize, String> {
             eprintln!("ERROR: {msg}");
             problems.push(msg);
             continue;
-        }
-        let ed_names: Vec<&str> = E::EDITION_NAMES
-            .iter()
-            .chain(E::HERO_EXTRA.iter())
-            .copied()
-            .collect();
-        for ed_name in ed_names {
+        };
+        for ed_name in sh.editions() {
             if let Some(f) = &a.editions
                 && !f.iter().any(|x| x == ed_name)
             {
@@ -444,6 +514,7 @@ pub fn run(root: &Path, a: &Args) -> Result<usize, String> {
                 ed = ed.as_still();
             }
             let built = match build_one(
+                sh,
                 &ed,
                 &data,
                 &cfg,

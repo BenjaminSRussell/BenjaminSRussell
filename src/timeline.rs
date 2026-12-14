@@ -1,6 +1,7 @@
-//! Port of the part of `scripts/timeline.py` the hero uses: a `Timeline` that sets one light's character
-//! (`flash()`, a discrete opacity loop on the 0.5 s grid) and reports what it scheduled (`report()`).
-//! Boats, typing, fixes and the other emitters belong to the on-request sheets and stay in Python.
+//! Port of the part of `scripts/timeline.py` the ported sheets use: a `Timeline` that sets one light's character
+//! (`flash()`, a discrete opacity loop on the 0.5 s grid), a plain one-shot `<animate>` (`anim()`), and reports
+//! what it scheduled (`report()`). Boats, typing, fixes and the other emitters belong to the on-request sheets
+//! and stay in Python.
 
 use crate::pyfmt::{fixed, float_value, round_n};
 use crate::pyv::repr;
@@ -55,12 +56,42 @@ pub fn parse_character(character: &str) -> Result<(String, i64, f64), String> {
     Ok((kind, n, p.as_str().parse().unwrap()))
 }
 
+/// Attributes whose animation moves geometry (`GEOMETRY_ATTRS`).
+const GEOMETRY_ATTRS: [&str; 23] = [
+    "x",
+    "y",
+    "cx",
+    "cy",
+    "width",
+    "height",
+    "r",
+    "rx",
+    "ry",
+    "x1",
+    "y1",
+    "x2",
+    "y2",
+    "d",
+    "points",
+    "stroke-dashoffset",
+    "stroke-dasharray",
+    "stroke-width",
+    "font-size",
+    "offset",
+    "startOffset",
+    "pathLength",
+    "viewBox",
+];
+const GEOMETRY_MAX_DUR: f64 = 4.0;
+
 struct Anim {
     attr: String,
     begin: f64,
     dur: f64,
+    end: f64,
     loop_: bool,
     discrete: bool,
+    geometry: bool,
     changes: i64,
     key_times: Vec<f64>,
     still: i64,
@@ -76,6 +107,7 @@ pub struct Timeline {
     ambient: bool,
     anims: Vec<Anim>,
     snapped: Vec<(String, f64, f64)>,
+    violations: Vec<String>,
 }
 
 impl Timeline {
@@ -88,6 +120,7 @@ impl Timeline {
             ambient,
             anims: Vec::new(),
             snapped: Vec::new(),
+            violations: Vec::new(),
         }
     }
 
@@ -201,8 +234,10 @@ impl Timeline {
             attr: attr.to_string(),
             begin,
             dur,
+            end: f64::INFINITY,
             loop_: true,
             discrete: true,
+            geometry: GEOMETRY_ATTRS.contains(&attr),
             changes,
             key_times: kts.clone(),
             still,
@@ -226,6 +261,105 @@ impl Timeline {
             ),
         ];
         Ok(format!("<animate {}/>", parts.join(" ")))
+    }
+
+    /// `anim(attr, values, dur, begin)` with the defaults: a one-shot, linear, `fill="freeze"` `<animate>`;
+    /// "" in a still edition (the animation is still recorded, as in Python). Err is Python's ValueError.
+    pub fn anim(
+        &mut self,
+        attr: &str,
+        values: &[&str],
+        dur: f64,
+        begin: f64,
+    ) -> Result<String, String> {
+        if values.len() < 2 {
+            return Err("anim needs at least two values".into());
+        }
+        if begin < 0.0 {
+            return Err("begin < 0".into());
+        }
+        if dur <= 0.0 {
+            return Err("dur must be > 0".into());
+        }
+        let geometry = GEOMETRY_ATTRS.contains(&attr);
+        if geometry && dur > GEOMETRY_MAX_DUR {
+            self.violations.push(format!(
+                "geometry attribute {} animated for {} s (limit {} s one-shot) at {} s",
+                repr(&Value::from(attr)),
+                crate::pyfmt::g(dur),
+                crate::pyfmt::g(GEOMETRY_MAX_DUR),
+                crate::pyfmt::g(begin)
+            ));
+        }
+        let n = values.len();
+        let values: Vec<String> = values.iter().map(|v| v.trim().to_string()).collect();
+        let changes = values.windows(2).filter(|w| w[0] != w[1]).count() as i64;
+        self.anims.push(Anim {
+            attr: attr.to_string(),
+            begin,
+            dur,
+            end: begin + dur,
+            loop_: false,
+            discrete: false,
+            geometry,
+            changes,
+            key_times: (0..n).map(|i| i as f64 / (n - 1) as f64).collect(),
+            still: 0,
+            name: None,
+            values: values.clone(),
+        });
+        if !self.motion {
+            return Ok(String::new());
+        }
+        Ok(format!(
+            "<animate attributeName=\"{attr}\" begin=\"{}\" dur=\"{}\" fill=\"freeze\" calcMode=\"linear\" values=\"{}\"/>",
+            s(begin),
+            s(dur),
+            values.join(";")
+        ))
+    }
+
+    /// `opening_end()`: the end of the chain of one-shots that starts at t = 0 with gaps <= quantum (no cues here).
+    fn opening_end(&self) -> f64 {
+        let mut shots: Vec<(f64, f64)> = self
+            .anims
+            .iter()
+            .filter(|a| !a.loop_ && a.end.is_finite())
+            .map(|a| (a.begin, a.end))
+            .collect();
+        shots.sort_by(|a, b| a.partial_cmp(b).unwrap());
+        if shots.is_empty() || shots[0].0 > self.quantum {
+            return 0.0;
+        }
+        let mut end: f64 = 0.0;
+        for (b, e) in shots {
+            if b > end + self.quantum {
+                break;
+            }
+            end = end.max(e);
+        }
+        round_n(end, 3)
+    }
+
+    /// `continuous_windows()`: the merged spans of the continuous one-shots.
+    fn continuous_windows(&self) -> Vec<(f64, f64)> {
+        let mut iv: Vec<(f64, f64)> = self
+            .anims
+            .iter()
+            .filter(|a| !a.discrete && !a.loop_)
+            .map(|a| (a.begin, a.end))
+            .collect();
+        iv.sort_by(|a, b| a.partial_cmp(b).unwrap());
+        let mut out: Vec<(f64, f64)> = Vec::new();
+        for (b, e) in iv {
+            match out.last_mut() {
+                Some(last) if b <= last.1 + 1e-9 => last.1 = last.1.max(e),
+                _ => out.push((b, e)),
+            }
+        }
+        out.into_iter()
+            .map(|(b, e)| (round_n(b, 3), round_n(e, 3)))
+            .collect()
     }
 
     fn repaints_per_s(&self) -> f64 {
@@ -273,7 +407,7 @@ impl Timeline {
         m.insert("ambient".into(), Value::from(self.ambient));
         m.insert("indefinite".into(), Value::from(loops.len()));
         m.insert("repaints_per_s".into(), float_value(self.repaints_per_s()));
-        m.insert("opening_end_s".into(), float_value(0.0));
+        m.insert("opening_end_s".into(), float_value(self.opening_end()));
         m.insert(
             "longest_loop_s".into(),
             float_value(
@@ -318,8 +452,19 @@ impl Timeline {
                     .collect(),
             ),
         );
-        m.insert("continuous_windows".into(), Value::Array(vec![]));
-        m.insert("geometry_anims".into(), Value::from(0));
+        m.insert(
+            "continuous_windows".into(),
+            Value::Array(
+                self.continuous_windows()
+                    .into_iter()
+                    .map(|(b, e)| Value::Array(vec![float_value(b), float_value(e)]))
+                    .collect(),
+            ),
+        );
+        m.insert(
+            "geometry_anims".into(),
+            Value::from(self.anims.iter().filter(|a| a.geometry).count()),
+        );
         m.insert(
             "snapped".into(),
             Value::Array(
@@ -337,7 +482,11 @@ impl Timeline {
         );
         m.insert("cues".into(), Value::Object(Map::new()));
         m.insert("anims".into(), Value::from(self.anims.len()));
-        m.insert("violations".into(), Value::Array(vec![]));
+        m.insert("violations".into(), json_strings(&self.violations));
         Value::Object(m)
     }
+}
+
+fn json_strings(v: &[String]) -> Value {
+    Value::Array(v.iter().cloned().map(Value::from).collect())
 }

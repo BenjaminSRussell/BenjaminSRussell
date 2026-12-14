@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- chart v9 · sheet _blank · edition day · built by scripts/build_assets.py from assets/stats.json 50069f85a723 · do not edit: the next run redraws it -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 200" width="1280" height="200" role="img" data-sheet="_blank" data-edition="day">
+<rect width="1280" height="200" fill="#F4EEE1"/><defs><clipPath id="_blank-neat"><rect x="14" y="14" width="1252" height="172"/></clipPath></defs><rect x="14" y="14" width="1252" height="172" fill="none" stroke="#1B2A41" stroke-width="1" stroke-opacity="0.8"/><g clip-path="url(#_blank-neat)"><line x1="640" y1="14" x2="640" y2="186" stroke="#CDC3AE" stroke-width="0.6"/></g><animate attributeName="opacity" begin="0s" dur="1s" fill="freeze" calcMode="linear" values="1;1"/>
+</svg>
