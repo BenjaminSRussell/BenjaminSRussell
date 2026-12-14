@@ -7,6 +7,7 @@ touches the committed assets/), and writes every SVG plus build-report.json to o
     tests/golden/charts/        the default build (the hero, every edition)
     tests/golden/charts_blank/  `_blank`, every edition
     tests/golden/charts_instruments/  `instruments`, every edition
+    tests/golden/charts_approaches/  `approaches`, every edition
 
 The report's two path fields ("svg", "stats") use the OS separator in Python (os.path.relpath); they are
 written with "/" so the goldens are the same on every OS, and the Rust test normalises its own the same way.
@@ -27,6 +28,7 @@ BUILDS = [
     ("charts", []),
     ("charts_blank", ["_blank"]),
     ("charts_instruments", ["instruments"]),
+    ("charts_approaches", ["approaches"]),
 ]
 
 
