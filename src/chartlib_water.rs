@@ -4,8 +4,8 @@
 //! marks.
 
 use crate::chartlib::{
-    Jitter, Pt, compact_path, fmt, op, point_in_polygon, polygon_area, smooth_path, stroke,
-    stroke_c, stroke_full, stroke_o, use_sym,
+    Jitter, Pt, compact_path, fmt, point_in_polygon, polygon_area, smooth_path, stroke, stroke_c,
+    stroke_full, stroke_o, use_sym,
 };
 use crate::chartlib_field::Contour;
 use crate::pyfmt::{pysum, round_i, round_n};
@@ -66,10 +66,7 @@ pub fn hatch_angle(_kind: &str) -> f64 {
 
 /// `level_polygons(cs, level)`: the shallow-interior closed polygons, then the deep holes nested in them.
 pub fn level_polygons(cs: &[Contour], level: f64) -> Vec<Vec<Pt>> {
-    let closed: Vec<&Contour> = cs
-        .iter()
-        .filter(|c| c.level == level && c.closed)
-        .collect();
+    let closed: Vec<&Contour> = cs.iter().filter(|c| c.level == level && c.closed).collect();
     let shallow: Vec<&Contour> = closed
         .iter()
         .copied()
@@ -247,7 +244,7 @@ pub fn hatch_poly(
         ));
         paint = format!("url(#{gid})");
     }
-    let paths = hatch_paths(&lines, |b| stroke_c("PEN", &paint, b, "butt"));
+    let paths = crate::chartlib::hatch_paths(&lines, &|b| stroke_c("PEN", &paint, b, "butt"));
     let body = if convex {
         paths
     } else {
@@ -270,135 +267,6 @@ pub fn coast_vignette_default(poly: &[Pt], theme: &Theme, jit: &Jitter, step: f6
 }
 
 // ------------------------------------------------------------------ furniture.py
-
-type Gap<'a> = (&'a str, f64, f64);
-
-fn side_runs(side: &str, w: f64, h: f64, inset: f64, gaps: &[Gap]) -> Vec<(Pt, Pt)> {
-    let horiz = side == "top" || side == "bottom";
-    let fixed = match side {
-        "top" | "left" => inset,
-        "bottom" => h - inset,
-        _ => w - inset,
-    };
-    let (lo, hi) = if horiz {
-        (inset, w - inset)
-    } else {
-        (inset, h - inset)
-    };
-    let axis = |t: f64| if horiz { (t, fixed) } else { (fixed, t) };
-    let mut cuts: Vec<(f64, f64)> = gaps
-        .iter()
-        .filter(|g| g.0 == side)
-        .map(|&(_, a, b)| (lo.max(a), hi.min(b)))
-        .collect();
-    cuts.sort_by(|p, q| p.partial_cmp(q).unwrap());
-    let mut runs = Vec::new();
-    let mut cur = lo;
-    for (a, b) in cuts {
-        if a > cur {
-            runs.push((axis(cur), axis(a)));
-        }
-        cur = cur.max(b);
-    }
-    if cur < hi {
-        runs.push((axis(cur), axis(hi)));
-    }
-    runs
-}
-
-/// `frame(w, h, theme, kind, gaps, rules, bar)`: kind "minute-bars" | "double" | "none" | "broken"; gaps
-/// `[(side, a, b)]` apply to "broken" only.
-pub fn frame_full(
-    w: i64,
-    h: i64,
-    theme: &Theme,
-    kind: &str,
-    gaps: &[Gap],
-    rules: (i64, i64),
-    bar: i64,
-) -> String {
-    if kind == "none" {
-        return String::new();
-    }
-    let (r0, r1) = rules;
-    let gaps: &[Gap] = if kind == "broken" { gaps } else { &[] };
-    let (wf, hf) = (w as f64, h as f64);
-    let mut out = String::new();
-    for (inset, key, o) in [(r0, "LINE", 0.9), (r1, "HAIR", 0.6)] {
-        let mut d = String::new();
-        for s in ["top", "right", "bottom", "left"] {
-            for ((ax, ay), (bx, by)) in side_runs(s, wf, hf, inset as f64, gaps) {
-                d.push_str(&format!(
-                    "M{} {}L{} {}",
-                    fmt(ax),
-                    fmt(ay),
-                    fmt(bx),
-                    fmt(by)
-                ));
-            }
-        }
-        out.push_str(&path(&d, &stroke_c(key, theme.ink, o, "butt")));
-    }
-    if kind == "minute-bars" || kind == "broken" {
-        let band = (r1 - r0) as f64;
-        let mut d = String::new();
-        for y in [r0, h - r1] {
-            let (mut i, mut x) = (0, r1);
-            while x + bar <= w - r1 {
-                let yf = y as f64;
-                let (xf, xb) = (x as f64, (x + bar) as f64);
-                if i % 2 == 0
-                    && !gaps.iter().any(|&(s, a, b)| {
-                        (s == "top" || s == "bottom")
-                            && ((yf < hf / 2.0) == (s == "top"))
-                            && a < xb
-                            && b > xf
-                    })
-                {
-                    d.push_str(&format!(
-                        "M{} {}h{bar}v{}h-{bar}z",
-                        fmt(xf),
-                        fmt(yf),
-                        fmt(band)
-                    ));
-                }
-                x += bar;
-                i += 1;
-            }
-        }
-        for x in [r0, w - r1] {
-            let (mut i, mut y) = (0, r1);
-            while y + bar <= h - r1 {
-                let xf = x as f64;
-                let (yf, yb) = (y as f64, (y + bar) as f64);
-                if i % 2 == 0
-                    && !gaps.iter().any(|&(s, a, b)| {
-                        (s == "left" || s == "right")
-                            && ((xf < wf / 2.0) == (s == "left"))
-                            && a < yb
-                            && b > yf
-                    })
-                {
-                    d.push_str(&format!(
-                        "M{} {}h{}v{bar}h-{}z",
-                        fmt(xf),
-                        fmt(yf),
-                        fmt(band),
-                        fmt(band)
-                    ));
-                }
-                y += bar;
-                i += 1;
-            }
-        }
-        out.push_str(&format!(
-            "<path d=\"{d}\" fill=\"{}\" fill-opacity=\"{}\"/>",
-            theme.ink,
-            op(0.85)
-        ));
-    }
-    out
-}
 
 fn clip_seg_convex(a: Pt, b: Pt, poly: &[Pt]) -> Option<(Pt, Pt)> {
     let (mut t0, mut t1) = (0.0f64, 1.0f64);
@@ -466,12 +334,7 @@ pub fn hatch_lines(
             if let Some(j) = jit.as_deref_mut() {
                 let e0 = j.offset(overshoot);
                 let e1 = j.offset(overshoot);
-                (ax, ay, bx, by) = (
-                    ax - dxl * e0,
-                    ay - dyl * e0,
-                    bx + dxl * e1,
-                    by + dyl * e1,
-                );
+                (ax, ay, bx, by) = (ax - dxl * e0, ay - dyl * e0, bx + dxl * e1, by + dyl * e1);
             }
             let o = match jit.as_deref_mut() {
                 Some(j) => j.uniform(0.40, 0.50),
@@ -486,30 +349,6 @@ pub fn hatch_lines(
         t += spacing * (1.0 + sj);
     }
     out
-}
-
-/// `hatch_paths(lines, attrs_for)`: one `<path>` per opacity bucket (.40 .43 .47 .50), in bucket order.
-pub fn hatch_paths(lines: &[(Pt, Pt, f64)], attrs_for: impl Fn(f64) -> String) -> String {
-    let buckets = [0.40, 0.43, 0.47, 0.50];
-    let mut groups: Vec<(f64, Vec<String>)> = Vec::new();
-    for &((ax, ay), (bx, by), o) in lines {
-        let mut best = buckets[0];
-        for &q in &buckets[1..] {
-            if f64::abs(q - o) < f64::abs(best - o) {
-                best = q;
-            }
-        }
-        let seg = format!("M{} {}L{} {}", fmt(ax), fmt(ay), fmt(bx), fmt(by));
-        match groups.iter_mut().find(|g| g.0 == best) {
-            Some(g) => g.1.push(seg),
-            None => groups.push((best, vec![seg])),
-        }
-    }
-    groups.sort_by(|a, b| a.0.partial_cmp(&b.0).unwrap());
-    groups
-        .iter()
-        .map(|(b, ds)| path(&ds.concat(), &attrs_for(*b)))
-        .collect()
 }
 
 /// `compass_bearing(p, q)`: true bearing in screen coordinates, degrees in [0, 360).

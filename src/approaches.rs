@@ -32,7 +32,7 @@ pub fn size(scale: &str) -> (i64, i64) {
 }
 
 type R<T> = Result<T, String>;
-type Rect = (f64, f64, f64, f64);
+pub type Rect = (f64, f64, f64, f64);
 
 const PREFIX: &str = "c";
 const SEED: &str = "27";
@@ -47,7 +47,7 @@ const BASE: f64 = 26.0;
 const H_SND: f64 = 110.0;
 const LEVELS: [f64; 5] = [0.0, 5.0, 10.0, 20.0, 50.0];
 const INDEX_LEVELS: [f64; 2] = [10.0, 50.0];
-const LDG_BRG: f64 = 290.0;
+pub const LDG_BRG: f64 = 290.0;
 const SHOAL_R: f64 = 24.0;
 const LIMIT_X: f64 = 1096.0;
 const UNSURVEYED_FADE: (f64, f64) = (1080.0, 1150.0);
@@ -55,18 +55,18 @@ const SURVEY: Rect = (680.0, 160.0, 400.0, MAP_BOTTOM - 170.0);
 const REP: Pt = (770.0, 176.0);
 const ED_: Pt = (1004.0, 176.0);
 const STRIP_Y: f64 = MAP_BOTTOM + 4.0;
-const LEGEND: Rect = (36.0, STRIP_Y, 1208.0, 258.0);
+pub const LEGEND: Rect = (36.0, STRIP_Y, 1208.0, 258.0);
 const TITLE_C: Pt = (440.0, 46.0);
 const ZOC: Rect = (690.0, 44.0, 392.0, 102.0);
-const PANEL_SIZE: i64 = 19;
+pub const PANEL_SIZE: i64 = 19;
 const LEGEND_PITCH: f64 = 24.0;
 const ZOC_PITCH: f64 = 24.0;
 const WORKS_DY: [f64; 4] = [110.0, 138.0, 162.0, 190.0];
 const PH_X0: f64 = 55.0;
 const PH_Y0: f64 = 180.0;
 const PH_CROP: f64 = 1150.0;
-const PH_LEGEND_Y: f64 = 1436.0;
-const PH_LEGEND_INSET: f64 = 10.0;
+pub const PH_LEGEND_Y: f64 = 1436.0;
+pub const PH_LEGEND_INSET: f64 = 10.0;
 const ZONE_TEXT: [(&str, &str); 3] = [
     ("A", "existence doubtful"),
     ("B", "exists, may not answer"),
@@ -97,7 +97,8 @@ const PHONE_ROWS: [&str; 21] = [
 ];
 const PHONE_FIGURE_ROWS: [&str; 3] = ["Height", "Upright", "Sloping"];
 
-fn rules(scale: &str) -> (i64, i64) {
+/// `RULES[scale]`: the neat-line insets.
+pub fn rules(scale: &str) -> (i64, i64) {
     if scale == "phone" { (50, 55) } else { (26, 31) }
 }
 
@@ -197,10 +198,7 @@ fn geo() -> Geo {
             (896.0, y_(420.0)),
         ],
         zone_y: [("A", y_(215.0)), ("B", y_(405.0)), ("C", y_(595.0))],
-        sd: (
-            842.0,
-            (E::I(SURVEY.1 + 4.0 * SURVEY.3 / 9.0) - 7) as f64,
-        ),
+        sd: (842.0, (E::I(SURVEY.1 + 4.0 * SURVEY.3 / 9.0) - 7) as f64),
         mole_a: (238.0, anch.1 - 34.0),
         mole_b: (366.0, anch.1 - 10.0),
         land: vec![
@@ -220,6 +218,42 @@ fn geo() -> Geo {
             (anch.0 + 60.0, anch.1 + 20.0, 34.0, -62.0),
         ],
         mark_pts,
+    }
+}
+
+/// The desk geography's named points (Python's module constants), for the tests.
+pub struct Points {
+    pub anch: Pt,
+    pub w0: Pt,
+    pub w1: Pt,
+    pub w2: Pt,
+    pub w3: Pt,
+    pub w4: Pt,
+    pub ldg_front: Pt,
+    pub ldg_rear: Pt,
+    pub rep: Pt,
+    pub ed: Pt,
+    pub sd: Pt,
+    /// `ZONE_Y` A, B, C
+    pub zone_y: [f64; 3],
+}
+
+/// The named points of the desk geography.
+pub fn points() -> Points {
+    let g = geo();
+    Points {
+        anch: g.anch,
+        w0: g.w0,
+        w1: g.w1,
+        w2: g.w2,
+        w3: g.w3,
+        w4: g.w4,
+        ldg_front: g.ldg_front,
+        ldg_rear: g.ldg_rear,
+        rep: REP,
+        ed: ED_,
+        sd: g.sd,
+        zone_y: [g.zone_y[0].1, g.zone_y[1].1, g.zone_y[2].1],
     }
 }
 
@@ -876,18 +910,19 @@ impl<'c, 'a> Sh<'c, 'a> {
             self.t.paper,
             st("HAIR", self.t.ink, Some(0.85), None, "butt")
         );
-        self.exclude(
-            name,
-            ni(x - 4.0),
-            ni(y - 4.0),
-            ni(w + 8.0),
-            ni(h + 8.0),
-        );
+        self.exclude(name, ni(x - 4.0), ni(y - 4.0), ni(w + 8.0), ni(h + 8.0));
         out
     }
 
     /// A light's character: upright with its key only when measured; otherwise sloping, illustrative.
-    fn character(&mut self, ch: &str, x: Num, y: Num, measured: bool, key: Option<&str>) -> R<String> {
+    fn character(
+        &mut self,
+        ch: &str,
+        x: Num,
+        y: Num,
+        measured: bool,
+        key: Option<&str>,
+    ) -> R<String> {
         if measured {
             let o = Opts {
                 truth: Some("measured"),
@@ -1074,11 +1109,25 @@ impl Sh<'_, '_> {
             }
         }
         let shoal_pt = self.p(self.g.shoal.0, self.g.shoal.1);
-        w.push(cw::danger_lines(&self.cs, 5.0, t, &self.jit, Some(&[shoal_pt])));
+        w.push(cw::danger_lines(
+            &self.cs,
+            5.0,
+            t,
+            &self.jit,
+            Some(&[shoal_pt]),
+        ));
         let op = 0.55 * (if self.night { 0.6 } else { 1.0 });
         if self.phone {
             self.breaks = Vec::new();
-            w.push(cf::draw_contours(&self.cs, &INDEX_LEVELS, t, None, &[], op, 60.0));
+            w.push(cf::draw_contours(
+                &self.cs,
+                &INDEX_LEVELS,
+                t,
+                None,
+                &[],
+                op,
+                60.0,
+            ));
         } else {
             let g = &self.g;
             let mut excl: Vec<Rect> = vec![
@@ -1093,7 +1142,8 @@ impl Sh<'_, '_> {
                     .into_iter()
                     .map(|(x, y, w, h)| (x - 14.0, y - 10.0, w + 28.0, h + 20.0)),
             );
-            let breaks = cf::contour_labels(&self.cs, 200.0, 18.0, &excl, Some(&[5.0, 10.0, 20.0, 50.0]));
+            let breaks =
+                cf::contour_labels(&self.cs, 200.0, 18.0, &excl, Some(&[5.0, 10.0, 20.0, 50.0]));
             let mut kept = Vec::new();
             let mut anchors: Vec<Pt> = Vec::new();
             for br in breaks {
@@ -1101,7 +1151,10 @@ impl Sh<'_, '_> {
                 if !((70.0..=1060.0).contains(&bx) && (44.0..=MAP_BOTTOM - 22.0).contains(&by)) {
                     continue;
                 }
-                if anchors.iter().any(|&(qx, qy)| hypot(bx - qx, by - qy) < 28.0) {
+                if anchors
+                    .iter()
+                    .any(|&(qx, qy)| hypot(bx - qx, by - qy) < 28.0)
+                {
                     continue;
                 }
                 kept.push(br);
@@ -1253,7 +1306,8 @@ impl Sh<'_, '_> {
             let dy = if self.phone { Num::I(9) } else { Num::F(4.5) };
             let s = self.txt_a(letter, x, y.add(dy), "label", "middle")?;
             self.push("lines", s);
-            self.extra_excl.push((xf - bwf, yf - bwf, 2.0 * bwf, 2.0 * bwf));
+            self.extra_excl
+                .push((xf - bwf, yf - bwf, 2.0 * bwf, 2.0 * bwf));
         }
         let limit_label = to_str(get(get(self.ctx.cfg, "copy"), "limit_label"));
         if self.phone {
@@ -1412,12 +1466,7 @@ impl Sh<'_, '_> {
             let v = E::I(self.field().value(sd.0, sd.1)).to_string();
             let s = self.snd(&v, sx, sy.add(Num::I(4)), None, "illustrative", None, None)?;
             self.push("marks", s);
-            let lab = self.lbl(
-                "SD",
-                sx.add(Num::I(14)),
-                sy.add(Num::I(4)),
-                "label-italic",
-            )?;
+            let lab = self.lbl("SD", sx.add(Num::I(14)), sy.add(Num::I(4)), "label-italic")?;
             self.push("marks", lab);
             self.extra_excl
                 .push((sx.f() - 14.0, sy.f() - 12.0, 54.0, 20.0));
@@ -1532,7 +1581,9 @@ impl Sh<'_, '_> {
             self.push("marks", s);
             self.extra_excl.push((px - 12.0, py - 18.0, 24.0, 24.0));
         }
-        for (&(mx, my), &(kind, num, stage, side, chr, begin)) in g.mark_pts.iter().zip(MARKS.iter()) {
+        for (&(mx, my), &(kind, num, stage, side, chr, begin)) in
+            g.mark_pts.iter().zip(MARKS.iter())
+        {
             let (x, y) = self.pn(ni(mx), ni(my));
             let (xf, yf) = (x.f(), y.f());
             let s = self.use1(kind, xf, yf);
@@ -1805,7 +1856,10 @@ impl Sh<'_, '_> {
                 cells[1].0[3],
             ];
             let pts = self.ppts(&quad);
-            self.push("marks", format!("<path class=\"wal\" d=\"{}\"/>", Self::poly_d(&pts)));
+            self.push(
+                "marks",
+                format!("<path class=\"wal\" d=\"{}\"/>", Self::poly_d(&pts)),
+            );
         } else {
             for (quad, kidx) in cells {
                 let pts = self.ppts(&quad);
@@ -1846,9 +1900,11 @@ impl Sh<'_, '_> {
             )
         };
         let cy = self.g.anch.1 as i64;
-        let s = q(146, cy - 46, 18, 5) + &self.txt("stage4_summaries", Num::I(42), Num::I(cy - 68), "label")?;
+        let s = q(146, cy - 46, 18, 5)
+            + &self.txt("stage4_summaries", Num::I(42), Num::I(cy - 68), "label")?;
         self.push("marks", s);
-        let s = q(196, cy - 42, 5, 18) + &self.txt("stage1_discovery", Num::I(42), Num::I(cy - 44), "label")?;
+        let s = q(196, cy - 42, 5, 18)
+            + &self.txt("stage1_discovery", Num::I(42), Num::I(cy - 44), "label")?;
         self.push("marks", s);
         let s = q(146, cy + 46, 18, 5)
             + &self.txt("stage2_page_analysis", Num::I(36), Num::I(cy + 70), "label")?;
@@ -1891,7 +1947,8 @@ impl Sh<'_, '_> {
             let s = self.snd(&v, ni(spot.0), ni(spot.1), None, "illustrative", None, None)?;
             self.push("marks", s);
         }
-        self.extra_excl.push((spot.0 - 12.0, spot.1 - 12.0, 24.0, 16.0));
+        self.extra_excl
+            .push((spot.0 - 12.0, spot.1 - 12.0, 24.0, 16.0));
         self.push(
             "marks",
             format!(
@@ -1906,13 +1963,15 @@ impl Sh<'_, '_> {
         let s = self.txt("Prometheus", Num::I(66), Num::I(cy - 92), "label")?;
         self.push("marks", s);
         let [y_r, y_t, y_p, y_s] = WORKS_DY.map(|d| cy + d as i64);
-        let s = q(40, y_r - 10, 10, 10) + &q(52, y_r - 10, 10, 10)
+        let s = q(40, y_r - 10, 10, 10)
+            + &q(52, y_r - 10, 10, 10)
             + &self.txt("Redis · queues", Num::I(70), Num::I(y_r), "label")?;
         self.push("marks", s);
         let s = self.use1("traffic", 46.0, (y_t + 2) as f64)
             + &self.txt("Traffic Sig", Num::I(70), Num::I(y_t), "label")?;
         self.push("marks", s);
-        let s = q(40, y_p - 12, 14, 9) + &q(40, y_p - 1, 14, 9)
+        let s = q(40, y_p - 12, 14, 9)
+            + &q(40, y_p - 1, 14, 9)
             + &self.txt("PostgreSQL · metrics", Num::I(70), Num::I(y_p), "label")?;
         self.push("marks", s);
         let s = q(40, y_s - 10, 26, 12)
@@ -1938,9 +1997,15 @@ impl Sh<'_, '_> {
             self.use1("sloop-glyph", 0.0, 0.0)
         );
         let mark = self.use1("fix", 0.0, 0.0);
-        let s = self
-            .tl()
-            .fixes(&fixes, 0.0, 4.0, Some(72.0), Some(&glyph), &mark, Some("packet"))?;
+        let s = self.tl().fixes(
+            &fixes,
+            0.0,
+            4.0,
+            Some(72.0),
+            Some(&glyph),
+            &mark,
+            Some("packet"),
+        )?;
         self.push("marks", s);
         for &(x, y) in &fixes {
             self.extra_excl.push((x - 8.0, y - 8.0, 16.0, 16.0));
@@ -2045,7 +2110,10 @@ impl Sh<'_, '_> {
                 {
                     continue;
                 }
-                if g.mark_pts.iter().any(|&(mx, my)| hypot(x - mx, y - my) < 36.0) {
+                if g.mark_pts
+                    .iter()
+                    .any(|&(mx, my)| hypot(x - mx, y - my) < 36.0)
+                {
                     continue;
                 }
                 if hypot(x - g.wreck.0, y - g.wreck.1) < 28.0
@@ -2061,10 +2129,17 @@ impl Sh<'_, '_> {
                 continue;
             }
             let (px, py) = self.p(x, y);
-            if placed.iter().any(|&(qx, qy)| hypot(px - qx, py - qy) < min_gap) {
+            if placed
+                .iter()
+                .any(|&(qx, qy)| hypot(px - qx, py - qy) < min_gap)
+            {
                 continue;
             }
-            let (bw, bh) = if self.phone { (36.0, 20.0) } else { (24.0, 16.0) };
+            let (bw, bh) = if self.phone {
+                (36.0, 20.0)
+            } else {
+                (24.0, 16.0)
+            };
             let bx = (px - bw / 2.0 - 2.0, py - bh + 2.0, bw + 4.0, bh + 6.0);
             if excl.iter().any(|ex| {
                 ex.0 < bx.0 + bx.2 && ex.0 + ex.2 > bx.0 && ex.1 < bx.1 + bx.3 && ex.1 + ex.3 > bx.1
@@ -2300,19 +2375,31 @@ impl Sh<'_, '_> {
             (Draw::Sym("traffic", 0.0, 9.0, 1.0), "Traffic Sig · breaker"),
             (Draw::Lamps, "go · stop · one at a time"),
             (Draw::Sym("horn", -6.0, 0.0, 1.0), "Horn · Alertmanager"),
-            (Draw::Sym("anchorage", 0.0, 0.0, 1.0), "Anchorage · Delta Lake"),
+            (
+                Draw::Sym("anchorage", 0.0, 0.0, 1.0),
+                "Anchorage · Delta Lake",
+            ),
             (Draw::Sym("wreck", 0.0, 0.0, 0.8), "Wk · dead branch, year"),
             (Draw::Sym("waypoint", 0.0, 0.0, 1.0), "Waypoint · stage"),
             (Draw::Sym("fix", 0.0, 0.0, 1.0), "Fix · position"),
-            (Draw::Sym("station", 0.0, 0.0, 1.0), "Station · profile repo"),
+            (
+                Draw::Sym("station", 0.0, 0.0, 1.0),
+                "Station · profile repo",
+            ),
             (
                 Draw::Text("Obstn", "label-italic", -2.0),
                 "Obstn · reported obstruction",
             ),
             (Draw::Sym("rep", 0.0, 0.0, 1.0), "Rep · reported, not found"),
             (Draw::Sym("ed", 0.0, 0.0, 1.0), "ED · existence doubtful"),
-            (Draw::Text("SD", "label-italic", 0.0), "SD · sounding doubtful"),
-            (Draw::Text("PA", "label-italic", 0.0), "PA · position approximate"),
+            (
+                Draw::Text("SD", "label-italic", 0.0),
+                "SD · sounding doubtful",
+            ),
+            (
+                Draw::Text("PA", "label-italic", 0.0),
+                "PA · position approximate",
+            ),
             (Draw::LetterBox("A".into()), "Zone · seed source"),
             (Draw::Text("290°", "label", 0.0), "Bearing · true"),
             (Draw::Course, "Course · lit channel"),
@@ -2395,7 +2482,9 @@ impl Sh<'_, '_> {
         let ink = t.ink;
         let f = E::fmt;
         Ok(match d {
-            Draw::Sym(name, dx, dy, sc) => self.use_legend(name, cx + dx * kk, cy + dy * kk, sc * kk),
+            Draw::Sym(name, dx, dy, sc) => {
+                self.use_legend(name, cx + dx * kk, cy + dy * kk, sc * kk)
+            }
             Draw::Ldg => {
                 let mut s = line(
                     &format!(
@@ -2434,7 +2523,12 @@ impl Sh<'_, '_> {
             ),
             Draw::Proposed => {
                 line(
-                    &format!("M{} {}h{}", f(cx - 12.0 * kk), f(cy + 4.0 * kk), f(24.0 * kk)),
+                    &format!(
+                        "M{} {}h{}",
+                        f(cx - 12.0 * kk),
+                        f(cy + 4.0 * kk),
+                        f(24.0 * kk)
+                    ),
                     &st("PEN", ink, Some(0.7), Some("PECK"), "butt"),
                 ) + &self.hollow_mark("can", cx + 6.0 * kk, cy - 2.0 * kk, kk)
             }
@@ -2443,7 +2537,15 @@ impl Sh<'_, '_> {
                 f(cx),
                 f(cy),
                 f(6.0 * kk),
-                c::stroke_full("LINE", ink, Some(0.9), Some("DANGER"), None, "round", Some(4.3))
+                c::stroke_full(
+                    "LINE",
+                    ink,
+                    Some(0.9),
+                    Some("DANGER"),
+                    None,
+                    "round",
+                    Some(4.3)
+                )
             ),
             Draw::Inset => format!(
                 "<rect x=\"{}\" y=\"{}\" width=\"{}\" height=\"{}\" fill=\"none\" {}/>",
@@ -2539,9 +2641,25 @@ impl Sh<'_, '_> {
                 let y = nf(cy + 4.0 * kk);
                 if truthy(&commits) && truthy(&months) {
                     let sub = py_str(&months);
-                    self.snd(&py_str(&commits), nf(cx), y, Some(&sub), "measured", Some("label"), None)?
+                    self.snd(
+                        &py_str(&commits),
+                        nf(cx),
+                        y,
+                        Some(&sub),
+                        "measured",
+                        Some("label"),
+                        None,
+                    )?
                 } else {
-                    self.snd("4", nf(cx), y, Some("2"), "illustrative", Some("label"), None)?
+                    self.snd(
+                        "4",
+                        nf(cx),
+                        y,
+                        Some("2"),
+                        "illustrative",
+                        Some("label"),
+                        None,
+                    )?
                 }
             }
             Draw::Sounding => self.snd(
@@ -2559,16 +2677,40 @@ impl Sh<'_, '_> {
                     Some(hw) => {
                         let days = hw.get("days").cloned().unwrap_or(Value::from(0));
                         let sub = py_str(&days);
-                        self.snd(&py_str(get(&hw, "n")), nf(cx), y, Some(&sub), "measured", Some("label"), None)?
+                        self.snd(
+                            &py_str(get(&hw, "n")),
+                            nf(cx),
+                            y,
+                            Some(&sub),
+                            "measured",
+                            Some("label"),
+                            None,
+                        )?
                     }
-                    None => self.snd("108", nf(cx), y, Some("4"), "illustrative", Some("label"), None)?,
+                    None => self.snd(
+                        "108",
+                        nf(cx),
+                        y,
+                        Some("4"),
+                        "illustrative",
+                        Some("label"),
+                        None,
+                    )?,
                 }
             }
             Draw::Upright => {
                 let (commits, _) = self.commits_months();
                 let y = nf(cy + 4.0 * kk);
                 if truthy(&commits) {
-                    self.snd(&py_str(&commits), nf(cx), y, None, "measured", Some("label"), None)?
+                    self.snd(
+                        &py_str(&commits),
+                        nf(cx),
+                        y,
+                        None,
+                        "measured",
+                        Some("label"),
+                        None,
+                    )?
                 } else {
                     self.snd("12", nf(cx), y, None, "illustrative", Some("label"), None)?
                 }
@@ -2765,7 +2907,11 @@ impl Sh<'_, '_> {
         let t = self.t;
         let unit = to_str(get(get(self.ctx.cfg, "copy"), "unit_approaches"));
         let n = self.repo_count;
-        let mo = |sh: &Self, anchor: &'static str, key: Option<&str>, truth: Option<&'static str>, fill: Option<&'static str>| Opts {
+        let mo = |sh: &Self,
+                  anchor: &'static str,
+                  key: Option<&str>,
+                  truth: Option<&'static str>,
+                  fill: Option<&'static str>| Opts {
             anchor: Some(anchor),
             key: key.map(String::from),
             truth,
@@ -2773,7 +2919,7 @@ impl Sh<'_, '_> {
             ..sh.opts()
         };
         if self.phone {
-            let fr = cw::frame_full(self.w, self.h, t, "minute-bars", &[], self.rules, 28);
+            let fr = c::frame_kind(self.w, self.h, t, "minute-bars", &[], self.rules, 28);
             self.push("frame", fr);
             let o = mo(self, "middle", None, None, Some(t.ink));
             let s = self.txt_o(&unit, Num::I(340), Num::I(42), "label-caps", o)?;
@@ -2808,13 +2954,19 @@ impl Sh<'_, '_> {
             );
             let s = self.txt("N", Num::I(ax + 56), nf(ay + 9.0), "label")?;
             self.push("margin", s);
-            self.exclude("north", Num::I(ax - 6), nf(ay - 14.0), Num::I(110), Num::I(28));
+            self.exclude(
+                "north",
+                Num::I(ax - 6),
+                nf(ay - 14.0),
+                Num::I(110),
+                Num::I(28),
+            );
         } else {
             let gaps = [
                 ("right", y_(300.0), y_(300.0) + 24.0),
                 ("right", y_(560.0), y_(560.0) + 24.0),
             ];
-            let fr = cw::frame_full(self.w, self.h, t, "broken", &gaps, self.rules, 20);
+            let fr = c::frame_kind(self.w, self.h, t, "broken", &gaps, self.rules, 20);
             self.push("frame", fr);
             let o = mo(self, "middle", None, None, Some(t.ink));
             let s = self.txt_o(&unit, Num::I(640), Num::I(19), "label-caps", o)?;
@@ -2868,7 +3020,10 @@ impl Sh<'_, '_> {
         ap.insert("soundings".into(), Value::from(self.soundings));
         ap.insert("field".into(), self.field_report.clone());
         vec![
-            ("symbols_used", json!(self.symbols_used.iter().collect::<Vec<_>>())),
+            (
+                "symbols_used",
+                json!(self.symbols_used.iter().collect::<Vec<_>>()),
+            ),
             ("legend", json!(self.legend_ids.iter().collect::<Vec<_>>())),
             ("lights", Value::Array(self.lights.clone())),
             ("approaches", Value::Object(ap)),
