@@ -1,0 +1,83 @@
+{
+ "ok": {
+  "schema": 2,
+  "vessel": "rustmapper",
+  "version": "0.9",
+  "target": "http://127.0.0.1:8080",
+  "hosts": 1,
+  "date": "2026-02-28",
+  "measured": false,
+  "source": "computed",
+  "machine": {
+   "cores": 16,
+   "host": "build-box"
+  },
+  "profile": {
+   "rate_rps": 2.0,
+   "ramp_s": 10,
+   "urls_total": 12440,
+   "permits": 512,
+   "shards": 16
+  },
+  "start": "1403",
+  "entries": [
+   {
+    "time": "1402",
+    "kind": "cmd",
+    "text": "pip install rustmapper"
+   },
+   {
+    "time": "1402",
+    "kind": "out",
+    "text": "Successfully installed rustmapper-0.9"
+   },
+   {
+    "time": "1403",
+    "kind": "crawl",
+    "text": "rustmapper crawl --start-url http://127.0.0.1:8080 --workers 512"
+   },
+   {
+    "time": "1403",
+    "kind": "out",
+    "text": "seeded · sitemap · {hosts} host · robots.txt read · delay 0.5 s · frontier {shards} shards · wal on"
+   },
+   {
+    "time": "1405",
+    "kind": "health"
+   },
+   {
+    "time": "1430",
+    "kind": "remark",
+    "text": "remarks · nothing to report"
+   },
+   {
+    "time": "1431",
+    "kind": "beat",
+    "text": "Nothing on fire."
+   },
+   {
+    "time": "complete",
+    "kind": "out",
+    "text": "crawl complete · plateau · {log} urls"
+   },
+   {
+    "time": "+2m",
+    "kind": "cmd",
+    "text": "rustmapper export-sitemap --data-dir ./data --output sitemap.xml"
+   },
+   {
+    "time": "+0m",
+    "kind": "out",
+    "text": "wrote sitemap.xml · {log} urls"
+   }
+  ],
+  "signoff": {
+   "text": "Log closed",
+   "time": "+2m",
+   "initials": "B.S.R."
+  },
+  "heartbeat": {
+   "template": "{HHMM} UTC · watch kept by cron · {commits} commits · {repos} repositories"
+  }
+ }
+}

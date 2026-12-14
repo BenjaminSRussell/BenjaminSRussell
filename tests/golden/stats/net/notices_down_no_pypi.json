@@ -1,0 +1,18 @@
+{
+  "result": [
+    {
+      "repo": "FakeUser",
+      "tag": "1234567",
+      "date": "2026-04-01",
+      "title": "a default-identity name",
+      "url": "https://github.com/FakeUser/FakeUser/commit/1234567",
+      "source": "commit"
+    }
+  ],
+  "calls": [
+    [
+      "repos/FakeUser/down/releases?per_page=100",
+      null
+    ]
+  ]
+}

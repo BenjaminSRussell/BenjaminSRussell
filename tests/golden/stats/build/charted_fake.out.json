@@ -1,0 +1,47 @@
+[
+ {
+  "name": "claude-wip",
+  "author": "Claude"
+ },
+ {
+  "name": "bot-inside",
+  "author": "[bot] maker"
+ },
+ {
+  "name": "human",
+  "author": "Pat Example",
+  "age_days": 120,
+  "sha": "abc"
+ },
+ {
+  "name": "human-unicode",
+  "author": "Zoë Example"
+ },
+ {
+  "name": "missing"
+ },
+ {
+  "name": "null",
+  "author": null
+ },
+ {
+  "name": "empty",
+  "author": ""
+ },
+ {
+  "name": "zero",
+  "author": 0
+ },
+ {
+  "name": "number",
+  "author": 5
+ },
+ {
+  "name": "true",
+  "author": true
+ },
+ {
+  "name": "false",
+  "author": false
+ }
+]

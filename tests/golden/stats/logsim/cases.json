@@ -1,0 +1,6271 @@
+[
+ {
+  "name": "real_log_check",
+  "fn": "check_log",
+  "args": {
+   "log": {
+    "schema": 2,
+    "vessel": "rustmapper",
+    "version": "0.1.3",
+    "target": "http://127.0.0.1:8080",
+    "hosts": 1,
+    "date": "2026-10-07",
+    "measured": false,
+    "source": "computed",
+    "machine": {
+     "cores": 8,
+     "host": null
+    },
+    "profile": {
+     "rate_rps": 2.0,
+     "ramp_s": 10,
+     "urls_total": 12440,
+     "permits": 512,
+     "shards": 8
+    },
+    "start": "1403",
+    "entries": [
+     {
+      "time": "1402",
+      "kind": "cmd",
+      "text": "pip install rustmapper"
+     },
+     {
+      "time": "1402",
+      "kind": "out",
+      "text": "Successfully installed rustmapper-0.1.3"
+     },
+     {
+      "time": "1403",
+      "kind": "crawl",
+      "text": "rustmapper crawl --start-url http://127.0.0.1:8080 --workers 512"
+     },
+     {
+      "time": "1403",
+      "kind": "out",
+      "text": "seeded · sitemap · {hosts} host · robots.txt read · delay 0.5 s · frontier {shards} shards · wal on"
+     },
+     {
+      "time": "1405",
+      "kind": "health"
+     },
+     {
+      "time": "1430",
+      "kind": "remark",
+      "text": "remarks · nothing to report"
+     },
+     {
+      "time": "1431",
+      "kind": "beat",
+      "text": "Nothing on fire."
+     },
+     {
+      "time": "complete",
+      "kind": "out",
+      "text": "crawl complete · plateau · {log} urls"
+     },
+     {
+      "time": "+2m",
+      "kind": "cmd",
+      "text": "rustmapper export-sitemap --data-dir ./data --output sitemap.xml"
+     },
+     {
+      "time": "+0m",
+      "kind": "out",
+      "text": "wrote sitemap.xml · {log} urls"
+     }
+    ],
+    "signoff": {
+     "text": "Log closed",
+     "time": "+2m",
+     "initials": "B.S.R."
+    },
+    "heartbeat": {
+     "template": "{HHMM} UTC · watch kept by cron · {commits} commits · {repos} repositories"
+    }
+   }
+  }
+ },
+ {
+  "name": "real_log_simulate",
+  "fn": "simulate",
+  "args": {
+   "profile": {
+    "rate_rps": 2.0,
+    "ramp_s": 10,
+    "urls_total": 12440,
+    "permits": 512,
+    "shards": 8
+   },
+   "entries": [
+    {
+     "time": "1402",
+     "kind": "cmd",
+     "text": "pip install rustmapper"
+    },
+    {
+     "time": "1402",
+     "kind": "out",
+     "text": "Successfully installed rustmapper-0.1.3"
+    },
+    {
+     "time": "1403",
+     "kind": "crawl",
+     "text": "rustmapper crawl --start-url http://127.0.0.1:8080 --workers 512"
+    },
+    {
+     "time": "1403",
+     "kind": "out",
+     "text": "seeded · sitemap · {hosts} host · robots.txt read · delay 0.5 s · frontier {shards} shards · wal on"
+    },
+    {
+     "time": "1405",
+     "kind": "health"
+    },
+    {
+     "time": "1430",
+     "kind": "remark",
+     "text": "remarks · nothing to report"
+    },
+    {
+     "time": "1431",
+     "kind": "beat",
+     "text": "Nothing on fire."
+    },
+    {
+     "time": "complete",
+     "kind": "out",
+     "text": "crawl complete · plateau · {log} urls"
+    },
+    {
+     "time": "+2m",
+     "kind": "cmd",
+     "text": "rustmapper export-sitemap --data-dir ./data --output sitemap.xml"
+    },
+    {
+     "time": "+0m",
+     "kind": "out",
+     "text": "wrote sitemap.xml · {log} urls"
+    }
+   ],
+   "hosts": 1,
+   "start": "1403",
+   "context": null,
+   "measured": false
+  }
+ },
+ {
+  "name": "sim_base_h1",
+  "fn": "simulate",
+  "args": {
+   "profile": {
+    "rate_rps": 2.0,
+    "ramp_s": 10,
+    "urls_total": 12440,
+    "permits": 512,
+    "shards": 8
+   },
+   "entries": [
+    {
+     "time": "1402",
+     "kind": "cmd",
+     "text": "pip install rustmapper"
+    },
+    {
+     "time": "1402",
+     "kind": "out",
+     "text": "Successfully installed rustmapper-0.1.3"
+    },
+    {
+     "time": "1403",
+     "kind": "crawl",
+     "text": "rustmapper crawl --start-url http://127.0.0.1:8080 --workers 512"
+    },
+    {
+     "time": "1403",
+     "kind": "out",
+     "text": "seeded · sitemap · {hosts} host · robots.txt read · delay 0.5 s · frontier {shards} shards · wal on"
+    },
+    {
+     "time": "1405",
+     "kind": "health"
+    },
+    {
+     "time": "1430",
+     "kind": "remark",
+     "text": "remarks · nothing to report"
+    },
+    {
+     "time": "1431",
+     "kind": "beat",
+     "text": "Nothing on fire."
+    },
+    {
+     "time": "complete",
+     "kind": "out",
+     "text": "crawl complete · plateau · {log} urls"
+    },
+    {
+     "time": "+2m",
+     "kind": "cmd",
+     "text": "rustmapper export-sitemap --data-dir ./data --output sitemap.xml"
+    },
+    {
+     "time": "+0m",
+     "kind": "out",
+     "text": "wrote sitemap.xml · {log} urls"
+    }
+   ],
+   "hosts": 1,
+   "start": null,
+   "context": null,
+   "measured": false
+  }
+ },
+ {
+  "name": "sim_base_h2",
+  "fn": "simulate",
+  "args": {
+   "profile": {
+    "rate_rps": 2.0,
+    "ramp_s": 10,
+    "urls_total": 12440,
+    "permits": 512,
+    "shards": 8
+   },
+   "entries": [
+    {
+     "time": "1402",
+     "kind": "cmd",
+     "text": "pip install rustmapper"
+    },
+    {
+     "time": "1402",
+     "kind": "out",
+     "text": "Successfully installed rustmapper-0.1.3"
+    },
+    {
+     "time": "1403",
+     "kind": "crawl",
+     "text": "rustmapper crawl --start-url http://127.0.0.1:8080 --workers 512"
+    },
+    {
+     "time": "1403",
+     "kind": "out",
+     "text": "seeded · sitemap · {hosts} host · robots.txt read · delay 0.5 s · frontier {shards} shards · wal on"
+    },
+    {
+     "time": "1405",
+     "kind": "health"
+    },
+    {
+     "time": "1430",
+     "kind": "remark",
+     "text": "remarks · nothing to report"
+    },
+    {
+     "time": "1431",
+     "kind": "beat",
+     "text": "Nothing on fire."
+    },
+    {
+     "time": "complete",
+     "kind": "out",
+     "text": "crawl complete · plateau · {log} urls"
+    },
+    {
+     "time": "+2m",
+     "kind": "cmd",
+     "text": "rustmapper export-sitemap --data-dir ./data --output sitemap.xml"
+    },
+    {
+     "time": "+0m",
+     "kind": "out",
+     "text": "wrote sitemap.xml · {log} urls"
+    }
+   ],
+   "hosts": 2,
+   "start": null,
+   "context": null,
+   "measured": false
+  }
+ },
+ {
+  "name": "sim_base_h4",
+  "fn": "simulate",
+  "args": {
+   "profile": {
+    "rate_rps": 2.0,
+    "ramp_s": 10,
+    "urls_total": 12440,
+    "permits": 512,
+    "shards": 8
+   },
+   "entries": [
+    {
+     "time": "1402",
+     "kind": "cmd",
+     "text": "pip install rustmapper"
+    },
+    {
+     "time": "1402",
+     "kind": "out",
+     "text": "Successfully installed rustmapper-0.1.3"
+    },
+    {
+     "time": "1403",
+     "kind": "crawl",
+     "text": "rustmapper crawl --start-url http://127.0.0.1:8080 --workers 512"
+    },
+    {
+     "time": "1403",
+     "kind": "out",
+     "text": "seeded · sitemap · {hosts} host · robots.txt read · delay 0.5 s · frontier {shards} shards · wal on"
+    },
+    {
+     "time": "1405",
+     "kind": "health"
+    },
+    {
+     "time": "1430",
+     "kind": "remark",
+     "text": "remarks · nothing to report"
+    },
+    {
+     "time": "1431",
+     "kind": "beat",
+     "text": "Nothing on fire."
+    },
+    {
+     "time": "complete",
+     "kind": "out",
+     "text": "crawl complete · plateau · {log} urls"
+    },
+    {
+     "time": "+2m",
+     "kind": "cmd",
+     "text": "rustmapper export-sitemap --data-dir ./data --output sitemap.xml"
+    },
+    {
+     "time": "+0m",
+     "kind": "out",
+     "text": "wrote sitemap.xml · {log} urls"
+    }
+   ],
+   "hosts": 4,
+   "start": null,
+   "context": null,
+   "measured": false
+  }
+ },
+ {
+  "name": "wind_base",
+  "fn": "wind",
+  "args": {
+   "profile": {
+    "rate_rps": 2.0,
+    "ramp_s": 10,
+    "urls_total": 12440,
+    "permits": 512,
+    "shards": 8
+   }
+  }
+ },
+ {
+  "name": "in_flight_base",
+  "fn": "in_flight",
+  "args": {
+   "profile": {
+    "rate_rps": 2.0,
+    "ramp_s": 10,
+    "urls_total": 12440,
+    "permits": 512,
+    "shards": 8
+   },
+   "hosts": 1
+  }
+ },
+ {
+  "name": "health_base",
+  "fn": "health_text",
+  "args": {
+   "profile": {
+    "rate_rps": 2.0,
+    "ramp_s": 10,
+    "urls_total": 12440,
+    "permits": 512,
+    "shards": 8
+   },
+   "log": 12440,
+   "inflight": null
+  }
+ },
+ {
+  "name": "sim_no_total_h1",
+  "fn": "simulate",
+  "args": {
+   "profile": {
+    "rate_rps": 1.5,
+    "ramp_s": 4,
+    "permits": 64
+   },
+   "entries": [
+    {
+     "time": "1402",
+     "kind": "cmd",
+     "text": "pip install rustmapper"
+    },
+    {
+     "time": "1402",
+     "kind": "out",
+     "text": "Successfully installed rustmapper-0.1.3"
+    },
+    {
+     "time": "1403",
+     "kind": "crawl",
+     "text": "rustmapper crawl --start-url http://127.0.0.1:8080 --workers 512"
+    },
+    {
+     "time": "1403",
+     "kind": "out",
+     "text": "seeded · sitemap · {hosts} host · robots.txt read · delay 0.5 s · frontier {shards} shards · wal on"
+    },
+    {
+     "time": "1405",
+     "kind": "health"
+    },
+    {
+     "time": "1430",
+     "kind": "remark",
+     "text": "remarks · nothing to report"
+    },
+    {
+     "time": "1431",
+     "kind": "beat",
+     "text": "Nothing on fire."
+    },
+    {
+     "time": "complete",
+     "kind": "out",
+     "text": "crawl complete · plateau · {log} urls"
+    },
+    {
+     "time": "+2m",
+     "kind": "cmd",
+     "text": "rustmapper export-sitemap --data-dir ./data --output sitemap.xml"
+    },
+    {
+     "time": "+0m",
+     "kind": "out",
+     "text": "wrote sitemap.xml · {log} urls"
+    }
+   ],
+   "hosts": 1,
+   "start": null,
+   "context": null,
+   "measured": false
+  }
+ },
+ {
+  "name": "sim_no_total_h2",
+  "fn": "simulate",
+  "args": {
+   "profile": {
+    "rate_rps": 1.5,
+    "ramp_s": 4,
+    "permits": 64
+   },
+   "entries": [
+    {
+     "time": "1402",
+     "kind": "cmd",
+     "text": "pip install rustmapper"
+    },
+    {
+     "time": "1402",
+     "kind": "out",
+     "text": "Successfully installed rustmapper-0.1.3"
+    },
+    {
+     "time": "1403",
+     "kind": "crawl",
+     "text": "rustmapper crawl --start-url http://127.0.0.1:8080 --workers 512"
+    },
+    {
+     "time": "1403",
+     "kind": "out",
+     "text": "seeded · sitemap · {hosts} host · robots.txt read · delay 0.5 s · frontier {shards} shards · wal on"
+    },
+    {
+     "time": "1405",
+     "kind": "health"
+    },
+    {
+     "time": "1430",
+     "kind": "remark",
+     "text": "remarks · nothing to report"
+    },
+    {
+     "time": "1431",
+     "kind": "beat",
+     "text": "Nothing on fire."
+    },
+    {
+     "time": "complete",
+     "kind": "out",
+     "text": "crawl complete · plateau · {log} urls"
+    },
+    {
+     "time": "+2m",
+     "kind": "cmd",
+     "text": "rustmapper export-sitemap --data-dir ./data --output sitemap.xml"
+    },
+    {
+     "time": "+0m",
+     "kind": "out",
+     "text": "wrote sitemap.xml · {log} urls"
+    }
+   ],
+   "hosts": 2,
+   "start": null,
+   "context": null,
+   "measured": false
+  }
+ },
+ {
+  "name": "sim_no_total_h4",
+  "fn": "simulate",
+  "args": {
+   "profile": {
+    "rate_rps": 1.5,
+    "ramp_s": 4,
+    "permits": 64
+   },
+   "entries": [
+    {
+     "time": "1402",
+     "kind": "cmd",
+     "text": "pip install rustmapper"
+    },
+    {
+     "time": "1402",
+     "kind": "out",
+     "text": "Successfully installed rustmapper-0.1.3"
+    },
+    {
+     "time": "1403",
+     "kind": "crawl",
+     "text": "rustmapper crawl --start-url http://127.0.0.1:8080 --workers 512"
+    },
+    {
+     "time": "1403",
+     "kind": "out",
+     "text": "seeded · sitemap · {hosts} host · robots.txt read · delay 0.5 s · frontier {shards} shards · wal on"
+    },
+    {
+     "time": "1405",
+     "kind": "health"
+    },
+    {
+     "time": "1430",
+     "kind": "remark",
+     "text": "remarks · nothing to report"
+    },
+    {
+     "time": "1431",
+     "kind": "beat",
+     "text": "Nothing on fire."
+    },
+    {
+     "time": "complete",
+     "kind": "out",
+     "text": "crawl complete · plateau · {log} urls"
+    },
+    {
+     "time": "+2m",
+     "kind": "cmd",
+     "text": "rustmapper export-sitemap --data-dir ./data --output sitemap.xml"
+    },
+    {
+     "time": "+0m",
+     "kind": "out",
+     "text": "wrote sitemap.xml · {log} urls"
+    }
+   ],
+   "hosts": 4,
+   "start": null,
+   "context": null,
+   "measured": false
+  }
+ },
+ {
+  "name": "wind_no_total",
+  "fn": "wind",
+  "args": {
+   "profile": {
+    "rate_rps": 1.5,
+    "ramp_s": 4,
+    "permits": 64
+   }
+  }
+ },
+ {
+  "name": "in_flight_no_total",
+  "fn": "in_flight",
+  "args": {
+   "profile": {
+    "rate_rps": 1.5,
+    "ramp_s": 4,
+    "permits": 64
+   },
+   "hosts": 1
+  }
+ },
+ {
+  "name": "health_no_total",
+  "fn": "health_text",
+  "args": {
+   "profile": {
+    "rate_rps": 1.5,
+    "ramp_s": 4,
+    "permits": 64
+   },
+   "log": 12440,
+   "inflight": null
+  }
+ },
+ {
+  "name": "sim_no_ramp_h1",
+  "fn": "simulate",
+  "args": {
+   "profile": {
+    "rate_rps": 2,
+    "urls_total": 300
+   },
+   "entries": [
+    {
+     "time": "1402",
+     "kind": "cmd",
+     "text": "pip install rustmapper"
+    },
+    {
+     "time": "1402",
+     "kind": "out",
+     "text": "Successfully installed rustmapper-0.1.3"
+    },
+    {
+     "time": "1403",
+     "kind": "crawl",
+     "text": "rustmapper crawl --start-url http://127.0.0.1:8080 --workers 512"
+    },
+    {
+     "time": "1403",
+     "kind": "out",
+     "text": "seeded · sitemap · {hosts} host · robots.txt read · delay 0.5 s · frontier {shards} shards · wal on"
+    },
+    {
+     "time": "1405",
+     "kind": "health"
+    },
+    {
+     "time": "1430",
+     "kind": "remark",
+     "text": "remarks · nothing to report"
+    },
+    {
+     "time": "1431",
+     "kind": "beat",
+     "text": "Nothing on fire."
+    },
+    {
+     "time": "complete",
+     "kind": "out",
+     "text": "crawl complete · plateau · {log} urls"
+    },
+    {
+     "time": "+2m",
+     "kind": "cmd",
+     "text": "rustmapper export-sitemap --data-dir ./data --output sitemap.xml"
+    },
+    {
+     "time": "+0m",
+     "kind": "out",
+     "text": "wrote sitemap.xml · {log} urls"
+    }
+   ],
+   "hosts": 1,
+   "start": null,
+   "context": null,
+   "measured": false
+  }
+ },
+ {
+  "name": "sim_no_ramp_h2",
+  "fn": "simulate",
+  "args": {
+   "profile": {
+    "rate_rps": 2,
+    "urls_total": 300
+   },
+   "entries": [
+    {
+     "time": "1402",
+     "kind": "cmd",
+     "text": "pip install rustmapper"
+    },
+    {
+     "time": "1402",
+     "kind": "out",
+     "text": "Successfully installed rustmapper-0.1.3"
+    },
+    {
+     "time": "1403",
+     "kind": "crawl",
+     "text": "rustmapper crawl --start-url http://127.0.0.1:8080 --workers 512"
+    },
+    {
+     "time": "1403",
+     "kind": "out",
+     "text": "seeded · sitemap · {hosts} host · robots.txt read · delay 0.5 s · frontier {shards} shards · wal on"
+    },
+    {
+     "time": "1405",
+     "kind": "health"
+    },
+    {
+     "time": "1430",
+     "kind": "remark",
+     "text": "remarks · nothing to report"
+    },
+    {
+     "time": "1431",
+     "kind": "beat",
+     "text": "Nothing on fire."
+    },
+    {
+     "time": "complete",
+     "kind": "out",
+     "text": "crawl complete · plateau · {log} urls"
+    },
+    {
+     "time": "+2m",
+     "kind": "cmd",
+     "text": "rustmapper export-sitemap --data-dir ./data --output sitemap.xml"
+    },
+    {
+     "time": "+0m",
+     "kind": "out",
+     "text": "wrote sitemap.xml · {log} urls"
+    }
+   ],
+   "hosts": 2,
+   "start": null,
+   "context": null,
+   "measured": false
+  }
+ },
+ {
+  "name": "sim_no_ramp_h4",
+  "fn": "simulate",
+  "args": {
+   "profile": {
+    "rate_rps": 2,
+    "urls_total": 300
+   },
+   "entries": [
+    {
+     "time": "1402",
+     "kind": "cmd",
+     "text": "pip install rustmapper"
+    },
+    {
+     "time": "1402",
+     "kind": "out",
+     "text": "Successfully installed rustmapper-0.1.3"
+    },
+    {
+     "time": "1403",
+     "kind": "crawl",
+     "text": "rustmapper crawl --start-url http://127.0.0.1:8080 --workers 512"
+    },
+    {
+     "time": "1403",
+     "kind": "out",
+     "text": "seeded · sitemap · {hosts} host · robots.txt read · delay 0.5 s · frontier {shards} shards · wal on"
+    },
+    {
+     "time": "1405",
+     "kind": "health"
+    },
+    {
+     "time": "1430",
+     "kind": "remark",
+     "text": "remarks · nothing to report"
+    },
+    {
+     "time": "1431",
+     "kind": "beat",
+     "text": "Nothing on fire."
+    },
+    {
+     "time": "complete",
+     "kind": "out",
+     "text": "crawl complete · plateau · {log} urls"
+    },
+    {
+     "time": "+2m",
+     "kind": "cmd",
+     "text": "rustmapper export-sitemap --data-dir ./data --output sitemap.xml"
+    },
+    {
+     "time": "+0m",
+     "kind": "out",
+     "text": "wrote sitemap.xml · {log} urls"
+    }
+   ],
+   "hosts": 4,
+   "start": null,
+   "context": null,
+   "measured": false
+  }
+ },
+ {
+  "name": "wind_no_ramp",
+  "fn": "wind",
+  "args": {
+   "profile": {
+    "rate_rps": 2,
+    "urls_total": 300
+   }
+  }
+ },
+ {
+  "name": "in_flight_no_ramp",
+  "fn": "in_flight",
+  "args": {
+   "profile": {
+    "rate_rps": 2,
+    "urls_total": 300
+   },
+   "hosts": 1
+  }
+ },
+ {
+  "name": "health_no_ramp",
+  "fn": "health_text",
+  "args": {
+   "profile": {
+    "rate_rps": 2,
+    "urls_total": 300
+   },
+   "log": 12440,
+   "inflight": null
+  }
+ },
+ {
+  "name": "sim_p95_h1",
+  "fn": "simulate",
+  "args": {
+   "profile": {
+    "rate_rps": 2.0,
+    "ramp_s": 10,
+    "urls_total": 12440,
+    "permits": 512,
+    "shards": 8,
+    "p95_fetch_ms": 850,
+    "wal_fsync_p95_ms": 3.7
+   },
+   "entries": [
+    {
+     "time": "1402",
+     "kind": "cmd",
+     "text": "pip install rustmapper"
+    },
+    {
+     "time": "1402",
+     "kind": "out",
+     "text": "Successfully installed rustmapper-0.1.3"
+    },
+    {
+     "time": "1403",
+     "kind": "crawl",
+     "text": "rustmapper crawl --start-url http://127.0.0.1:8080 --workers 512"
+    },
+    {
+     "time": "1403",
+     "kind": "out",
+     "text": "seeded · sitemap · {hosts} host · robots.txt read · delay 0.5 s · frontier {shards} shards · wal on"
+    },
+    {
+     "time": "1405",
+     "kind": "health"
+    },
+    {
+     "time": "1430",
+     "kind": "remark",
+     "text": "remarks · nothing to report"
+    },
+    {
+     "time": "1431",
+     "kind": "beat",
+     "text": "Nothing on fire."
+    },
+    {
+     "time": "complete",
+     "kind": "out",
+     "text": "crawl complete · plateau · {log} urls"
+    },
+    {
+     "time": "+2m",
+     "kind": "cmd",
+     "text": "rustmapper export-sitemap --data-dir ./data --output sitemap.xml"
+    },
+    {
+     "time": "+0m",
+     "kind": "out",
+     "text": "wrote sitemap.xml · {log} urls"
+    }
+   ],
+   "hosts": 1,
+   "start": null,
+   "context": null,
+   "measured": false
+  }
+ },
+ {
+  "name": "sim_p95_h2",
+  "fn": "simulate",
+  "args": {
+   "profile": {
+    "rate_rps": 2.0,
+    "ramp_s": 10,
+    "urls_total": 12440,
+    "permits": 512,
+    "shards": 8,
+    "p95_fetch_ms": 850,
+    "wal_fsync_p95_ms": 3.7
+   },
+   "entries": [
+    {
+     "time": "1402",
+     "kind": "cmd",
+     "text": "pip install rustmapper"
+    },
+    {
+     "time": "1402",
+     "kind": "out",
+     "text": "Successfully installed rustmapper-0.1.3"
+    },
+    {
+     "time": "1403",
+     "kind": "crawl",
+     "text": "rustmapper crawl --start-url http://127.0.0.1:8080 --workers 512"
+    },
+    {
+     "time": "1403",
+     "kind": "out",
+     "text": "seeded · sitemap · {hosts} host · robots.txt read · delay 0.5 s · frontier {shards} shards · wal on"
+    },
+    {
+     "time": "1405",
+     "kind": "health"
+    },
+    {
+     "time": "1430",
+     "kind": "remark",
+     "text": "remarks · nothing to report"
+    },
+    {
+     "time": "1431",
+     "kind": "beat",
+     "text": "Nothing on fire."
+    },
+    {
+     "time": "complete",
+     "kind": "out",
+     "text": "crawl complete · plateau · {log} urls"
+    },
+    {
+     "time": "+2m",
+     "kind": "cmd",
+     "text": "rustmapper export-sitemap --data-dir ./data --output sitemap.xml"
+    },
+    {
+     "time": "+0m",
+     "kind": "out",
+     "text": "wrote sitemap.xml · {log} urls"
+    }
+   ],
+   "hosts": 2,
+   "start": null,
+   "context": null,
+   "measured": false
+  }
+ },
+ {
+  "name": "sim_p95_h4",
+  "fn": "simulate",
+  "args": {
+   "profile": {
+    "rate_rps": 2.0,
+    "ramp_s": 10,
+    "urls_total": 12440,
+    "permits": 512,
+    "shards": 8,
+    "p95_fetch_ms": 850,
+    "wal_fsync_p95_ms": 3.7
+   },
+   "entries": [
+    {
+     "time": "1402",
+     "kind": "cmd",
+     "text": "pip install rustmapper"
+    },
+    {
+     "time": "1402",
+     "kind": "out",
+     "text": "Successfully installed rustmapper-0.1.3"
+    },
+    {
+     "time": "1403",
+     "kind": "crawl",
+     "text": "rustmapper crawl --start-url http://127.0.0.1:8080 --workers 512"
+    },
+    {
+     "time": "1403",
+     "kind": "out",
+     "text": "seeded · sitemap · {hosts} host · robots.txt read · delay 0.5 s · frontier {shards} shards · wal on"
+    },
+    {
+     "time": "1405",
+     "kind": "health"
+    },
+    {
+     "time": "1430",
+     "kind": "remark",
+     "text": "remarks · nothing to report"
+    },
+    {
+     "time": "1431",
+     "kind": "beat",
+     "text": "Nothing on fire."
+    },
+    {
+     "time": "complete",
+     "kind": "out",
+     "text": "crawl complete · plateau · {log} urls"
+    },
+    {
+     "time": "+2m",
+     "kind": "cmd",
+     "text": "rustmapper export-sitemap --data-dir ./data --output sitemap.xml"
+    },
+    {
+     "time": "+0m",
+     "kind": "out",
+     "text": "wrote sitemap.xml · {log} urls"
+    }
+   ],
+   "hosts": 4,
+   "start": null,
+   "context": null,
+   "measured": false
+  }
+ },
+ {
+  "name": "wind_p95",
+  "fn": "wind",
+  "args": {
+   "profile": {
+    "rate_rps": 2.0,
+    "ramp_s": 10,
+    "urls_total": 12440,
+    "permits": 512,
+    "shards": 8,
+    "p95_fetch_ms": 850,
+    "wal_fsync_p95_ms": 3.7
+   }
+  }
+ },
+ {
+  "name": "in_flight_p95",
+  "fn": "in_flight",
+  "args": {
+   "profile": {
+    "rate_rps": 2.0,
+    "ramp_s": 10,
+    "urls_total": 12440,
+    "permits": 512,
+    "shards": 8,
+    "p95_fetch_ms": 850,
+    "wal_fsync_p95_ms": 3.7
+   },
+   "hosts": 1
+  }
+ },
+ {
+  "name": "health_p95",
+  "fn": "health_text",
+  "args": {
+   "profile": {
+    "rate_rps": 2.0,
+    "ramp_s": 10,
+    "urls_total": 12440,
+    "permits": 512,
+    "shards": 8,
+    "p95_fetch_ms": 850,
+    "wal_fsync_p95_ms": 3.7
+   },
+   "log": 12440,
+   "inflight": null
+  }
+ },
+ {
+  "name": "sim_p95_tight_h1",
+  "fn": "simulate",
+  "args": {
+   "profile": {
+    "rate_rps": 4.0,
+    "urls_total": 5000,
+    "permits": 2,
+    "p95_fetch_ms": 1500
+   },
+   "entries": [
+    {
+     "time": "1402",
+     "kind": "cmd",
+     "text": "pip install rustmapper"
+    },
+    {
+     "time": "1402",
+     "kind": "out",
+     "text": "Successfully installed rustmapper-0.1.3"
+    },
+    {
+     "time": "1403",
+     "kind": "crawl",
+     "text": "rustmapper crawl --start-url http://127.0.0.1:8080 --workers 512"
+    },
+    {
+     "time": "1403",
+     "kind": "out",
+     "text": "seeded · sitemap · {hosts} host · robots.txt read · delay 0.5 s · frontier {shards} shards · wal on"
+    },
+    {
+     "time": "1405",
+     "kind": "health"
+    },
+    {
+     "time": "1430",
+     "kind": "remark",
+     "text": "remarks · nothing to report"
+    },
+    {
+     "time": "1431",
+     "kind": "beat",
+     "text": "Nothing on fire."
+    },
+    {
+     "time": "complete",
+     "kind": "out",
+     "text": "crawl complete · plateau · {log} urls"
+    },
+    {
+     "time": "+2m",
+     "kind": "cmd",
+     "text": "rustmapper export-sitemap --data-dir ./data --output sitemap.xml"
+    },
+    {
+     "time": "+0m",
+     "kind": "out",
+     "text": "wrote sitemap.xml · {log} urls"
+    }
+   ],
+   "hosts": 1,
+   "start": null,
+   "context": null,
+   "measured": false
+  }
+ },
+ {
+  "name": "sim_p95_tight_h2",
+  "fn": "simulate",
+  "args": {
+   "profile": {
+    "rate_rps": 4.0,
+    "urls_total": 5000,
+    "permits": 2,
+    "p95_fetch_ms": 1500
+   },
+   "entries": [
+    {
+     "time": "1402",
+     "kind": "cmd",
+     "text": "pip install rustmapper"
+    },
+    {
+     "time": "1402",
+     "kind": "out",
+     "text": "Successfully installed rustmapper-0.1.3"
+    },
+    {
+     "time": "1403",
+     "kind": "crawl",
+     "text": "rustmapper crawl --start-url http://127.0.0.1:8080 --workers 512"
+    },
+    {
+     "time": "1403",
+     "kind": "out",
+     "text": "seeded · sitemap · {hosts} host · robots.txt read · delay 0.5 s · frontier {shards} shards · wal on"
+    },
+    {
+     "time": "1405",
+     "kind": "health"
+    },
+    {
+     "time": "1430",
+     "kind": "remark",
+     "text": "remarks · nothing to report"
+    },
+    {
+     "time": "1431",
+     "kind": "beat",
+     "text": "Nothing on fire."
+    },
+    {
+     "time": "complete",
+     "kind": "out",
+     "text": "crawl complete · plateau · {log} urls"
+    },
+    {
+     "time": "+2m",
+     "kind": "cmd",
+     "text": "rustmapper export-sitemap --data-dir ./data --output sitemap.xml"
+    },
+    {
+     "time": "+0m",
+     "kind": "out",
+     "text": "wrote sitemap.xml · {log} urls"
+    }
+   ],
+   "hosts": 2,
+   "start": null,
+   "context": null,
+   "measured": false
+  }
+ },
+ {
+  "name": "sim_p95_tight_h4",
+  "fn": "simulate",
+  "args": {
+   "profile": {
+    "rate_rps": 4.0,
+    "urls_total": 5000,
+    "permits": 2,
+    "p95_fetch_ms": 1500
+   },
+   "entries": [
+    {
+     "time": "1402",
+     "kind": "cmd",
+     "text": "pip install rustmapper"
+    },
+    {
+     "time": "1402",
+     "kind": "out",
+     "text": "Successfully installed rustmapper-0.1.3"
+    },
+    {
+     "time": "1403",
+     "kind": "crawl",
+     "text": "rustmapper crawl --start-url http://127.0.0.1:8080 --workers 512"
+    },
+    {
+     "time": "1403",
+     "kind": "out",
+     "text": "seeded · sitemap · {hosts} host · robots.txt read · delay 0.5 s · frontier {shards} shards · wal on"
+    },
+    {
+     "time": "1405",
+     "kind": "health"
+    },
+    {
+     "time": "1430",
+     "kind": "remark",
+     "text": "remarks · nothing to report"
+    },
+    {
+     "time": "1431",
+     "kind": "beat",
+     "text": "Nothing on fire."
+    },
+    {
+     "time": "complete",
+     "kind": "out",
+     "text": "crawl complete · plateau · {log} urls"
+    },
+    {
+     "time": "+2m",
+     "kind": "cmd",
+     "text": "rustmapper export-sitemap --data-dir ./data --output sitemap.xml"
+    },
+    {
+     "time": "+0m",
+     "kind": "out",
+     "text": "wrote sitemap.xml · {log} urls"
+    }
+   ],
+   "hosts": 4,
+   "start": null,
+   "context": null,
+   "measured": false
+  }
+ },
+ {
+  "name": "wind_p95_tight",
+  "fn": "wind",
+  "args": {
+   "profile": {
+    "rate_rps": 4.0,
+    "urls_total": 5000,
+    "permits": 2,
+    "p95_fetch_ms": 1500
+   }
+  }
+ },
+ {
+  "name": "in_flight_p95_tight",
+  "fn": "in_flight",
+  "args": {
+   "profile": {
+    "rate_rps": 4.0,
+    "urls_total": 5000,
+    "permits": 2,
+    "p95_fetch_ms": 1500
+   },
+   "hosts": 1
+  }
+ },
+ {
+  "name": "health_p95_tight",
+  "fn": "health_text",
+  "args": {
+   "profile": {
+    "rate_rps": 4.0,
+    "urls_total": 5000,
+    "permits": 2,
+    "p95_fetch_ms": 1500
+   },
+   "log": 12440,
+   "inflight": null
+  }
+ },
+ {
+  "name": "sim_ratios_calm_h1",
+  "fn": "simulate",
+  "args": {
+   "profile": {
+    "rate_rps": 2.0,
+    "ramp_s": 10,
+    "urls_total": 12440,
+    "permits": 512,
+    "shards": 8,
+    "timeout_ratio": 0,
+    "failed_ratio": 0.0,
+    "r429_ratio": 0
+   },
+   "entries": [
+    {
+     "time": "1402",
+     "kind": "cmd",
+     "text": "pip install rustmapper"
+    },
+    {
+     "time": "1402",
+     "kind": "out",
+     "text": "Successfully installed rustmapper-0.1.3"
+    },
+    {
+     "time": "1403",
+     "kind": "crawl",
+     "text": "rustmapper crawl --start-url http://127.0.0.1:8080 --workers 512"
+    },
+    {
+     "time": "1403",
+     "kind": "out",
+     "text": "seeded · sitemap · {hosts} host · robots.txt read · delay 0.5 s · frontier {shards} shards · wal on"
+    },
+    {
+     "time": "1405",
+     "kind": "health"
+    },
+    {
+     "time": "1430",
+     "kind": "remark",
+     "text": "remarks · nothing to report"
+    },
+    {
+     "time": "1431",
+     "kind": "beat",
+     "text": "Nothing on fire."
+    },
+    {
+     "time": "complete",
+     "kind": "out",
+     "text": "crawl complete · plateau · {log} urls"
+    },
+    {
+     "time": "+2m",
+     "kind": "cmd",
+     "text": "rustmapper export-sitemap --data-dir ./data --output sitemap.xml"
+    },
+    {
+     "time": "+0m",
+     "kind": "out",
+     "text": "wrote sitemap.xml · {log} urls"
+    }
+   ],
+   "hosts": 1,
+   "start": null,
+   "context": null,
+   "measured": false
+  }
+ },
+ {
+  "name": "sim_ratios_calm_h2",
+  "fn": "simulate",
+  "args": {
+   "profile": {
+    "rate_rps": 2.0,
+    "ramp_s": 10,
+    "urls_total": 12440,
+    "permits": 512,
+    "shards": 8,
+    "timeout_ratio": 0,
+    "failed_ratio": 0.0,
+    "r429_ratio": 0
+   },
+   "entries": [
+    {
+     "time": "1402",
+     "kind": "cmd",
+     "text": "pip install rustmapper"
+    },
+    {
+     "time": "1402",
+     "kind": "out",
+     "text": "Successfully installed rustmapper-0.1.3"
+    },
+    {
+     "time": "1403",
+     "kind": "crawl",
+     "text": "rustmapper crawl --start-url http://127.0.0.1:8080 --workers 512"
+    },
+    {
+     "time": "1403",
+     "kind": "out",
+     "text": "seeded · sitemap · {hosts} host · robots.txt read · delay 0.5 s · frontier {shards} shards · wal on"
+    },
+    {
+     "time": "1405",
+     "kind": "health"
+    },
+    {
+     "time": "1430",
+     "kind": "remark",
+     "text": "remarks · nothing to report"
+    },
+    {
+     "time": "1431",
+     "kind": "beat",
+     "text": "Nothing on fire."
+    },
+    {
+     "time": "complete",
+     "kind": "out",
+     "text": "crawl complete · plateau · {log} urls"
+    },
+    {
+     "time": "+2m",
+     "kind": "cmd",
+     "text": "rustmapper export-sitemap --data-dir ./data --output sitemap.xml"
+    },
+    {
+     "time": "+0m",
+     "kind": "out",
+     "text": "wrote sitemap.xml · {log} urls"
+    }
+   ],
+   "hosts": 2,
+   "start": null,
+   "context": null,
+   "measured": false
+  }
+ },
+ {
+  "name": "sim_ratios_calm_h4",
+  "fn": "simulate",
+  "args": {
+   "profile": {
+    "rate_rps": 2.0,
+    "ramp_s": 10,
+    "urls_total": 12440,
+    "permits": 512,
+    "shards": 8,
+    "timeout_ratio": 0,
+    "failed_ratio": 0.0,
+    "r429_ratio": 0
+   },
+   "entries": [
+    {
+     "time": "1402",
+     "kind": "cmd",
+     "text": "pip install rustmapper"
+    },
+    {
+     "time": "1402",
+     "kind": "out",
+     "text": "Successfully installed rustmapper-0.1.3"
+    },
+    {
+     "time": "1403",
+     "kind": "crawl",
+     "text": "rustmapper crawl --start-url http://127.0.0.1:8080 --workers 512"
+    },
+    {
+     "time": "1403",
+     "kind": "out",
+     "text": "seeded · sitemap · {hosts} host · robots.txt read · delay 0.5 s · frontier {shards} shards · wal on"
+    },
+    {
+     "time": "1405",
+     "kind": "health"
+    },
+    {
+     "time": "1430",
+     "kind": "remark",
+     "text": "remarks · nothing to report"
+    },
+    {
+     "time": "1431",
+     "kind": "beat",
+     "text": "Nothing on fire."
+    },
+    {
+     "time": "complete",
+     "kind": "out",
+     "text": "crawl complete · plateau · {log} urls"
+    },
+    {
+     "time": "+2m",
+     "kind": "cmd",
+     "text": "rustmapper export-sitemap --data-dir ./data --output sitemap.xml"
+    },
+    {
+     "time": "+0m",
+     "kind": "out",
+     "text": "wrote sitemap.xml · {log} urls"
+    }
+   ],
+   "hosts": 4,
+   "start": null,
+   "context": null,
+   "measured": false
+  }
+ },
+ {
+  "name": "wind_ratios_calm",
+  "fn": "wind",
+  "args": {
+   "profile": {
+    "rate_rps": 2.0,
+    "ramp_s": 10,
+    "urls_total": 12440,
+    "permits": 512,
+    "shards": 8,
+    "timeout_ratio": 0,
+    "failed_ratio": 0.0,
+    "r429_ratio": 0
+   }
+  }
+ },
+ {
+  "name": "in_flight_ratios_calm",
+  "fn": "in_flight",
+  "args": {
+   "profile": {
+    "rate_rps": 2.0,
+    "ramp_s": 10,
+    "urls_total": 12440,
+    "permits": 512,
+    "shards": 8,
+    "timeout_ratio": 0,
+    "failed_ratio": 0.0,
+    "r429_ratio": 0
+   },
+   "hosts": 1
+  }
+ },
+ {
+  "name": "health_ratios_calm",
+  "fn": "health_text",
+  "args": {
+   "profile": {
+    "rate_rps": 2.0,
+    "ramp_s": 10,
+    "urls_total": 12440,
+    "permits": 512,
+    "shards": 8,
+    "timeout_ratio": 0,
+    "failed_ratio": 0.0,
+    "r429_ratio": 0
+   },
+   "log": 12440,
+   "inflight": null
+  }
+ },
+ {
+  "name": "sim_ratios_light_h1",
+  "fn": "simulate",
+  "args": {
+   "profile": {
+    "rate_rps": 2.0,
+    "ramp_s": 10,
+    "urls_total": 12440,
+    "permits": 512,
+    "shards": 8,
+    "timeout_ratio": 0.004,
+    "failed_ratio": 0.0025
+   },
+   "entries": [
+    {
+     "time": "1402",
+     "kind": "cmd",
+     "text": "pip install rustmapper"
+    },
+    {
+     "time": "1402",
+     "kind": "out",
+     "text": "Successfully installed rustmapper-0.1.3"
+    },
+    {
+     "time": "1403",
+     "kind": "crawl",
+     "text": "rustmapper crawl --start-url http://127.0.0.1:8080 --workers 512"
+    },
+    {
+     "time": "1403",
+     "kind": "out",
+     "text": "seeded · sitemap · {hosts} host · robots.txt read · delay 0.5 s · frontier {shards} shards · wal on"
+    },
+    {
+     "time": "1405",
+     "kind": "health"
+    },
+    {
+     "time": "1430",
+     "kind": "remark",
+     "text": "remarks · nothing to report"
+    },
+    {
+     "time": "1431",
+     "kind": "beat",
+     "text": "Nothing on fire."
+    },
+    {
+     "time": "complete",
+     "kind": "out",
+     "text": "crawl complete · plateau · {log} urls"
+    },
+    {
+     "time": "+2m",
+     "kind": "cmd",
+     "text": "rustmapper export-sitemap --data-dir ./data --output sitemap.xml"
+    },
+    {
+     "time": "+0m",
+     "kind": "out",
+     "text": "wrote sitemap.xml · {log} urls"
+    }
+   ],
+   "hosts": 1,
+   "start": null,
+   "context": null,
+   "measured": false
+  }
+ },
+ {
+  "name": "sim_ratios_light_h2",
+  "fn": "simulate",
+  "args": {
+   "profile": {
+    "rate_rps": 2.0,
+    "ramp_s": 10,
+    "urls_total": 12440,
+    "permits": 512,
+    "shards": 8,
+    "timeout_ratio": 0.004,
+    "failed_ratio": 0.0025
+   },
+   "entries": [
+    {
+     "time": "1402",
+     "kind": "cmd",
+     "text": "pip install rustmapper"
+    },
+    {
+     "time": "1402",
+     "kind": "out",
+     "text": "Successfully installed rustmapper-0.1.3"
+    },
+    {
+     "time": "1403",
+     "kind": "crawl",
+     "text": "rustmapper crawl --start-url http://127.0.0.1:8080 --workers 512"
+    },
+    {
+     "time": "1403",
+     "kind": "out",
+     "text": "seeded · sitemap · {hosts} host · robots.txt read · delay 0.5 s · frontier {shards} shards · wal on"
+    },
+    {
+     "time": "1405",
+     "kind": "health"
+    },
+    {
+     "time": "1430",
+     "kind": "remark",
+     "text": "remarks · nothing to report"
+    },
+    {
+     "time": "1431",
+     "kind": "beat",
+     "text": "Nothing on fire."
+    },
+    {
+     "time": "complete",
+     "kind": "out",
+     "text": "crawl complete · plateau · {log} urls"
+    },
+    {
+     "time": "+2m",
+     "kind": "cmd",
+     "text": "rustmapper export-sitemap --data-dir ./data --output sitemap.xml"
+    },
+    {
+     "time": "+0m",
+     "kind": "out",
+     "text": "wrote sitemap.xml · {log} urls"
+    }
+   ],
+   "hosts": 2,
+   "start": null,
+   "context": null,
+   "measured": false
+  }
+ },
+ {
+  "name": "sim_ratios_light_h4",
+  "fn": "simulate",
+  "args": {
+   "profile": {
+    "rate_rps": 2.0,
+    "ramp_s": 10,
+    "urls_total": 12440,
+    "permits": 512,
+    "shards": 8,
+    "timeout_ratio": 0.004,
+    "failed_ratio": 0.0025
+   },
+   "entries": [
+    {
+     "time": "1402",
+     "kind": "cmd",
+     "text": "pip install rustmapper"
+    },
+    {
+     "time": "1402",
+     "kind": "out",
+     "text": "Successfully installed rustmapper-0.1.3"
+    },
+    {
+     "time": "1403",
+     "kind": "crawl",
+     "text": "rustmapper crawl --start-url http://127.0.0.1:8080 --workers 512"
+    },
+    {
+     "time": "1403",
+     "kind": "out",
+     "text": "seeded · sitemap · {hosts} host · robots.txt read · delay 0.5 s · frontier {shards} shards · wal on"
+    },
+    {
+     "time": "1405",
+     "kind": "health"
+    },
+    {
+     "time": "1430",
+     "kind": "remark",
+     "text": "remarks · nothing to report"
+    },
+    {
+     "time": "1431",
+     "kind": "beat",
+     "text": "Nothing on fire."
+    },
+    {
+     "time": "complete",
+     "kind": "out",
+     "text": "crawl complete · plateau · {log} urls"
+    },
+    {
+     "time": "+2m",
+     "kind": "cmd",
+     "text": "rustmapper export-sitemap --data-dir ./data --output sitemap.xml"
+    },
+    {
+     "time": "+0m",
+     "kind": "out",
+     "text": "wrote sitemap.xml · {log} urls"
+    }
+   ],
+   "hosts": 4,
+   "start": null,
+   "context": null,
+   "measured": false
+  }
+ },
+ {
+  "name": "wind_ratios_light",
+  "fn": "wind",
+  "args": {
+   "profile": {
+    "rate_rps": 2.0,
+    "ramp_s": 10,
+    "urls_total": 12440,
+    "permits": 512,
+    "shards": 8,
+    "timeout_ratio": 0.004,
+    "failed_ratio": 0.0025
+   }
+  }
+ },
+ {
+  "name": "in_flight_ratios_light",
+  "fn": "in_flight",
+  "args": {
+   "profile": {
+    "rate_rps": 2.0,
+    "ramp_s": 10,
+    "urls_total": 12440,
+    "permits": 512,
+    "shards": 8,
+    "timeout_ratio": 0.004,
+    "failed_ratio": 0.0025
+   },
+   "hosts": 1
+  }
+ },
+ {
+  "name": "health_ratios_light",
+  "fn": "health_text",
+  "args": {
+   "profile": {
+    "rate_rps": 2.0,
+    "ramp_s": 10,
+    "urls_total": 12440,
+    "permits": 512,
+    "shards": 8,
+    "timeout_ratio": 0.004,
+    "failed_ratio": 0.0025
+   },
+   "log": 12440,
+   "inflight": null
+  }
+ },
+ {
+  "name": "sim_ratios_fresh_h1",
+  "fn": "simulate",
+  "args": {
+   "profile": {
+    "rate_rps": 2.0,
+    "ramp_s": 10,
+    "urls_total": 12440,
+    "permits": 512,
+    "shards": 8,
+    "p95_fetch_ms": 400,
+    "failed_ratio": 0.02
+   },
+   "entries": [
+    {
+     "time": "1402",
+     "kind": "cmd",
+     "text": "pip install rustmapper"
+    },
+    {
+     "time": "1402",
+     "kind": "out",
+     "text": "Successfully installed rustmapper-0.1.3"
+    },
+    {
+     "time": "1403",
+     "kind": "crawl",
+     "text": "rustmapper crawl --start-url http://127.0.0.1:8080 --workers 512"
+    },
+    {
+     "time": "1403",
+     "kind": "out",
+     "text": "seeded · sitemap · {hosts} host · robots.txt read · delay 0.5 s · frontier {shards} shards · wal on"
+    },
+    {
+     "time": "1405",
+     "kind": "health"
+    },
+    {
+     "time": "1430",
+     "kind": "remark",
+     "text": "remarks · nothing to report"
+    },
+    {
+     "time": "1431",
+     "kind": "beat",
+     "text": "Nothing on fire."
+    },
+    {
+     "time": "complete",
+     "kind": "out",
+     "text": "crawl complete · plateau · {log} urls"
+    },
+    {
+     "time": "+2m",
+     "kind": "cmd",
+     "text": "rustmapper export-sitemap --data-dir ./data --output sitemap.xml"
+    },
+    {
+     "time": "+0m",
+     "kind": "out",
+     "text": "wrote sitemap.xml · {log} urls"
+    }
+   ],
+   "hosts": 1,
+   "start": null,
+   "context": null,
+   "measured": false
+  }
+ },
+ {
+  "name": "sim_ratios_fresh_h2",
+  "fn": "simulate",
+  "args": {
+   "profile": {
+    "rate_rps": 2.0,
+    "ramp_s": 10,
+    "urls_total": 12440,
+    "permits": 512,
+    "shards": 8,
+    "p95_fetch_ms": 400,
+    "failed_ratio": 0.02
+   },
+   "entries": [
+    {
+     "time": "1402",
+     "kind": "cmd",
+     "text": "pip install rustmapper"
+    },
+    {
+     "time": "1402",
+     "kind": "out",
+     "text": "Successfully installed rustmapper-0.1.3"
+    },
+    {
+     "time": "1403",
+     "kind": "crawl",
+     "text": "rustmapper crawl --start-url http://127.0.0.1:8080 --workers 512"
+    },
+    {
+     "time": "1403",
+     "kind": "out",
+     "text": "seeded · sitemap · {hosts} host · robots.txt read · delay 0.5 s · frontier {shards} shards · wal on"
+    },
+    {
+     "time": "1405",
+     "kind": "health"
+    },
+    {
+     "time": "1430",
+     "kind": "remark",
+     "text": "remarks · nothing to report"
+    },
+    {
+     "time": "1431",
+     "kind": "beat",
+     "text": "Nothing on fire."
+    },
+    {
+     "time": "complete",
+     "kind": "out",
+     "text": "crawl complete · plateau · {log} urls"
+    },
+    {
+     "time": "+2m",
+     "kind": "cmd",
+     "text": "rustmapper export-sitemap --data-dir ./data --output sitemap.xml"
+    },
+    {
+     "time": "+0m",
+     "kind": "out",
+     "text": "wrote sitemap.xml · {log} urls"
+    }
+   ],
+   "hosts": 2,
+   "start": null,
+   "context": null,
+   "measured": false
+  }
+ },
+ {
+  "name": "sim_ratios_fresh_h4",
+  "fn": "simulate",
+  "args": {
+   "profile": {
+    "rate_rps": 2.0,
+    "ramp_s": 10,
+    "urls_total": 12440,
+    "permits": 512,
+    "shards": 8,
+    "p95_fetch_ms": 400,
+    "failed_ratio": 0.02
+   },
+   "entries": [
+    {
+     "time": "1402",
+     "kind": "cmd",
+     "text": "pip install rustmapper"
+    },
+    {
+     "time": "1402",
+     "kind": "out",
+     "text": "Successfully installed rustmapper-0.1.3"
+    },
+    {
+     "time": "1403",
+     "kind": "crawl",
+     "text": "rustmapper crawl --start-url http://127.0.0.1:8080 --workers 512"
+    },
+    {
+     "time": "1403",
+     "kind": "out",
+     "text": "seeded · sitemap · {hosts} host · robots.txt read · delay 0.5 s · frontier {shards} shards · wal on"
+    },
+    {
+     "time": "1405",
+     "kind": "health"
+    },
+    {
+     "time": "1430",
+     "kind": "remark",
+     "text": "remarks · nothing to report"
+    },
+    {
+     "time": "1431",
+     "kind": "beat",
+     "text": "Nothing on fire."
+    },
+    {
+     "time": "complete",
+     "kind": "out",
+     "text": "crawl complete · plateau · {log} urls"
+    },
+    {
+     "time": "+2m",
+     "kind": "cmd",
+     "text": "rustmapper export-sitemap --data-dir ./data --output sitemap.xml"
+    },
+    {
+     "time": "+0m",
+     "kind": "out",
+     "text": "wrote sitemap.xml · {log} urls"
+    }
+   ],
+   "hosts": 4,
+   "start": null,
+   "context": null,
+   "measured": false
+  }
+ },
+ {
+  "name": "wind_ratios_fresh",
+  "fn": "wind",
+  "args": {
+   "profile": {
+    "rate_rps": 2.0,
+    "ramp_s": 10,
+    "urls_total": 12440,
+    "permits": 512,
+    "shards": 8,
+    "p95_fetch_ms": 400,
+    "failed_ratio": 0.02
+   }
+  }
+ },
+ {
+  "name": "in_flight_ratios_fresh",
+  "fn": "in_flight",
+  "args": {
+   "profile": {
+    "rate_rps": 2.0,
+    "ramp_s": 10,
+    "urls_total": 12440,
+    "permits": 512,
+    "shards": 8,
+    "p95_fetch_ms": 400,
+    "failed_ratio": 0.02
+   },
+   "hosts": 1
+  }
+ },
+ {
+  "name": "health_ratios_fresh",
+  "fn": "health_text",
+  "args": {
+   "profile": {
+    "rate_rps": 2.0,
+    "ramp_s": 10,
+    "urls_total": 12440,
+    "permits": 512,
+    "shards": 8,
+    "p95_fetch_ms": 400,
+    "failed_ratio": 0.02
+   },
+   "log": 12440,
+   "inflight": null
+  }
+ },
+ {
+  "name": "sim_ratios_429_h1",
+  "fn": "simulate",
+  "args": {
+   "profile": {
+    "rate_rps": 2.0,
+    "ramp_s": 10,
+    "urls_total": 12440,
+    "permits": 512,
+    "shards": 8,
+    "r429_ratio": 0.05,
+    "timeout_ratio": 0.125
+   },
+   "entries": [
+    {
+     "time": "1402",
+     "kind": "cmd",
+     "text": "pip install rustmapper"
+    },
+    {
+     "time": "1402",
+     "kind": "out",
+     "text": "Successfully installed rustmapper-0.1.3"
+    },
+    {
+     "time": "1403",
+     "kind": "crawl",
+     "text": "rustmapper crawl --start-url http://127.0.0.1:8080 --workers 512"
+    },
+    {
+     "time": "1403",
+     "kind": "out",
+     "text": "seeded · sitemap · {hosts} host · robots.txt read · delay 0.5 s · frontier {shards} shards · wal on"
+    },
+    {
+     "time": "1405",
+     "kind": "health"
+    },
+    {
+     "time": "1430",
+     "kind": "remark",
+     "text": "remarks · nothing to report"
+    },
+    {
+     "time": "1431",
+     "kind": "beat",
+     "text": "Nothing on fire."
+    },
+    {
+     "time": "complete",
+     "kind": "out",
+     "text": "crawl complete · plateau · {log} urls"
+    },
+    {
+     "time": "+2m",
+     "kind": "cmd",
+     "text": "rustmapper export-sitemap --data-dir ./data --output sitemap.xml"
+    },
+    {
+     "time": "+0m",
+     "kind": "out",
+     "text": "wrote sitemap.xml · {log} urls"
+    }
+   ],
+   "hosts": 1,
+   "start": null,
+   "context": null,
+   "measured": false
+  }
+ },
+ {
+  "name": "sim_ratios_429_h2",
+  "fn": "simulate",
+  "args": {
+   "profile": {
+    "rate_rps": 2.0,
+    "ramp_s": 10,
+    "urls_total": 12440,
+    "permits": 512,
+    "shards": 8,
+    "r429_ratio": 0.05,
+    "timeout_ratio": 0.125
+   },
+   "entries": [
+    {
+     "time": "1402",
+     "kind": "cmd",
+     "text": "pip install rustmapper"
+    },
+    {
+     "time": "1402",
+     "kind": "out",
+     "text": "Successfully installed rustmapper-0.1.3"
+    },
+    {
+     "time": "1403",
+     "kind": "crawl",
+     "text": "rustmapper crawl --start-url http://127.0.0.1:8080 --workers 512"
+    },
+    {
+     "time": "1403",
+     "kind": "out",
+     "text": "seeded · sitemap · {hosts} host · robots.txt read · delay 0.5 s · frontier {shards} shards · wal on"
+    },
+    {
+     "time": "1405",
+     "kind": "health"
+    },
+    {
+     "time": "1430",
+     "kind": "remark",
+     "text": "remarks · nothing to report"
+    },
+    {
+     "time": "1431",
+     "kind": "beat",
+     "text": "Nothing on fire."
+    },
+    {
+     "time": "complete",
+     "kind": "out",
+     "text": "crawl complete · plateau · {log} urls"
+    },
+    {
+     "time": "+2m",
+     "kind": "cmd",
+     "text": "rustmapper export-sitemap --data-dir ./data --output sitemap.xml"
+    },
+    {
+     "time": "+0m",
+     "kind": "out",
+     "text": "wrote sitemap.xml · {log} urls"
+    }
+   ],
+   "hosts": 2,
+   "start": null,
+   "context": null,
+   "measured": false
+  }
+ },
+ {
+  "name": "sim_ratios_429_h4",
+  "fn": "simulate",
+  "args": {
+   "profile": {
+    "rate_rps": 2.0,
+    "ramp_s": 10,
+    "urls_total": 12440,
+    "permits": 512,
+    "shards": 8,
+    "r429_ratio": 0.05,
+    "timeout_ratio": 0.125
+   },
+   "entries": [
+    {
+     "time": "1402",
+     "kind": "cmd",
+     "text": "pip install rustmapper"
+    },
+    {
+     "time": "1402",
+     "kind": "out",
+     "text": "Successfully installed rustmapper-0.1.3"
+    },
+    {
+     "time": "1403",
+     "kind": "crawl",
+     "text": "rustmapper crawl --start-url http://127.0.0.1:8080 --workers 512"
+    },
+    {
+     "time": "1403",
+     "kind": "out",
+     "text": "seeded · sitemap · {hosts} host · robots.txt read · delay 0.5 s · frontier {shards} shards · wal on"
+    },
+    {
+     "time": "1405",
+     "kind": "health"
+    },
+    {
+     "time": "1430",
+     "kind": "remark",
+     "text": "remarks · nothing to report"
+    },
+    {
+     "time": "1431",
+     "kind": "beat",
+     "text": "Nothing on fire."
+    },
+    {
+     "time": "complete",
+     "kind": "out",
+     "text": "crawl complete · plateau · {log} urls"
+    },
+    {
+     "time": "+2m",
+     "kind": "cmd",
+     "text": "rustmapper export-sitemap --data-dir ./data --output sitemap.xml"
+    },
+    {
+     "time": "+0m",
+     "kind": "out",
+     "text": "wrote sitemap.xml · {log} urls"
+    }
+   ],
+   "hosts": 4,
+   "start": null,
+   "context": null,
+   "measured": false
+  }
+ },
+ {
+  "name": "wind_ratios_429",
+  "fn": "wind",
+  "args": {
+   "profile": {
+    "rate_rps": 2.0,
+    "ramp_s": 10,
+    "urls_total": 12440,
+    "permits": 512,
+    "shards": 8,
+    "r429_ratio": 0.05,
+    "timeout_ratio": 0.125
+   }
+  }
+ },
+ {
+  "name": "in_flight_ratios_429",
+  "fn": "in_flight",
+  "args": {
+   "profile": {
+    "rate_rps": 2.0,
+    "ramp_s": 10,
+    "urls_total": 12440,
+    "permits": 512,
+    "shards": 8,
+    "r429_ratio": 0.05,
+    "timeout_ratio": 0.125
+   },
+   "hosts": 1
+  }
+ },
+ {
+  "name": "health_ratios_429",
+  "fn": "health_text",
+  "args": {
+   "profile": {
+    "rate_rps": 2.0,
+    "ramp_s": 10,
+    "urls_total": 12440,
+    "permits": 512,
+    "shards": 8,
+    "r429_ratio": 0.05,
+    "timeout_ratio": 0.125
+   },
+   "log": 12440,
+   "inflight": null
+  }
+ },
+ {
+  "name": "sim_fast_h1",
+  "fn": "simulate",
+  "args": {
+   "profile": {
+    "rate_rps": 9.0,
+    "ramp_s": 30,
+    "urls_total": 100000,
+    "permits": 1024,
+    "shards": 4
+   },
+   "entries": [
+    {
+     "time": "1402",
+     "kind": "cmd",
+     "text": "pip install rustmapper"
+    },
+    {
+     "time": "1402",
+     "kind": "out",
+     "text": "Successfully installed rustmapper-0.1.3"
+    },
+    {
+     "time": "1403",
+     "kind": "crawl",
+     "text": "rustmapper crawl --start-url http://127.0.0.1:8080 --workers 512"
+    },
+    {
+     "time": "1403",
+     "kind": "out",
+     "text": "seeded · sitemap · {hosts} host · robots.txt read · delay 0.5 s · frontier {shards} shards · wal on"
+    },
+    {
+     "time": "1405",
+     "kind": "health"
+    },
+    {
+     "time": "1430",
+     "kind": "remark",
+     "text": "remarks · nothing to report"
+    },
+    {
+     "time": "1431",
+     "kind": "beat",
+     "text": "Nothing on fire."
+    },
+    {
+     "time": "complete",
+     "kind": "out",
+     "text": "crawl complete · plateau · {log} urls"
+    },
+    {
+     "time": "+2m",
+     "kind": "cmd",
+     "text": "rustmapper export-sitemap --data-dir ./data --output sitemap.xml"
+    },
+    {
+     "time": "+0m",
+     "kind": "out",
+     "text": "wrote sitemap.xml · {log} urls"
+    }
+   ],
+   "hosts": 1,
+   "start": null,
+   "context": null,
+   "measured": false
+  }
+ },
+ {
+  "name": "sim_fast_h2",
+  "fn": "simulate",
+  "args": {
+   "profile": {
+    "rate_rps": 9.0,
+    "ramp_s": 30,
+    "urls_total": 100000,
+    "permits": 1024,
+    "shards": 4
+   },
+   "entries": [
+    {
+     "time": "1402",
+     "kind": "cmd",
+     "text": "pip install rustmapper"
+    },
+    {
+     "time": "1402",
+     "kind": "out",
+     "text": "Successfully installed rustmapper-0.1.3"
+    },
+    {
+     "time": "1403",
+     "kind": "crawl",
+     "text": "rustmapper crawl --start-url http://127.0.0.1:8080 --workers 512"
+    },
+    {
+     "time": "1403",
+     "kind": "out",
+     "text": "seeded · sitemap · {hosts} host · robots.txt read · delay 0.5 s · frontier {shards} shards · wal on"
+    },
+    {
+     "time": "1405",
+     "kind": "health"
+    },
+    {
+     "time": "1430",
+     "kind": "remark",
+     "text": "remarks · nothing to report"
+    },
+    {
+     "time": "1431",
+     "kind": "beat",
+     "text": "Nothing on fire."
+    },
+    {
+     "time": "complete",
+     "kind": "out",
+     "text": "crawl complete · plateau · {log} urls"
+    },
+    {
+     "time": "+2m",
+     "kind": "cmd",
+     "text": "rustmapper export-sitemap --data-dir ./data --output sitemap.xml"
+    },
+    {
+     "time": "+0m",
+     "kind": "out",
+     "text": "wrote sitemap.xml · {log} urls"
+    }
+   ],
+   "hosts": 2,
+   "start": null,
+   "context": null,
+   "measured": false
+  }
+ },
+ {
+  "name": "sim_fast_h4",
+  "fn": "simulate",
+  "args": {
+   "profile": {
+    "rate_rps": 9.0,
+    "ramp_s": 30,
+    "urls_total": 100000,
+    "permits": 1024,
+    "shards": 4
+   },
+   "entries": [
+    {
+     "time": "1402",
+     "kind": "cmd",
+     "text": "pip install rustmapper"
+    },
+    {
+     "time": "1402",
+     "kind": "out",
+     "text": "Successfully installed rustmapper-0.1.3"
+    },
+    {
+     "time": "1403",
+     "kind": "crawl",
+     "text": "rustmapper crawl --start-url http://127.0.0.1:8080 --workers 512"
+    },
+    {
+     "time": "1403",
+     "kind": "out",
+     "text": "seeded · sitemap · {hosts} host · robots.txt read · delay 0.5 s · frontier {shards} shards · wal on"
+    },
+    {
+     "time": "1405",
+     "kind": "health"
+    },
+    {
+     "time": "1430",
+     "kind": "remark",
+     "text": "remarks · nothing to report"
+    },
+    {
+     "time": "1431",
+     "kind": "beat",
+     "text": "Nothing on fire."
+    },
+    {
+     "time": "complete",
+     "kind": "out",
+     "text": "crawl complete · plateau · {log} urls"
+    },
+    {
+     "time": "+2m",
+     "kind": "cmd",
+     "text": "rustmapper export-sitemap --data-dir ./data --output sitemap.xml"
+    },
+    {
+     "time": "+0m",
+     "kind": "out",
+     "text": "wrote sitemap.xml · {log} urls"
+    }
+   ],
+   "hosts": 4,
+   "start": null,
+   "context": null,
+   "measured": false
+  }
+ },
+ {
+  "name": "wind_fast",
+  "fn": "wind",
+  "args": {
+   "profile": {
+    "rate_rps": 9.0,
+    "ramp_s": 30,
+    "urls_total": 100000,
+    "permits": 1024,
+    "shards": 4
+   }
+  }
+ },
+ {
+  "name": "in_flight_fast",
+  "fn": "in_flight",
+  "args": {
+   "profile": {
+    "rate_rps": 9.0,
+    "ramp_s": 30,
+    "urls_total": 100000,
+    "permits": 1024,
+    "shards": 4
+   },
+   "hosts": 1
+  }
+ },
+ {
+  "name": "health_fast",
+  "fn": "health_text",
+  "args": {
+   "profile": {
+    "rate_rps": 9.0,
+    "ramp_s": 30,
+    "urls_total": 100000,
+    "permits": 1024,
+    "shards": 4
+   },
+   "log": 12440,
+   "inflight": null
+  }
+ },
+ {
+  "name": "sim_short_h1",
+  "fn": "simulate",
+  "args": {
+   "profile": {
+    "rate_rps": 2.0,
+    "ramp_s": 600,
+    "urls_total": 50
+   },
+   "entries": [
+    {
+     "time": "1402",
+     "kind": "cmd",
+     "text": "pip install rustmapper"
+    },
+    {
+     "time": "1402",
+     "kind": "out",
+     "text": "Successfully installed rustmapper-0.1.3"
+    },
+    {
+     "time": "1403",
+     "kind": "crawl",
+     "text": "rustmapper crawl --start-url http://127.0.0.1:8080 --workers 512"
+    },
+    {
+     "time": "1403",
+     "kind": "out",
+     "text": "seeded · sitemap · {hosts} host · robots.txt read · delay 0.5 s · frontier {shards} shards · wal on"
+    },
+    {
+     "time": "1405",
+     "kind": "health"
+    },
+    {
+     "time": "1430",
+     "kind": "remark",
+     "text": "remarks · nothing to report"
+    },
+    {
+     "time": "1431",
+     "kind": "beat",
+     "text": "Nothing on fire."
+    },
+    {
+     "time": "complete",
+     "kind": "out",
+     "text": "crawl complete · plateau · {log} urls"
+    },
+    {
+     "time": "+2m",
+     "kind": "cmd",
+     "text": "rustmapper export-sitemap --data-dir ./data --output sitemap.xml"
+    },
+    {
+     "time": "+0m",
+     "kind": "out",
+     "text": "wrote sitemap.xml · {log} urls"
+    }
+   ],
+   "hosts": 1,
+   "start": null,
+   "context": null,
+   "measured": false
+  }
+ },
+ {
+  "name": "sim_short_h2",
+  "fn": "simulate",
+  "args": {
+   "profile": {
+    "rate_rps": 2.0,
+    "ramp_s": 600,
+    "urls_total": 50
+   },
+   "entries": [
+    {
+     "time": "1402",
+     "kind": "cmd",
+     "text": "pip install rustmapper"
+    },
+    {
+     "time": "1402",
+     "kind": "out",
+     "text": "Successfully installed rustmapper-0.1.3"
+    },
+    {
+     "time": "1403",
+     "kind": "crawl",
+     "text": "rustmapper crawl --start-url http://127.0.0.1:8080 --workers 512"
+    },
+    {
+     "time": "1403",
+     "kind": "out",
+     "text": "seeded · sitemap · {hosts} host · robots.txt read · delay 0.5 s · frontier {shards} shards · wal on"
+    },
+    {
+     "time": "1405",
+     "kind": "health"
+    },
+    {
+     "time": "1430",
+     "kind": "remark",
+     "text": "remarks · nothing to report"
+    },
+    {
+     "time": "1431",
+     "kind": "beat",
+     "text": "Nothing on fire."
+    },
+    {
+     "time": "complete",
+     "kind": "out",
+     "text": "crawl complete · plateau · {log} urls"
+    },
+    {
+     "time": "+2m",
+     "kind": "cmd",
+     "text": "rustmapper export-sitemap --data-dir ./data --output sitemap.xml"
+    },
+    {
+     "time": "+0m",
+     "kind": "out",
+     "text": "wrote sitemap.xml · {log} urls"
+    }
+   ],
+   "hosts": 2,
+   "start": null,
+   "context": null,
+   "measured": false
+  }
+ },
+ {
+  "name": "sim_short_h4",
+  "fn": "simulate",
+  "args": {
+   "profile": {
+    "rate_rps": 2.0,
+    "ramp_s": 600,
+    "urls_total": 50
+   },
+   "entries": [
+    {
+     "time": "1402",
+     "kind": "cmd",
+     "text": "pip install rustmapper"
+    },
+    {
+     "time": "1402",
+     "kind": "out",
+     "text": "Successfully installed rustmapper-0.1.3"
+    },
+    {
+     "time": "1403",
+     "kind": "crawl",
+     "text": "rustmapper crawl --start-url http://127.0.0.1:8080 --workers 512"
+    },
+    {
+     "time": "1403",
+     "kind": "out",
+     "text": "seeded · sitemap · {hosts} host · robots.txt read · delay 0.5 s · frontier {shards} shards · wal on"
+    },
+    {
+     "time": "1405",
+     "kind": "health"
+    },
+    {
+     "time": "1430",
+     "kind": "remark",
+     "text": "remarks · nothing to report"
+    },
+    {
+     "time": "1431",
+     "kind": "beat",
+     "text": "Nothing on fire."
+    },
+    {
+     "time": "complete",
+     "kind": "out",
+     "text": "crawl complete · plateau · {log} urls"
+    },
+    {
+     "time": "+2m",
+     "kind": "cmd",
+     "text": "rustmapper export-sitemap --data-dir ./data --output sitemap.xml"
+    },
+    {
+     "time": "+0m",
+     "kind": "out",
+     "text": "wrote sitemap.xml · {log} urls"
+    }
+   ],
+   "hosts": 4,
+   "start": null,
+   "context": null,
+   "measured": false
+  }
+ },
+ {
+  "name": "wind_short",
+  "fn": "wind",
+  "args": {
+   "profile": {
+    "rate_rps": 2.0,
+    "ramp_s": 600,
+    "urls_total": 50
+   }
+  }
+ },
+ {
+  "name": "in_flight_short",
+  "fn": "in_flight",
+  "args": {
+   "profile": {
+    "rate_rps": 2.0,
+    "ramp_s": 600,
+    "urls_total": 50
+   },
+   "hosts": 1
+  }
+ },
+ {
+  "name": "health_short",
+  "fn": "health_text",
+  "args": {
+   "profile": {
+    "rate_rps": 2.0,
+    "ramp_s": 600,
+    "urls_total": 50
+   },
+   "log": 12440,
+   "inflight": null
+  }
+ },
+ {
+  "name": "sim_empty_h1",
+  "fn": "simulate",
+  "args": {
+   "profile": {},
+   "entries": [
+    {
+     "time": "1402",
+     "kind": "cmd",
+     "text": "pip install rustmapper"
+    },
+    {
+     "time": "1402",
+     "kind": "out",
+     "text": "Successfully installed rustmapper-0.1.3"
+    },
+    {
+     "time": "1403",
+     "kind": "crawl",
+     "text": "rustmapper crawl --start-url http://127.0.0.1:8080 --workers 512"
+    },
+    {
+     "time": "1403",
+     "kind": "out",
+     "text": "seeded · sitemap · {hosts} host · robots.txt read · delay 0.5 s · frontier {shards} shards · wal on"
+    },
+    {
+     "time": "1405",
+     "kind": "health"
+    },
+    {
+     "time": "1430",
+     "kind": "remark",
+     "text": "remarks · nothing to report"
+    },
+    {
+     "time": "1431",
+     "kind": "beat",
+     "text": "Nothing on fire."
+    },
+    {
+     "time": "complete",
+     "kind": "out",
+     "text": "crawl complete · plateau · {log} urls"
+    },
+    {
+     "time": "+2m",
+     "kind": "cmd",
+     "text": "rustmapper export-sitemap --data-dir ./data --output sitemap.xml"
+    },
+    {
+     "time": "+0m",
+     "kind": "out",
+     "text": "wrote sitemap.xml · {log} urls"
+    }
+   ],
+   "hosts": 1,
+   "start": null,
+   "context": null,
+   "measured": false
+  }
+ },
+ {
+  "name": "sim_empty_h2",
+  "fn": "simulate",
+  "args": {
+   "profile": {},
+   "entries": [
+    {
+     "time": "1402",
+     "kind": "cmd",
+     "text": "pip install rustmapper"
+    },
+    {
+     "time": "1402",
+     "kind": "out",
+     "text": "Successfully installed rustmapper-0.1.3"
+    },
+    {
+     "time": "1403",
+     "kind": "crawl",
+     "text": "rustmapper crawl --start-url http://127.0.0.1:8080 --workers 512"
+    },
+    {
+     "time": "1403",
+     "kind": "out",
+     "text": "seeded · sitemap · {hosts} host · robots.txt read · delay 0.5 s · frontier {shards} shards · wal on"
+    },
+    {
+     "time": "1405",
+     "kind": "health"
+    },
+    {
+     "time": "1430",
+     "kind": "remark",
+     "text": "remarks · nothing to report"
+    },
+    {
+     "time": "1431",
+     "kind": "beat",
+     "text": "Nothing on fire."
+    },
+    {
+     "time": "complete",
+     "kind": "out",
+     "text": "crawl complete · plateau · {log} urls"
+    },
+    {
+     "time": "+2m",
+     "kind": "cmd",
+     "text": "rustmapper export-sitemap --data-dir ./data --output sitemap.xml"
+    },
+    {
+     "time": "+0m",
+     "kind": "out",
+     "text": "wrote sitemap.xml · {log} urls"
+    }
+   ],
+   "hosts": 2,
+   "start": null,
+   "context": null,
+   "measured": false
+  }
+ },
+ {
+  "name": "sim_empty_h4",
+  "fn": "simulate",
+  "args": {
+   "profile": {},
+   "entries": [
+    {
+     "time": "1402",
+     "kind": "cmd",
+     "text": "pip install rustmapper"
+    },
+    {
+     "time": "1402",
+     "kind": "out",
+     "text": "Successfully installed rustmapper-0.1.3"
+    },
+    {
+     "time": "1403",
+     "kind": "crawl",
+     "text": "rustmapper crawl --start-url http://127.0.0.1:8080 --workers 512"
+    },
+    {
+     "time": "1403",
+     "kind": "out",
+     "text": "seeded · sitemap · {hosts} host · robots.txt read · delay 0.5 s · frontier {shards} shards · wal on"
+    },
+    {
+     "time": "1405",
+     "kind": "health"
+    },
+    {
+     "time": "1430",
+     "kind": "remark",
+     "text": "remarks · nothing to report"
+    },
+    {
+     "time": "1431",
+     "kind": "beat",
+     "text": "Nothing on fire."
+    },
+    {
+     "time": "complete",
+     "kind": "out",
+     "text": "crawl complete · plateau · {log} urls"
+    },
+    {
+     "time": "+2m",
+     "kind": "cmd",
+     "text": "rustmapper export-sitemap --data-dir ./data --output sitemap.xml"
+    },
+    {
+     "time": "+0m",
+     "kind": "out",
+     "text": "wrote sitemap.xml · {log} urls"
+    }
+   ],
+   "hosts": 4,
+   "start": null,
+   "context": null,
+   "measured": false
+  }
+ },
+ {
+  "name": "wind_empty",
+  "fn": "wind",
+  "args": {
+   "profile": {}
+  }
+ },
+ {
+  "name": "in_flight_empty",
+  "fn": "in_flight",
+  "args": {
+   "profile": {},
+   "hosts": 1
+  }
+ },
+ {
+  "name": "health_empty",
+  "fn": "health_text",
+  "args": {
+   "profile": {},
+   "log": 12440,
+   "inflight": null
+  }
+ },
+ {
+  "name": "sim_measured",
+  "fn": "simulate",
+  "args": {
+   "profile": {
+    "rate_rps": 2.0,
+    "ramp_s": 10,
+    "urls_total": 12440,
+    "permits": 512,
+    "shards": 8,
+    "p95_fetch_ms": 850,
+    "wal_fsync_p95_ms": 3.7
+   },
+   "entries": [
+    {
+     "time": "0900",
+     "kind": "crawl",
+     "text": "rustmapper crawl --start-url http://127.0.0.1:9000"
+    },
+    {
+     "time": "0905",
+     "kind": "health",
+     "log": 590,
+     "speed": 1.97,
+     "wind": "calm"
+    },
+    {
+     "time": "0910",
+     "kind": "out",
+     "text": "at {log} of {urls_total} · {speed} req/s · {elapsed}",
+     "log": 1180
+    },
+    {
+     "time": "0915",
+     "kind": "remark",
+     "text": "{custom} and {missing} and {fetched}",
+     "log": 1770,
+     "wind": ""
+    },
+    {
+     "time": "complete",
+     "kind": "out",
+     "text": "done · {log} urls",
+     "log": 2400,
+     "speed": 0
+    },
+    {
+     "time": "+1s",
+     "kind": "beat",
+     "text": "x"
+    },
+    {
+     "time": "late",
+     "kind": "watch",
+     "text": "no clock {hosts}"
+    }
+   ],
+   "hosts": 2,
+   "start": null,
+   "context": {
+    "custom": "seven",
+    "fetched": 1234567,
+    "log": "overridden"
+   },
+   "measured": true
+  }
+ },
+ {
+  "name": "sim_measured_start",
+  "fn": "simulate",
+  "args": {
+   "profile": {
+    "rate_rps": 2.0,
+    "ramp_s": 10,
+    "urls_total": 12440,
+    "permits": 512,
+    "shards": 8,
+    "timeout_ratio": 0.004,
+    "failed_ratio": 0.0025
+   },
+   "entries": [
+    {
+     "time": "0900",
+     "kind": "crawl",
+     "text": "rustmapper crawl --start-url http://127.0.0.1:9000"
+    },
+    {
+     "time": "0905",
+     "kind": "health",
+     "log": 590,
+     "speed": 1.97,
+     "wind": "calm"
+    },
+    {
+     "time": "0910",
+     "kind": "out",
+     "text": "at {log} of {urls_total} · {speed} req/s · {elapsed}",
+     "log": 1180
+    },
+    {
+     "time": "0915",
+     "kind": "remark",
+     "text": "{custom} and {missing} and {fetched}",
+     "log": 1770,
+     "wind": ""
+    },
+    {
+     "time": "complete",
+     "kind": "out",
+     "text": "done · {log} urls",
+     "log": 2400,
+     "speed": 0
+    },
+    {
+     "time": "+1s",
+     "kind": "beat",
+     "text": "x"
+    },
+    {
+     "time": "late",
+     "kind": "watch",
+     "text": "no clock {hosts}"
+    }
+   ],
+   "hosts": 1,
+   "start": "0858",
+   "context": {
+    "custom": [
+     1,
+     "a"
+    ]
+   },
+   "measured": true
+  }
+ },
+ {
+  "name": "sim_unmeasured_ctx",
+  "fn": "simulate",
+  "args": {
+   "profile": {
+    "rate_rps": 9.0,
+    "ramp_s": 30,
+    "urls_total": 100000,
+    "permits": 1024,
+    "shards": 4
+   },
+   "entries": [
+    {
+     "time": "0900",
+     "kind": "crawl",
+     "text": "rustmapper crawl --start-url http://127.0.0.1:9000"
+    },
+    {
+     "time": "0905",
+     "kind": "health",
+     "log": 590,
+     "speed": 1.97,
+     "wind": "calm"
+    },
+    {
+     "time": "0910",
+     "kind": "out",
+     "text": "at {log} of {urls_total} · {speed} req/s · {elapsed}",
+     "log": 1180
+    },
+    {
+     "time": "0915",
+     "kind": "remark",
+     "text": "{custom} and {missing} and {fetched}",
+     "log": 1770,
+     "wind": ""
+    },
+    {
+     "time": "complete",
+     "kind": "out",
+     "text": "done · {log} urls",
+     "log": 2400,
+     "speed": 0
+    },
+    {
+     "time": "+1s",
+     "kind": "beat",
+     "text": "x"
+    },
+    {
+     "time": "late",
+     "kind": "watch",
+     "text": "no clock {hosts}"
+    }
+   ],
+   "hosts": 4,
+   "start": "",
+   "context": {
+    "custom": "seven",
+    "fetched": 1234567,
+    "log": "overridden"
+   },
+   "measured": false
+  }
+ },
+ {
+  "name": "sim_no_crawl",
+  "fn": "simulate",
+  "args": {
+   "profile": {
+    "rate_rps": 2.0,
+    "ramp_s": 10,
+    "urls_total": 12440,
+    "permits": 512,
+    "shards": 8
+   },
+   "entries": [
+    {
+     "time": "1402",
+     "kind": "cmd",
+     "text": "pip install rustmapper"
+    },
+    {
+     "time": "1402",
+     "kind": "out",
+     "text": "Successfully installed rustmapper-0.1.3"
+    },
+    {
+     "time": "1403",
+     "kind": "out",
+     "text": "seeded · sitemap · {hosts} host · robots.txt read · delay 0.5 s · frontier {shards} shards · wal on"
+    },
+    {
+     "time": "1405",
+     "kind": "health"
+    },
+    {
+     "time": "1430",
+     "kind": "remark",
+     "text": "remarks · nothing to report"
+    },
+    {
+     "time": "1431",
+     "kind": "beat",
+     "text": "Nothing on fire."
+    },
+    {
+     "time": "complete",
+     "kind": "out",
+     "text": "crawl complete · plateau · {log} urls"
+    },
+    {
+     "time": "+2m",
+     "kind": "cmd",
+     "text": "rustmapper export-sitemap --data-dir ./data --output sitemap.xml"
+    },
+    {
+     "time": "+0m",
+     "kind": "out",
+     "text": "wrote sitemap.xml · {log} urls"
+    }
+   ],
+   "hosts": 1,
+   "start": null,
+   "context": null,
+   "measured": false
+  }
+ },
+ {
+  "name": "sim_no_times",
+  "fn": "simulate",
+  "args": {
+   "profile": {
+    "rate_rps": 2.0,
+    "ramp_s": 10,
+    "urls_total": 12440,
+    "permits": 512,
+    "shards": 8
+   },
+   "entries": [
+    {
+     "kind": "out",
+     "text": "{log}"
+    },
+    {
+     "text": "t"
+    }
+   ],
+   "hosts": 1,
+   "start": null,
+   "context": null,
+   "measured": false
+  }
+ },
+ {
+  "name": "sim_too_many",
+  "fn": "simulate",
+  "args": {
+   "profile": {
+    "rate_rps": 2.0,
+    "ramp_s": 10,
+    "urls_total": 12440,
+    "permits": 512,
+    "shards": 8
+   },
+   "entries": [
+    {
+     "time": "1402",
+     "kind": "cmd",
+     "text": "pip install rustmapper"
+    },
+    {
+     "time": "1402",
+     "kind": "out",
+     "text": "Successfully installed rustmapper-0.1.3"
+    },
+    {
+     "time": "1403",
+     "kind": "crawl",
+     "text": "rustmapper crawl --start-url http://127.0.0.1:8080 --workers 512"
+    },
+    {
+     "time": "1403",
+     "kind": "out",
+     "text": "seeded · sitemap · {hosts} host · robots.txt read · delay 0.5 s · frontier {shards} shards · wal on"
+    },
+    {
+     "time": "1405",
+     "kind": "health"
+    },
+    {
+     "time": "1430",
+     "kind": "remark",
+     "text": "remarks · nothing to report"
+    },
+    {
+     "time": "1431",
+     "kind": "beat",
+     "text": "Nothing on fire."
+    },
+    {
+     "time": "complete",
+     "kind": "out",
+     "text": "crawl complete · plateau · {log} urls"
+    },
+    {
+     "time": "+2m",
+     "kind": "cmd",
+     "text": "rustmapper export-sitemap --data-dir ./data --output sitemap.xml"
+    },
+    {
+     "time": "+0m",
+     "kind": "out",
+     "text": "wrote sitemap.xml · {log} urls"
+    },
+    {
+     "time": "1402",
+     "kind": "cmd",
+     "text": "pip install rustmapper"
+    }
+   ],
+   "hosts": 1,
+   "start": null,
+   "context": null,
+   "measured": false
+  }
+ },
+ {
+  "name": "sim_text_int",
+  "fn": "simulate",
+  "args": {
+   "profile": {
+    "rate_rps": 2.0,
+    "ramp_s": 10,
+    "urls_total": 12440,
+    "permits": 512,
+    "shards": 8
+   },
+   "entries": [
+    {
+     "time": "1403",
+     "kind": "crawl",
+     "text": 5
+    }
+   ],
+   "hosts": 1,
+   "start": null,
+   "context": null,
+   "measured": false
+  }
+ },
+ {
+  "name": "sim_health_float_log",
+  "fn": "simulate",
+  "args": {
+   "profile": {
+    "rate_rps": 2.0,
+    "ramp_s": 10,
+    "urls_total": 12440,
+    "permits": 512,
+    "shards": 8,
+    "p95_fetch_ms": 850,
+    "wal_fsync_p95_ms": 3.7
+   },
+   "entries": [
+    {
+     "time": "1000",
+     "kind": "crawl",
+     "text": "c"
+    },
+    {
+     "time": "1001",
+     "kind": "health",
+     "log": 1234.5
+    },
+    {
+     "time": "1002",
+     "kind": "health",
+     "log": "x"
+    }
+   ],
+   "hosts": 1,
+   "start": null,
+   "context": null,
+   "measured": true
+  }
+ },
+ {
+  "name": "sim_speed_str",
+  "fn": "simulate",
+  "args": {
+   "profile": {
+    "rate_rps": 2.0,
+    "ramp_s": 10,
+    "urls_total": 12440,
+    "permits": 512,
+    "shards": 8,
+    "p95_fetch_ms": 850,
+    "wal_fsync_p95_ms": 3.7
+   },
+   "entries": [
+    {
+     "time": "1000",
+     "kind": "out",
+     "text": "s",
+     "speed": "fast"
+    }
+   ],
+   "hosts": 1,
+   "start": "1000",
+   "context": null,
+   "measured": true
+  }
+ },
+ {
+  "name": "sim_bad_start",
+  "fn": "simulate",
+  "args": {
+   "profile": {
+    "rate_rps": 2.0,
+    "ramp_s": 10,
+    "urls_total": 12440,
+    "permits": 512,
+    "shards": 8
+   },
+   "entries": [
+    {
+     "time": "1402",
+     "kind": "cmd",
+     "text": "pip install rustmapper"
+    },
+    {
+     "time": "1402",
+     "kind": "out",
+     "text": "Successfully installed rustmapper-0.1.3"
+    },
+    {
+     "time": "1403",
+     "kind": "crawl",
+     "text": "rustmapper crawl --start-url http://127.0.0.1:8080 --workers 512"
+    },
+    {
+     "time": "1403",
+     "kind": "out",
+     "text": "seeded · sitemap · {hosts} host · robots.txt read · delay 0.5 s · frontier {shards} shards · wal on"
+    },
+    {
+     "time": "1405",
+     "kind": "health"
+    },
+    {
+     "time": "1430",
+     "kind": "remark",
+     "text": "remarks · nothing to report"
+    },
+    {
+     "time": "1431",
+     "kind": "beat",
+     "text": "Nothing on fire."
+    },
+    {
+     "time": "complete",
+     "kind": "out",
+     "text": "crawl complete · plateau · {log} urls"
+    },
+    {
+     "time": "+2m",
+     "kind": "cmd",
+     "text": "rustmapper export-sitemap --data-dir ./data --output sitemap.xml"
+    },
+    {
+     "time": "+0m",
+     "kind": "out",
+     "text": "wrote sitemap.xml · {log} urls"
+    }
+   ],
+   "hosts": 1,
+   "start": "ab12",
+   "context": null,
+   "measured": false
+  }
+ },
+ {
+  "name": "check_base_h1",
+  "fn": "check_log",
+  "args": {
+   "log": {
+    "schema": 2,
+    "vessel": "rustmapper",
+    "version": "1.0.0",
+    "target": "http://127.0.0.1:8080",
+    "hosts": 1,
+    "date": "2026-12-01",
+    "measured": false,
+    "source": "computed",
+    "machine": {
+     "cores": 8,
+     "host": null
+    },
+    "profile": {
+     "rate_rps": 2.0,
+     "ramp_s": 10,
+     "urls_total": 12440,
+     "permits": 512,
+     "shards": 8
+    },
+    "start": "1403",
+    "entries": [
+     {
+      "time": "1402",
+      "kind": "cmd",
+      "text": "pip install rustmapper"
+     },
+     {
+      "time": "1402",
+      "kind": "out",
+      "text": "Successfully installed rustmapper-1.0.0"
+     },
+     {
+      "time": "1403",
+      "kind": "crawl",
+      "text": "rustmapper crawl --start-url http://127.0.0.1:8080 --workers 512"
+     },
+     {
+      "time": "1403",
+      "kind": "out",
+      "text": "seeded · sitemap · {hosts} host · robots.txt read · delay 0.5 s · frontier {shards} shards · wal on"
+     },
+     {
+      "time": "1405",
+      "kind": "health"
+     },
+     {
+      "time": "1430",
+      "kind": "remark",
+      "text": "remarks · nothing to report"
+     },
+     {
+      "time": "1431",
+      "kind": "beat",
+      "text": "Nothing on fire."
+     },
+     {
+      "time": "complete",
+      "kind": "out",
+      "text": "crawl complete · plateau · {log} urls"
+     },
+     {
+      "time": "+2m",
+      "kind": "cmd",
+      "text": "rustmapper export-sitemap --data-dir ./data --output sitemap.xml"
+     },
+     {
+      "time": "+0m",
+      "kind": "out",
+      "text": "wrote sitemap.xml · {log} urls"
+     }
+    ],
+    "signoff": {
+     "text": "Log closed",
+     "time": "+2m",
+     "initials": "B.S.R."
+    },
+    "heartbeat": {
+     "template": "{HHMM} UTC · watch kept by cron · {commits} commits · {repos} repositories"
+    }
+   }
+  }
+ },
+ {
+  "name": "check_base_h2",
+  "fn": "check_log",
+  "args": {
+   "log": {
+    "schema": 2,
+    "vessel": "rustmapper",
+    "version": "1.0.0",
+    "target": "http://127.0.0.1:8080",
+    "hosts": 2,
+    "date": "2026-12-01",
+    "measured": false,
+    "source": "computed",
+    "machine": {
+     "cores": 8,
+     "host": null
+    },
+    "profile": {
+     "rate_rps": 2.0,
+     "ramp_s": 10,
+     "urls_total": 12440,
+     "permits": 512,
+     "shards": 8
+    },
+    "start": "1403",
+    "entries": [
+     {
+      "time": "1402",
+      "kind": "cmd",
+      "text": "pip install rustmapper"
+     },
+     {
+      "time": "1402",
+      "kind": "out",
+      "text": "Successfully installed rustmapper-1.0.0"
+     },
+     {
+      "time": "1403",
+      "kind": "crawl",
+      "text": "rustmapper crawl --start-url http://127.0.0.1:8080 --workers 512"
+     },
+     {
+      "time": "1403",
+      "kind": "out",
+      "text": "seeded · sitemap · {hosts} host · robots.txt read · delay 0.5 s · frontier {shards} shards · wal on"
+     },
+     {
+      "time": "1405",
+      "kind": "health"
+     },
+     {
+      "time": "1430",
+      "kind": "remark",
+      "text": "remarks · nothing to report"
+     },
+     {
+      "time": "1431",
+      "kind": "beat",
+      "text": "Nothing on fire."
+     },
+     {
+      "time": "complete",
+      "kind": "out",
+      "text": "crawl complete · plateau · {log} urls"
+     },
+     {
+      "time": "+2m",
+      "kind": "cmd",
+      "text": "rustmapper export-sitemap --data-dir ./data --output sitemap.xml"
+     },
+     {
+      "time": "+0m",
+      "kind": "out",
+      "text": "wrote sitemap.xml · {log} urls"
+     }
+    ],
+    "signoff": {
+     "text": "Log closed",
+     "time": "+2m",
+     "initials": "B.S.R."
+    },
+    "heartbeat": {
+     "template": "{HHMM} UTC · watch kept by cron · {commits} commits · {repos} repositories"
+    }
+   }
+  }
+ },
+ {
+  "name": "check_p95_h1",
+  "fn": "check_log",
+  "args": {
+   "log": {
+    "schema": 2,
+    "vessel": "rustmapper",
+    "version": "1.0.0",
+    "target": "http://127.0.0.1:8080",
+    "hosts": 1,
+    "date": "2026-12-01",
+    "measured": false,
+    "source": "computed",
+    "machine": {
+     "cores": 8,
+     "host": null
+    },
+    "profile": {
+     "rate_rps": 2.0,
+     "ramp_s": 10,
+     "urls_total": 12440,
+     "permits": 512,
+     "shards": 8,
+     "p95_fetch_ms": 850,
+     "wal_fsync_p95_ms": 3.7
+    },
+    "start": "1403",
+    "entries": [
+     {
+      "time": "1402",
+      "kind": "cmd",
+      "text": "pip install rustmapper"
+     },
+     {
+      "time": "1402",
+      "kind": "out",
+      "text": "Successfully installed rustmapper-1.0.0"
+     },
+     {
+      "time": "1403",
+      "kind": "crawl",
+      "text": "rustmapper crawl --start-url http://127.0.0.1:8080 --workers 512"
+     },
+     {
+      "time": "1403",
+      "kind": "out",
+      "text": "seeded · sitemap · {hosts} host · robots.txt read · delay 0.5 s · frontier {shards} shards · wal on"
+     },
+     {
+      "time": "1405",
+      "kind": "health"
+     },
+     {
+      "time": "1430",
+      "kind": "remark",
+      "text": "remarks · nothing to report"
+     },
+     {
+      "time": "1431",
+      "kind": "beat",
+      "text": "Nothing on fire."
+     },
+     {
+      "time": "complete",
+      "kind": "out",
+      "text": "crawl complete · plateau · {log} urls"
+     },
+     {
+      "time": "+2m",
+      "kind": "cmd",
+      "text": "rustmapper export-sitemap --data-dir ./data --output sitemap.xml"
+     },
+     {
+      "time": "+0m",
+      "kind": "out",
+      "text": "wrote sitemap.xml · {log} urls"
+     }
+    ],
+    "signoff": {
+     "text": "Log closed",
+     "time": "+2m",
+     "initials": "B.S.R."
+    },
+    "heartbeat": {
+     "template": "{HHMM} UTC · watch kept by cron · {commits} commits · {repos} repositories"
+    }
+   }
+  }
+ },
+ {
+  "name": "check_p95_h2",
+  "fn": "check_log",
+  "args": {
+   "log": {
+    "schema": 2,
+    "vessel": "rustmapper",
+    "version": "1.0.0",
+    "target": "http://127.0.0.1:8080",
+    "hosts": 2,
+    "date": "2026-12-01",
+    "measured": false,
+    "source": "computed",
+    "machine": {
+     "cores": 8,
+     "host": null
+    },
+    "profile": {
+     "rate_rps": 2.0,
+     "ramp_s": 10,
+     "urls_total": 12440,
+     "permits": 512,
+     "shards": 8,
+     "p95_fetch_ms": 850,
+     "wal_fsync_p95_ms": 3.7
+    },
+    "start": "1403",
+    "entries": [
+     {
+      "time": "1402",
+      "kind": "cmd",
+      "text": "pip install rustmapper"
+     },
+     {
+      "time": "1402",
+      "kind": "out",
+      "text": "Successfully installed rustmapper-1.0.0"
+     },
+     {
+      "time": "1403",
+      "kind": "crawl",
+      "text": "rustmapper crawl --start-url http://127.0.0.1:8080 --workers 512"
+     },
+     {
+      "time": "1403",
+      "kind": "out",
+      "text": "seeded · sitemap · {hosts} host · robots.txt read · delay 0.5 s · frontier {shards} shards · wal on"
+     },
+     {
+      "time": "1405",
+      "kind": "health"
+     },
+     {
+      "time": "1430",
+      "kind": "remark",
+      "text": "remarks · nothing to report"
+     },
+     {
+      "time": "1431",
+      "kind": "beat",
+      "text": "Nothing on fire."
+     },
+     {
+      "time": "complete",
+      "kind": "out",
+      "text": "crawl complete · plateau · {log} urls"
+     },
+     {
+      "time": "+2m",
+      "kind": "cmd",
+      "text": "rustmapper export-sitemap --data-dir ./data --output sitemap.xml"
+     },
+     {
+      "time": "+0m",
+      "kind": "out",
+      "text": "wrote sitemap.xml · {log} urls"
+     }
+    ],
+    "signoff": {
+     "text": "Log closed",
+     "time": "+2m",
+     "initials": "B.S.R."
+    },
+    "heartbeat": {
+     "template": "{HHMM} UTC · watch kept by cron · {commits} commits · {repos} repositories"
+    }
+   }
+  }
+ },
+ {
+  "name": "check_ratios_429_h1",
+  "fn": "check_log",
+  "args": {
+   "log": {
+    "schema": 2,
+    "vessel": "rustmapper",
+    "version": "1.0.0",
+    "target": "http://127.0.0.1:8080",
+    "hosts": 1,
+    "date": "2026-12-01",
+    "measured": false,
+    "source": "computed",
+    "machine": {
+     "cores": 8,
+     "host": null
+    },
+    "profile": {
+     "rate_rps": 2.0,
+     "ramp_s": 10,
+     "urls_total": 12440,
+     "permits": 512,
+     "shards": 8,
+     "r429_ratio": 0.05,
+     "timeout_ratio": 0.125
+    },
+    "start": "1403",
+    "entries": [
+     {
+      "time": "1402",
+      "kind": "cmd",
+      "text": "pip install rustmapper"
+     },
+     {
+      "time": "1402",
+      "kind": "out",
+      "text": "Successfully installed rustmapper-1.0.0"
+     },
+     {
+      "time": "1403",
+      "kind": "crawl",
+      "text": "rustmapper crawl --start-url http://127.0.0.1:8080 --workers 512"
+     },
+     {
+      "time": "1403",
+      "kind": "out",
+      "text": "seeded · sitemap · {hosts} host · robots.txt read · delay 0.5 s · frontier {shards} shards · wal on"
+     },
+     {
+      "time": "1405",
+      "kind": "health"
+     },
+     {
+      "time": "1430",
+      "kind": "remark",
+      "text": "remarks · nothing to report"
+     },
+     {
+      "time": "1431",
+      "kind": "beat",
+      "text": "Nothing on fire."
+     },
+     {
+      "time": "complete",
+      "kind": "out",
+      "text": "crawl complete · plateau · {log} urls"
+     },
+     {
+      "time": "+2m",
+      "kind": "cmd",
+      "text": "rustmapper export-sitemap --data-dir ./data --output sitemap.xml"
+     },
+     {
+      "time": "+0m",
+      "kind": "out",
+      "text": "wrote sitemap.xml · {log} urls"
+     }
+    ],
+    "signoff": {
+     "text": "Log closed",
+     "time": "+2m",
+     "initials": "B.S.R."
+    },
+    "heartbeat": {
+     "template": "{HHMM} UTC · watch kept by cron · {commits} commits · {repos} repositories"
+    }
+   }
+  }
+ },
+ {
+  "name": "check_ratios_429_h2",
+  "fn": "check_log",
+  "args": {
+   "log": {
+    "schema": 2,
+    "vessel": "rustmapper",
+    "version": "1.0.0",
+    "target": "http://127.0.0.1:8080",
+    "hosts": 2,
+    "date": "2026-12-01",
+    "measured": false,
+    "source": "computed",
+    "machine": {
+     "cores": 8,
+     "host": null
+    },
+    "profile": {
+     "rate_rps": 2.0,
+     "ramp_s": 10,
+     "urls_total": 12440,
+     "permits": 512,
+     "shards": 8,
+     "r429_ratio": 0.05,
+     "timeout_ratio": 0.125
+    },
+    "start": "1403",
+    "entries": [
+     {
+      "time": "1402",
+      "kind": "cmd",
+      "text": "pip install rustmapper"
+     },
+     {
+      "time": "1402",
+      "kind": "out",
+      "text": "Successfully installed rustmapper-1.0.0"
+     },
+     {
+      "time": "1403",
+      "kind": "crawl",
+      "text": "rustmapper crawl --start-url http://127.0.0.1:8080 --workers 512"
+     },
+     {
+      "time": "1403",
+      "kind": "out",
+      "text": "seeded · sitemap · {hosts} host · robots.txt read · delay 0.5 s · frontier {shards} shards · wal on"
+     },
+     {
+      "time": "1405",
+      "kind": "health"
+     },
+     {
+      "time": "1430",
+      "kind": "remark",
+      "text": "remarks · nothing to report"
+     },
+     {
+      "time": "1431",
+      "kind": "beat",
+      "text": "Nothing on fire."
+     },
+     {
+      "time": "complete",
+      "kind": "out",
+      "text": "crawl complete · plateau · {log} urls"
+     },
+     {
+      "time": "+2m",
+      "kind": "cmd",
+      "text": "rustmapper export-sitemap --data-dir ./data --output sitemap.xml"
+     },
+     {
+      "time": "+0m",
+      "kind": "out",
+      "text": "wrote sitemap.xml · {log} urls"
+     }
+    ],
+    "signoff": {
+     "text": "Log closed",
+     "time": "+2m",
+     "initials": "B.S.R."
+    },
+    "heartbeat": {
+     "template": "{HHMM} UTC · watch kept by cron · {commits} commits · {repos} repositories"
+    }
+   }
+  }
+ },
+ {
+  "name": "check_fast_h1",
+  "fn": "check_log",
+  "args": {
+   "log": {
+    "schema": 2,
+    "vessel": "rustmapper",
+    "version": "1.0.0",
+    "target": "http://127.0.0.1:8080",
+    "hosts": 1,
+    "date": "2026-12-01",
+    "measured": false,
+    "source": "computed",
+    "machine": {
+     "cores": 8,
+     "host": null
+    },
+    "profile": {
+     "rate_rps": 9.0,
+     "ramp_s": 30,
+     "urls_total": 100000,
+     "permits": 1024,
+     "shards": 4
+    },
+    "start": "1403",
+    "entries": [
+     {
+      "time": "1402",
+      "kind": "cmd",
+      "text": "pip install rustmapper"
+     },
+     {
+      "time": "1402",
+      "kind": "out",
+      "text": "Successfully installed rustmapper-1.0.0"
+     },
+     {
+      "time": "1403",
+      "kind": "crawl",
+      "text": "rustmapper crawl --start-url http://127.0.0.1:8080 --workers 512"
+     },
+     {
+      "time": "1403",
+      "kind": "out",
+      "text": "seeded · sitemap · {hosts} host · robots.txt read · delay 0.5 s · frontier {shards} shards · wal on"
+     },
+     {
+      "time": "1405",
+      "kind": "health"
+     },
+     {
+      "time": "1430",
+      "kind": "remark",
+      "text": "remarks · nothing to report"
+     },
+     {
+      "time": "1431",
+      "kind": "beat",
+      "text": "Nothing on fire."
+     },
+     {
+      "time": "complete",
+      "kind": "out",
+      "text": "crawl complete · plateau · {log} urls"
+     },
+     {
+      "time": "+2m",
+      "kind": "cmd",
+      "text": "rustmapper export-sitemap --data-dir ./data --output sitemap.xml"
+     },
+     {
+      "time": "+0m",
+      "kind": "out",
+      "text": "wrote sitemap.xml · {log} urls"
+     }
+    ],
+    "signoff": {
+     "text": "Log closed",
+     "time": "+2m",
+     "initials": "B.S.R."
+    },
+    "heartbeat": {
+     "template": "{HHMM} UTC · watch kept by cron · {commits} commits · {repos} repositories"
+    }
+   }
+  }
+ },
+ {
+  "name": "check_fast_h2",
+  "fn": "check_log",
+  "args": {
+   "log": {
+    "schema": 2,
+    "vessel": "rustmapper",
+    "version": "1.0.0",
+    "target": "http://127.0.0.1:8080",
+    "hosts": 2,
+    "date": "2026-12-01",
+    "measured": false,
+    "source": "computed",
+    "machine": {
+     "cores": 8,
+     "host": null
+    },
+    "profile": {
+     "rate_rps": 9.0,
+     "ramp_s": 30,
+     "urls_total": 100000,
+     "permits": 1024,
+     "shards": 4
+    },
+    "start": "1403",
+    "entries": [
+     {
+      "time": "1402",
+      "kind": "cmd",
+      "text": "pip install rustmapper"
+     },
+     {
+      "time": "1402",
+      "kind": "out",
+      "text": "Successfully installed rustmapper-1.0.0"
+     },
+     {
+      "time": "1403",
+      "kind": "crawl",
+      "text": "rustmapper crawl --start-url http://127.0.0.1:8080 --workers 512"
+     },
+     {
+      "time": "1403",
+      "kind": "out",
+      "text": "seeded · sitemap · {hosts} host · robots.txt read · delay 0.5 s · frontier {shards} shards · wal on"
+     },
+     {
+      "time": "1405",
+      "kind": "health"
+     },
+     {
+      "time": "1430",
+      "kind": "remark",
+      "text": "remarks · nothing to report"
+     },
+     {
+      "time": "1431",
+      "kind": "beat",
+      "text": "Nothing on fire."
+     },
+     {
+      "time": "complete",
+      "kind": "out",
+      "text": "crawl complete · plateau · {log} urls"
+     },
+     {
+      "time": "+2m",
+      "kind": "cmd",
+      "text": "rustmapper export-sitemap --data-dir ./data --output sitemap.xml"
+     },
+     {
+      "time": "+0m",
+      "kind": "out",
+      "text": "wrote sitemap.xml · {log} urls"
+     }
+    ],
+    "signoff": {
+     "text": "Log closed",
+     "time": "+2m",
+     "initials": "B.S.R."
+    },
+    "heartbeat": {
+     "template": "{HHMM} UTC · watch kept by cron · {commits} commits · {repos} repositories"
+    }
+   }
+  }
+ },
+ {
+  "name": "check_measured",
+  "fn": "check_log",
+  "args": {
+   "log": {
+    "schema": 2,
+    "vessel": "rustmapper",
+    "version": "0.1.3",
+    "target": "http://127.0.0.1:8080",
+    "hosts": 1,
+    "date": "2026-10-07",
+    "measured": true,
+    "source": "session",
+    "machine": {
+     "cores": 8,
+     "host": null
+    },
+    "profile": {
+     "rate_rps": 2.0,
+     "ramp_s": 10,
+     "urls_total": 12440,
+     "permits": 512,
+     "shards": 8,
+     "p95_fetch_ms": 850,
+     "wal_fsync_p95_ms": 3.7
+    },
+    "start": "1403",
+    "entries": [
+     {
+      "time": "0900",
+      "kind": "crawl",
+      "text": "rustmapper crawl --start-url http://127.0.0.1:9000"
+     },
+     {
+      "time": "0905",
+      "kind": "health",
+      "log": 590,
+      "speed": 1.97,
+      "wind": "calm"
+     },
+     {
+      "time": "0910",
+      "kind": "out",
+      "text": "at {log} of {urls_total} · {speed} req/s · {elapsed}",
+      "log": 1180
+     },
+     {
+      "time": "0915",
+      "kind": "remark",
+      "text": "{custom} and {missing} and {fetched}",
+      "log": 1770,
+      "wind": ""
+     },
+     {
+      "time": "complete",
+      "kind": "out",
+      "text": "done · {log} urls",
+      "log": 2400,
+      "speed": 0
+     },
+     {
+      "time": "+1s",
+      "kind": "beat",
+      "text": "x"
+     },
+     {
+      "time": "late",
+      "kind": "watch",
+      "text": "no clock {hosts}"
+     }
+    ],
+    "signoff": {
+     "text": "Log closed",
+     "time": "+2m",
+     "initials": "B.S.R."
+    },
+    "heartbeat": {
+     "template": "{HHMM} UTC · watch kept by cron · {commits} commits · {repos} repositories"
+    }
+   }
+  }
+ },
+ {
+  "name": "default_log_0",
+  "fn": "default_log",
+  "args": {
+   "version": "0.1.3",
+   "date": "2026-10-07",
+   "cores": 8,
+   "host": null
+  }
+ },
+ {
+  "name": "default_log_0_check",
+  "fn": "check_log",
+  "args": {
+   "log": {
+    "schema": 2,
+    "vessel": "rustmapper",
+    "version": "0.1.3",
+    "target": "http://127.0.0.1:8080",
+    "hosts": 1,
+    "date": "2026-10-07",
+    "measured": false,
+    "source": "computed",
+    "machine": {
+     "cores": 8,
+     "host": null
+    },
+    "profile": {
+     "rate_rps": 2.0,
+     "ramp_s": 10,
+     "urls_total": 12440,
+     "permits": 512,
+     "shards": 8
+    },
+    "start": "1403",
+    "entries": [
+     {
+      "time": "1402",
+      "kind": "cmd",
+      "text": "pip install rustmapper"
+     },
+     {
+      "time": "1402",
+      "kind": "out",
+      "text": "Successfully installed rustmapper-0.1.3"
+     },
+     {
+      "time": "1403",
+      "kind": "crawl",
+      "text": "rustmapper crawl --start-url http://127.0.0.1:8080 --workers 512"
+     },
+     {
+      "time": "1403",
+      "kind": "out",
+      "text": "seeded · sitemap · {hosts} host · robots.txt read · delay 0.5 s · frontier {shards} shards · wal on"
+     },
+     {
+      "time": "1405",
+      "kind": "health"
+     },
+     {
+      "time": "1430",
+      "kind": "remark",
+      "text": "remarks · nothing to report"
+     },
+     {
+      "time": "1431",
+      "kind": "beat",
+      "text": "Nothing on fire."
+     },
+     {
+      "time": "complete",
+      "kind": "out",
+      "text": "crawl complete · plateau · {log} urls"
+     },
+     {
+      "time": "+2m",
+      "kind": "cmd",
+      "text": "rustmapper export-sitemap --data-dir ./data --output sitemap.xml"
+     },
+     {
+      "time": "+0m",
+      "kind": "out",
+      "text": "wrote sitemap.xml · {log} urls"
+     }
+    ],
+    "signoff": {
+     "text": "Log closed",
+     "time": "+2m",
+     "initials": "B.S.R."
+    },
+    "heartbeat": {
+     "template": "{HHMM} UTC · watch kept by cron · {commits} commits · {repos} repositories"
+    }
+   }
+  }
+ },
+ {
+  "name": "default_log_0_sim",
+  "fn": "simulate",
+  "args": {
+   "profile": {
+    "rate_rps": 2.0,
+    "ramp_s": 10,
+    "urls_total": 12440,
+    "permits": 512,
+    "shards": 8
+   },
+   "entries": [
+    {
+     "time": "1402",
+     "kind": "cmd",
+     "text": "pip install rustmapper"
+    },
+    {
+     "time": "1402",
+     "kind": "out",
+     "text": "Successfully installed rustmapper-0.1.3"
+    },
+    {
+     "time": "1403",
+     "kind": "crawl",
+     "text": "rustmapper crawl --start-url http://127.0.0.1:8080 --workers 512"
+    },
+    {
+     "time": "1403",
+     "kind": "out",
+     "text": "seeded · sitemap · {hosts} host · robots.txt read · delay 0.5 s · frontier {shards} shards · wal on"
+    },
+    {
+     "time": "1405",
+     "kind": "health"
+    },
+    {
+     "time": "1430",
+     "kind": "remark",
+     "text": "remarks · nothing to report"
+    },
+    {
+     "time": "1431",
+     "kind": "beat",
+     "text": "Nothing on fire."
+    },
+    {
+     "time": "complete",
+     "kind": "out",
+     "text": "crawl complete · plateau · {log} urls"
+    },
+    {
+     "time": "+2m",
+     "kind": "cmd",
+     "text": "rustmapper export-sitemap --data-dir ./data --output sitemap.xml"
+    },
+    {
+     "time": "+0m",
+     "kind": "out",
+     "text": "wrote sitemap.xml · {log} urls"
+    }
+   ],
+   "hosts": 1,
+   "start": "1403",
+   "context": null,
+   "measured": false
+  }
+ },
+ {
+  "name": "default_log_1",
+  "fn": "default_log",
+  "args": {
+   "version": "1.2.0",
+   "date": "2026-12-13",
+   "cores": 4,
+   "host": "pi"
+  }
+ },
+ {
+  "name": "default_log_1_check",
+  "fn": "check_log",
+  "args": {
+   "log": {
+    "schema": 2,
+    "vessel": "rustmapper",
+    "version": "1.2.0",
+    "target": "http://127.0.0.1:8080",
+    "hosts": 1,
+    "date": "2026-12-13",
+    "measured": false,
+    "source": "computed",
+    "machine": {
+     "cores": 4,
+     "host": "pi"
+    },
+    "profile": {
+     "rate_rps": 2.0,
+     "ramp_s": 10,
+     "urls_total": 12440,
+     "permits": 512,
+     "shards": 4
+    },
+    "start": "1403",
+    "entries": [
+     {
+      "time": "1402",
+      "kind": "cmd",
+      "text": "pip install rustmapper"
+     },
+     {
+      "time": "1402",
+      "kind": "out",
+      "text": "Successfully installed rustmapper-1.2.0"
+     },
+     {
+      "time": "1403",
+      "kind": "crawl",
+      "text": "rustmapper crawl --start-url http://127.0.0.1:8080 --workers 512"
+     },
+     {
+      "time": "1403",
+      "kind": "out",
+      "text": "seeded · sitemap · {hosts} host · robots.txt read · delay 0.5 s · frontier {shards} shards · wal on"
+     },
+     {
+      "time": "1405",
+      "kind": "health"
+     },
+     {
+      "time": "1430",
+      "kind": "remark",
+      "text": "remarks · nothing to report"
+     },
+     {
+      "time": "1431",
+      "kind": "beat",
+      "text": "Nothing on fire."
+     },
+     {
+      "time": "complete",
+      "kind": "out",
+      "text": "crawl complete · plateau · {log} urls"
+     },
+     {
+      "time": "+2m",
+      "kind": "cmd",
+      "text": "rustmapper export-sitemap --data-dir ./data --output sitemap.xml"
+     },
+     {
+      "time": "+0m",
+      "kind": "out",
+      "text": "wrote sitemap.xml · {log} urls"
+     }
+    ],
+    "signoff": {
+     "text": "Log closed",
+     "time": "+2m",
+     "initials": "B.S.R."
+    },
+    "heartbeat": {
+     "template": "{HHMM} UTC · watch kept by cron · {commits} commits · {repos} repositories"
+    }
+   }
+  }
+ },
+ {
+  "name": "default_log_1_sim",
+  "fn": "simulate",
+  "args": {
+   "profile": {
+    "rate_rps": 2.0,
+    "ramp_s": 10,
+    "urls_total": 12440,
+    "permits": 512,
+    "shards": 4
+   },
+   "entries": [
+    {
+     "time": "1402",
+     "kind": "cmd",
+     "text": "pip install rustmapper"
+    },
+    {
+     "time": "1402",
+     "kind": "out",
+     "text": "Successfully installed rustmapper-1.2.0"
+    },
+    {
+     "time": "1403",
+     "kind": "crawl",
+     "text": "rustmapper crawl --start-url http://127.0.0.1:8080 --workers 512"
+    },
+    {
+     "time": "1403",
+     "kind": "out",
+     "text": "seeded · sitemap · {hosts} host · robots.txt read · delay 0.5 s · frontier {shards} shards · wal on"
+    },
+    {
+     "time": "1405",
+     "kind": "health"
+    },
+    {
+     "time": "1430",
+     "kind": "remark",
+     "text": "remarks · nothing to report"
+    },
+    {
+     "time": "1431",
+     "kind": "beat",
+     "text": "Nothing on fire."
+    },
+    {
+     "time": "complete",
+     "kind": "out",
+     "text": "crawl complete · plateau · {log} urls"
+    },
+    {
+     "time": "+2m",
+     "kind": "cmd",
+     "text": "rustmapper export-sitemap --data-dir ./data --output sitemap.xml"
+    },
+    {
+     "time": "+0m",
+     "kind": "out",
+     "text": "wrote sitemap.xml · {log} urls"
+    }
+   ],
+   "hosts": 1,
+   "start": "1403",
+   "context": null,
+   "measured": false
+  }
+ },
+ {
+  "name": "default_log_2",
+  "fn": "default_log",
+  "args": {
+   "version": "0.0.0",
+   "date": "2026-01-01",
+   "cores": null,
+   "host": null
+  }
+ },
+ {
+  "name": "default_log_2_check",
+  "fn": "check_log",
+  "args": {
+   "log": {
+    "schema": 2,
+    "vessel": "rustmapper",
+    "version": "0.0.0",
+    "target": "http://127.0.0.1:8080",
+    "hosts": 1,
+    "date": "2026-01-01",
+    "measured": false,
+    "source": "computed",
+    "machine": {
+     "cores": null,
+     "host": null
+    },
+    "profile": {
+     "rate_rps": 2.0,
+     "ramp_s": 10,
+     "urls_total": 12440,
+     "permits": 512,
+     "shards": 8
+    },
+    "start": "1403",
+    "entries": [
+     {
+      "time": "1402",
+      "kind": "cmd",
+      "text": "pip install rustmapper"
+     },
+     {
+      "time": "1402",
+      "kind": "out",
+      "text": "Successfully installed rustmapper-0.0.0"
+     },
+     {
+      "time": "1403",
+      "kind": "crawl",
+      "text": "rustmapper crawl --start-url http://127.0.0.1:8080 --workers 512"
+     },
+     {
+      "time": "1403",
+      "kind": "out",
+      "text": "seeded · sitemap · {hosts} host · robots.txt read · delay 0.5 s · frontier {shards} shards · wal on"
+     },
+     {
+      "time": "1405",
+      "kind": "health"
+     },
+     {
+      "time": "1430",
+      "kind": "remark",
+      "text": "remarks · nothing to report"
+     },
+     {
+      "time": "1431",
+      "kind": "beat",
+      "text": "Nothing on fire."
+     },
+     {
+      "time": "complete",
+      "kind": "out",
+      "text": "crawl complete · plateau · {log} urls"
+     },
+     {
+      "time": "+2m",
+      "kind": "cmd",
+      "text": "rustmapper export-sitemap --data-dir ./data --output sitemap.xml"
+     },
+     {
+      "time": "+0m",
+      "kind": "out",
+      "text": "wrote sitemap.xml · {log} urls"
+     }
+    ],
+    "signoff": {
+     "text": "Log closed",
+     "time": "+2m",
+     "initials": "B.S.R."
+    },
+    "heartbeat": {
+     "template": "{HHMM} UTC · watch kept by cron · {commits} commits · {repos} repositories"
+    }
+   }
+  }
+ },
+ {
+  "name": "default_log_2_sim",
+  "fn": "simulate",
+  "args": {
+   "profile": {
+    "rate_rps": 2.0,
+    "ramp_s": 10,
+    "urls_total": 12440,
+    "permits": 512,
+    "shards": 8
+   },
+   "entries": [
+    {
+     "time": "1402",
+     "kind": "cmd",
+     "text": "pip install rustmapper"
+    },
+    {
+     "time": "1402",
+     "kind": "out",
+     "text": "Successfully installed rustmapper-0.0.0"
+    },
+    {
+     "time": "1403",
+     "kind": "crawl",
+     "text": "rustmapper crawl --start-url http://127.0.0.1:8080 --workers 512"
+    },
+    {
+     "time": "1403",
+     "kind": "out",
+     "text": "seeded · sitemap · {hosts} host · robots.txt read · delay 0.5 s · frontier {shards} shards · wal on"
+    },
+    {
+     "time": "1405",
+     "kind": "health"
+    },
+    {
+     "time": "1430",
+     "kind": "remark",
+     "text": "remarks · nothing to report"
+    },
+    {
+     "time": "1431",
+     "kind": "beat",
+     "text": "Nothing on fire."
+    },
+    {
+     "time": "complete",
+     "kind": "out",
+     "text": "crawl complete · plateau · {log} urls"
+    },
+    {
+     "time": "+2m",
+     "kind": "cmd",
+     "text": "rustmapper export-sitemap --data-dir ./data --output sitemap.xml"
+    },
+    {
+     "time": "+0m",
+     "kind": "out",
+     "text": "wrote sitemap.xml · {log} urls"
+    }
+   ],
+   "hosts": 1,
+   "start": "1403",
+   "context": null,
+   "measured": false
+  }
+ },
+ {
+  "name": "default_log_3",
+  "fn": "default_log",
+  "args": {
+   "version": "2.0.0rc1",
+   "date": "2025-06-30",
+   "cores": 0,
+   "host": "imac"
+  }
+ },
+ {
+  "name": "default_log_3_check",
+  "fn": "check_log",
+  "args": {
+   "log": {
+    "schema": 2,
+    "vessel": "rustmapper",
+    "version": "2.0.0rc1",
+    "target": "http://127.0.0.1:8080",
+    "hosts": 1,
+    "date": "2025-06-30",
+    "measured": false,
+    "source": "computed",
+    "machine": {
+     "cores": 0,
+     "host": "imac"
+    },
+    "profile": {
+     "rate_rps": 2.0,
+     "ramp_s": 10,
+     "urls_total": 12440,
+     "permits": 512,
+     "shards": 8
+    },
+    "start": "1403",
+    "entries": [
+     {
+      "time": "1402",
+      "kind": "cmd",
+      "text": "pip install rustmapper"
+     },
+     {
+      "time": "1402",
+      "kind": "out",
+      "text": "Successfully installed rustmapper-2.0.0rc1"
+     },
+     {
+      "time": "1403",
+      "kind": "crawl",
+      "text": "rustmapper crawl --start-url http://127.0.0.1:8080 --workers 512"
+     },
+     {
+      "time": "1403",
+      "kind": "out",
+      "text": "seeded · sitemap · {hosts} host · robots.txt read · delay 0.5 s · frontier {shards} shards · wal on"
+     },
+     {
+      "time": "1405",
+      "kind": "health"
+     },
+     {
+      "time": "1430",
+      "kind": "remark",
+      "text": "remarks · nothing to report"
+     },
+     {
+      "time": "1431",
+      "kind": "beat",
+      "text": "Nothing on fire."
+     },
+     {
+      "time": "complete",
+      "kind": "out",
+      "text": "crawl complete · plateau · {log} urls"
+     },
+     {
+      "time": "+2m",
+      "kind": "cmd",
+      "text": "rustmapper export-sitemap --data-dir ./data --output sitemap.xml"
+     },
+     {
+      "time": "+0m",
+      "kind": "out",
+      "text": "wrote sitemap.xml · {log} urls"
+     }
+    ],
+    "signoff": {
+     "text": "Log closed",
+     "time": "+2m",
+     "initials": "B.S.R."
+    },
+    "heartbeat": {
+     "template": "{HHMM} UTC · watch kept by cron · {commits} commits · {repos} repositories"
+    }
+   }
+  }
+ },
+ {
+  "name": "default_log_3_sim",
+  "fn": "simulate",
+  "args": {
+   "profile": {
+    "rate_rps": 2.0,
+    "ramp_s": 10,
+    "urls_total": 12440,
+    "permits": 512,
+    "shards": 8
+   },
+   "entries": [
+    {
+     "time": "1402",
+     "kind": "cmd",
+     "text": "pip install rustmapper"
+    },
+    {
+     "time": "1402",
+     "kind": "out",
+     "text": "Successfully installed rustmapper-2.0.0rc1"
+    },
+    {
+     "time": "1403",
+     "kind": "crawl",
+     "text": "rustmapper crawl --start-url http://127.0.0.1:8080 --workers 512"
+    },
+    {
+     "time": "1403",
+     "kind": "out",
+     "text": "seeded · sitemap · {hosts} host · robots.txt read · delay 0.5 s · frontier {shards} shards · wal on"
+    },
+    {
+     "time": "1405",
+     "kind": "health"
+    },
+    {
+     "time": "1430",
+     "kind": "remark",
+     "text": "remarks · nothing to report"
+    },
+    {
+     "time": "1431",
+     "kind": "beat",
+     "text": "Nothing on fire."
+    },
+    {
+     "time": "complete",
+     "kind": "out",
+     "text": "crawl complete · plateau · {log} urls"
+    },
+    {
+     "time": "+2m",
+     "kind": "cmd",
+     "text": "rustmapper export-sitemap --data-dir ./data --output sitemap.xml"
+    },
+    {
+     "time": "+0m",
+     "kind": "out",
+     "text": "wrote sitemap.xml · {log} urls"
+    }
+   ],
+   "hosts": 1,
+   "start": "1403",
+   "context": null,
+   "measured": false
+  }
+ },
+ {
+  "name": "default_log_4",
+  "fn": "default_log",
+  "args": {
+   "version": "0.9",
+   "date": "2026-02-28",
+   "cores": 16,
+   "host": "build-box"
+  }
+ },
+ {
+  "name": "default_log_4_check",
+  "fn": "check_log",
+  "args": {
+   "log": {
+    "schema": 2,
+    "vessel": "rustmapper",
+    "version": "0.9",
+    "target": "http://127.0.0.1:8080",
+    "hosts": 1,
+    "date": "2026-02-28",
+    "measured": false,
+    "source": "computed",
+    "machine": {
+     "cores": 16,
+     "host": "build-box"
+    },
+    "profile": {
+     "rate_rps": 2.0,
+     "ramp_s": 10,
+     "urls_total": 12440,
+     "permits": 512,
+     "shards": 16
+    },
+    "start": "1403",
+    "entries": [
+     {
+      "time": "1402",
+      "kind": "cmd",
+      "text": "pip install rustmapper"
+     },
+     {
+      "time": "1402",
+      "kind": "out",
+      "text": "Successfully installed rustmapper-0.9"
+     },
+     {
+      "time": "1403",
+      "kind": "crawl",
+      "text": "rustmapper crawl --start-url http://127.0.0.1:8080 --workers 512"
+     },
+     {
+      "time": "1403",
+      "kind": "out",
+      "text": "seeded · sitemap · {hosts} host · robots.txt read · delay 0.5 s · frontier {shards} shards · wal on"
+     },
+     {
+      "time": "1405",
+      "kind": "health"
+     },
+     {
+      "time": "1430",
+      "kind": "remark",
+      "text": "remarks · nothing to report"
+     },
+     {
+      "time": "1431",
+      "kind": "beat",
+      "text": "Nothing on fire."
+     },
+     {
+      "time": "complete",
+      "kind": "out",
+      "text": "crawl complete · plateau · {log} urls"
+     },
+     {
+      "time": "+2m",
+      "kind": "cmd",
+      "text": "rustmapper export-sitemap --data-dir ./data --output sitemap.xml"
+     },
+     {
+      "time": "+0m",
+      "kind": "out",
+      "text": "wrote sitemap.xml · {log} urls"
+     }
+    ],
+    "signoff": {
+     "text": "Log closed",
+     "time": "+2m",
+     "initials": "B.S.R."
+    },
+    "heartbeat": {
+     "template": "{HHMM} UTC · watch kept by cron · {commits} commits · {repos} repositories"
+    }
+   }
+  }
+ },
+ {
+  "name": "default_log_4_sim",
+  "fn": "simulate",
+  "args": {
+   "profile": {
+    "rate_rps": 2.0,
+    "ramp_s": 10,
+    "urls_total": 12440,
+    "permits": 512,
+    "shards": 16
+   },
+   "entries": [
+    {
+     "time": "1402",
+     "kind": "cmd",
+     "text": "pip install rustmapper"
+    },
+    {
+     "time": "1402",
+     "kind": "out",
+     "text": "Successfully installed rustmapper-0.9"
+    },
+    {
+     "time": "1403",
+     "kind": "crawl",
+     "text": "rustmapper crawl --start-url http://127.0.0.1:8080 --workers 512"
+    },
+    {
+     "time": "1403",
+     "kind": "out",
+     "text": "seeded · sitemap · {hosts} host · robots.txt read · delay 0.5 s · frontier {shards} shards · wal on"
+    },
+    {
+     "time": "1405",
+     "kind": "health"
+    },
+    {
+     "time": "1430",
+     "kind": "remark",
+     "text": "remarks · nothing to report"
+    },
+    {
+     "time": "1431",
+     "kind": "beat",
+     "text": "Nothing on fire."
+    },
+    {
+     "time": "complete",
+     "kind": "out",
+     "text": "crawl complete · plateau · {log} urls"
+    },
+    {
+     "time": "+2m",
+     "kind": "cmd",
+     "text": "rustmapper export-sitemap --data-dir ./data --output sitemap.xml"
+    },
+    {
+     "time": "+0m",
+     "kind": "out",
+     "text": "wrote sitemap.xml · {log} urls"
+    }
+   ],
+   "hosts": 1,
+   "start": "1403",
+   "context": null,
+   "measured": false
+  }
+ },
+ {
+  "name": "default_log_target",
+  "fn": "default_log",
+  "args": {
+   "version": "0.1.3",
+   "date": "2026-10-07",
+   "cores": 8,
+   "host": null,
+   "target": "http://10.0.0.2:8000"
+  }
+ },
+ {
+  "name": "elapsed_0",
+  "fn": "elapsed_label",
+  "args": {
+   "seconds": 0
+  }
+ },
+ {
+  "name": "elapsed_1",
+  "fn": "elapsed_label",
+  "args": {
+   "seconds": 59.4
+  }
+ },
+ {
+  "name": "elapsed_2",
+  "fn": "elapsed_label",
+  "args": {
+   "seconds": 59.5
+  }
+ },
+ {
+  "name": "elapsed_3",
+  "fn": "elapsed_label",
+  "args": {
+   "seconds": 60
+  }
+ },
+ {
+  "name": "elapsed_4",
+  "fn": "elapsed_label",
+  "args": {
+   "seconds": 3599.5
+  }
+ },
+ {
+  "name": "elapsed_5",
+  "fn": "elapsed_label",
+  "args": {
+   "seconds": 3600
+  }
+ },
+ {
+  "name": "elapsed_6",
+  "fn": "elapsed_label",
+  "args": {
+   "seconds": 6225.0
+  }
+ },
+ {
+  "name": "elapsed_7",
+  "fn": "elapsed_label",
+  "args": {
+   "seconds": 86399.9
+  }
+ },
+ {
+  "name": "elapsed_8",
+  "fn": "elapsed_label",
+  "args": {
+   "seconds": 7.5
+  }
+ },
+ {
+  "name": "elapsed_9",
+  "fn": "elapsed_label",
+  "args": {
+   "seconds": 8.5
+  }
+ },
+ {
+  "name": "elapsed_10",
+  "fn": "elapsed_label",
+  "args": {
+   "seconds": -30
+  }
+ },
+ {
+  "name": "elapsed_11",
+  "fn": "elapsed_label",
+  "args": {
+   "seconds": 1000000.0
+  }
+ },
+ {
+  "name": "fill_0",
+  "fn": "fill",
+  "args": {
+   "text": "{log} urls · {permits} permits",
+   "ctx": {
+    "log": 1234567,
+    "permits": 512
+   }
+  }
+ },
+ {
+  "name": "fill_1",
+  "fn": "fill",
+  "args": {
+   "text": "{log} {urls_total} {fetched} {shards}",
+   "ctx": {
+    "log": true,
+    "urls_total": 2.5,
+    "fetched": -12345,
+    "shards": 4096
+   }
+  }
+ },
+ {
+  "name": "fill_2",
+  "fn": "fill",
+  "args": {
+   "text": "{missing} {none} {a_b} {9}",
+   "ctx": {
+    "none": null,
+    "a_b": [
+     1,
+     2
+    ],
+    "9": {
+     "k": "v"
+    }
+   }
+  }
+ },
+ {
+  "name": "fill_3",
+  "fn": "fill",
+  "args": {
+   "text": "{{log}} {log",
+   "ctx": {
+    "log": 3
+   }
+  }
+ },
+ {
+  "name": "fill_4",
+  "fn": "fill",
+  "args": {
+   "text": "{speed} {elapsed} {hosts}",
+   "ctx": {
+    "speed": 2.0,
+    "elapsed": "1h 44m",
+    "hosts": 1
+   }
+  }
+ },
+ {
+  "name": "fill_5",
+  "fn": "fill",
+  "args": {
+   "text": "plain",
+   "ctx": {}
+  }
+ },
+ {
+  "name": "fill_6",
+  "fn": "fill",
+  "args": {
+   "text": "{é} {ünï}",
+   "ctx": {
+    "é": "accent",
+    "ünï": 7
+   }
+  }
+ },
+ {
+  "name": "fill_7",
+  "fn": "fill",
+  "args": {
+   "text": "{log}",
+   "ctx": {
+    "log": 12345678901234567890
+   }
+  }
+ },
+ {
+  "name": "fill_not_str",
+  "fn": "fill",
+  "args": {
+   "text": 12,
+   "ctx": {}
+  }
+ },
+ {
+  "name": "health_x0",
+  "fn": "health_text",
+  "args": {
+   "profile": {
+    "rate_rps": 2.0,
+    "ramp_s": 10,
+    "urls_total": 12440,
+    "permits": 512,
+    "shards": 8,
+    "p95_fetch_ms": 850,
+    "wal_fsync_p95_ms": 3.7
+   },
+   "log": 0,
+   "inflight": 2
+  }
+ },
+ {
+  "name": "health_x1",
+  "fn": "health_text",
+  "args": {
+   "profile": {
+    "rate_rps": 2.0,
+    "ramp_s": 10,
+    "urls_total": 12440,
+    "permits": 512,
+    "shards": 8,
+    "r429_ratio": 0.05,
+    "timeout_ratio": 0.125
+   },
+   "log": 1234567,
+   "inflight": 9
+  }
+ },
+ {
+  "name": "health_x2",
+  "fn": "health_text",
+  "args": {
+   "profile": {},
+   "log": 5,
+   "inflight": null
+  }
+ },
+ {
+  "name": "health_x3",
+  "fn": "health_text",
+  "args": {
+   "profile": {
+    "permits": "64"
+   },
+   "log": 5,
+   "inflight": null
+  }
+ },
+ {
+  "name": "health_x4",
+  "fn": "health_text",
+  "args": {
+   "profile": {
+    "p95_fetch_ms": "12.5"
+   },
+   "log": 5,
+   "inflight": null
+  }
+ },
+ {
+  "name": "health_x5",
+  "fn": "health_text",
+  "args": {
+   "profile": {
+    "timeout_ratio": "x"
+   },
+   "log": 5,
+   "inflight": null
+  }
+ },
+ {
+  "name": "health_x6",
+  "fn": "health_text",
+  "args": {
+   "profile": {
+    "permits": 2
+   },
+   "log": "many",
+   "inflight": null
+  }
+ },
+ {
+  "name": "health_x7",
+  "fn": "health_text",
+  "args": {
+   "profile": {
+    "wal_fsync_p95_ms": 0.0,
+    "failed_ratio": 0.0125
+   },
+   "log": 99.5,
+   "inflight": null
+  }
+ },
+ {
+  "name": "health_x8",
+  "fn": "health_text",
+  "args": {
+   "profile": {},
+   "log": 1234567.25,
+   "inflight": null
+  }
+ },
+ {
+  "name": "health_x9",
+  "fn": "health_text",
+  "args": {
+   "profile": {},
+   "log": 1e+16,
+   "inflight": null
+  }
+ },
+ {
+  "name": "health_x10",
+  "fn": "health_text",
+  "args": {
+   "profile": {},
+   "log": -98765.0,
+   "inflight": null
+  }
+ },
+ {
+  "name": "health_x11",
+  "fn": "health_text",
+  "args": {
+   "profile": {},
+   "log": false,
+   "inflight": null
+  }
+ },
+ {
+  "name": "in_flight_h4",
+  "fn": "in_flight",
+  "args": {
+   "profile": {
+    "rate_rps": 4.0,
+    "urls_total": 5000,
+    "permits": 2,
+    "p95_fetch_ms": 1500
+   },
+   "hosts": 4
+  }
+ },
+ {
+  "name": "in_flight_str",
+  "fn": "in_flight",
+  "args": {
+   "profile": {
+    "p95_fetch_ms": "250"
+   },
+   "hosts": 1
+  }
+ },
+ {
+  "name": "wind_bad",
+  "fn": "wind",
+  "args": {
+   "profile": {
+    "r429_ratio": null
+   }
+  }
+ },
+ {
+  "name": "claims_real",
+  "fn": "claims",
+  "args": {
+   "cfg": {
+    "claims": {
+     "scrape_interval": {
+      "value": 30,
+      "unit": "s",
+      "source": "Scrapy:Scraping_project/monitoring/prometheus.yml (job scrapy_app, scrape_interval, lines 27-28)",
+      "sha": "74fd4f71b341a2b02f036bf8c8b75b3c4b2818e0",
+      "measured": true
+     },
+     "workers": {
+      "value": "256–1024",
+      "unit": "permits",
+      "source": "Rust-sitemap:src/orchestration/governor.rs",
+      "sha": "00a877d1fcd0c5ee91da8fb0b81f8150ae46d5c9",
+      "measured": false
+     },
+     "shards": {
+      "value": "num_cpus",
+      "unit": "shards",
+      "source": "Rust-sitemap:src/lib.rs (num_cpus::get())",
+      "sha": "00a877d1fcd0c5ee91da8fb0b81f8150ae46d5c9",
+      "measured": true
+     }
+    }
+   }
+  }
+ },
+ {
+  "name": "claims_empty",
+  "fn": "claims",
+  "args": {
+   "cfg": {}
+  }
+ },
+ {
+  "name": "claims_odd",
+  "fn": "claims",
+  "args": {
+   "cfg": {
+    "claims": {
+     "workers": {
+      "value": "",
+      "unit": "",
+      "source": "x",
+      "sha": "",
+      "measured": true
+     },
+     "extra": {
+      "value": 0,
+      "measured": 1,
+      "source": "a:b",
+      "sha": "c"
+     },
+     "skipped": "not a table",
+     "scrape_interval": {
+      "value": 15
+     }
+    }
+   }
+  }
+ },
+ {
+  "name": "claims_not_dict",
+  "fn": "claims",
+  "args": {
+   "cfg": {
+    "claims": [
+     1,
+     2
+    ]
+   }
+  }
+ },
+ {
+  "name": "normalize_0",
+  "fn": "normalize",
+  "args": {
+   "cid": "x",
+   "raw": {}
+  }
+ },
+ {
+  "name": "normalize_1",
+  "fn": "normalize",
+  "args": {
+   "cid": "x",
+   "raw": {
+    "value": false,
+    "measured": "yes",
+    "source": "s",
+    "sha": "h"
+   }
+  }
+ },
+ {
+  "name": "normalize_2",
+  "fn": "normalize",
+  "args": {
+   "cid": "x",
+   "raw": {
+    "value": [],
+    "unit": "ms",
+    "source": null,
+    "sha": "h",
+    "measured": true
+   }
+  }
+ },
+ {
+  "name": "duration_0",
+  "fn": "duration_s",
+  "args": {
+   "text": "30s"
+  }
+ },
+ {
+  "name": "duration_1",
+  "fn": "duration_s",
+  "args": {
+   "text": "1m"
+  }
+ },
+ {
+  "name": "duration_2",
+  "fn": "duration_s",
+  "args": {
+   "text": "1m30s"
+  }
+ },
+ {
+  "name": "duration_3",
+  "fn": "duration_s",
+  "args": {
+   "text": "1h"
+  }
+ },
+ {
+  "name": "duration_4",
+  "fn": "duration_s",
+  "args": {
+   "text": "250ms"
+  }
+ },
+ {
+  "name": "duration_5",
+  "fn": "duration_s",
+  "args": {
+   "text": "1500ms"
+  }
+ },
+ {
+  "name": "duration_6",
+  "fn": "duration_s",
+  "args": {
+   "text": "2500ms"
+  }
+ },
+ {
+  "name": "duration_7",
+  "fn": "duration_s",
+  "args": {
+   "text": "1h2m3s4ms"
+  }
+ },
+ {
+  "name": "duration_8",
+  "fn": "duration_s",
+  "args": {
+   "text": " 15s "
+  }
+ },
+ {
+  "name": "duration_9",
+  "fn": "duration_s",
+  "args": {
+   "text": ""
+  }
+ },
+ {
+  "name": "duration_10",
+  "fn": "duration_s",
+  "args": {
+   "text": "30"
+  }
+ },
+ {
+  "name": "duration_11",
+  "fn": "duration_s",
+  "args": {
+   "text": "30sec"
+  }
+ },
+ {
+  "name": "duration_12",
+  "fn": "duration_s",
+  "args": {
+   "text": "s"
+  }
+ },
+ {
+  "name": "duration_13",
+  "fn": "duration_s",
+  "args": {
+   "text": "1.5s"
+  }
+ },
+ {
+  "name": "duration_14",
+  "fn": "duration_s",
+  "args": {
+   "text": "5m junk"
+  }
+ },
+ {
+  "name": "duration_15",
+  "fn": "duration_s",
+  "args": {
+   "text": "0s"
+  }
+ },
+ {
+  "name": "duration_16",
+  "fn": "duration_s",
+  "args": {
+   "text": "07s"
+  }
+ },
+ {
+  "name": "duration_17",
+  "fn": "duration_s",
+  "args": {
+   "text": "1d"
+  }
+ },
+ {
+  "name": "duration_18",
+  "fn": "duration_s",
+  "args": {
+   "text": "٣٠s"
+  }
+ },
+ {
+  "name": "duration_19",
+  "fn": "duration_s",
+  "args": {
+   "text": "500ms500ms"
+  }
+ },
+ {
+  "name": "duration_20",
+  "fn": "duration_s",
+  "args": {
+   "text": "1s 2s"
+  }
+ },
+ {
+  "name": "job_scrapy_app",
+  "fn": "job_interval",
+  "args": {
+   "text": "global:\n  scrape_interval: 15s\nscrape_configs:\n  - job_name: prometheus\n    static_configs:\n      - targets: ['localhost:9090']\n  - job_name: \"scrapy_app\"  # the crawler\n    # comment line\n    metrics_path: /metrics\n\n    scrape_interval: 30s   # its own\n    static_configs:\n      - targets: ['scrapy:8000']\n  - job_name: 'quick'\n    scrape_interval: \"1m30s\"\n  - job_name: nested\n    relabel:\n      scrape_interval: 5s\n  - job_name: deep\n      scrape_interval: 7s\n  - job_name: odd\n    scrape_interval: 10x\n",
+   "job": "scrapy_app"
+  }
+ },
+ {
+  "name": "job_prometheus",
+  "fn": "job_interval",
+  "args": {
+   "text": "global:\n  scrape_interval: 15s\nscrape_configs:\n  - job_name: prometheus\n    static_configs:\n      - targets: ['localhost:9090']\n  - job_name: \"scrapy_app\"  # the crawler\n    # comment line\n    metrics_path: /metrics\n\n    scrape_interval: 30s   # its own\n    static_configs:\n      - targets: ['scrapy:8000']\n  - job_name: 'quick'\n    scrape_interval: \"1m30s\"\n  - job_name: nested\n    relabel:\n      scrape_interval: 5s\n  - job_name: deep\n      scrape_interval: 7s\n  - job_name: odd\n    scrape_interval: 10x\n",
+   "job": "prometheus"
+  }
+ },
+ {
+  "name": "job_quick",
+  "fn": "job_interval",
+  "args": {
+   "text": "global:\n  scrape_interval: 15s\nscrape_configs:\n  - job_name: prometheus\n    static_configs:\n      - targets: ['localhost:9090']\n  - job_name: \"scrapy_app\"  # the crawler\n    # comment line\n    metrics_path: /metrics\n\n    scrape_interval: 30s   # its own\n    static_configs:\n      - targets: ['scrapy:8000']\n  - job_name: 'quick'\n    scrape_interval: \"1m30s\"\n  - job_name: nested\n    relabel:\n      scrape_interval: 5s\n  - job_name: deep\n      scrape_interval: 7s\n  - job_name: odd\n    scrape_interval: 10x\n",
+   "job": "quick"
+  }
+ },
+ {
+  "name": "job_nested",
+  "fn": "job_interval",
+  "args": {
+   "text": "global:\n  scrape_interval: 15s\nscrape_configs:\n  - job_name: prometheus\n    static_configs:\n      - targets: ['localhost:9090']\n  - job_name: \"scrapy_app\"  # the crawler\n    # comment line\n    metrics_path: /metrics\n\n    scrape_interval: 30s   # its own\n    static_configs:\n      - targets: ['scrapy:8000']\n  - job_name: 'quick'\n    scrape_interval: \"1m30s\"\n  - job_name: nested\n    relabel:\n      scrape_interval: 5s\n  - job_name: deep\n      scrape_interval: 7s\n  - job_name: odd\n    scrape_interval: 10x\n",
+   "job": "nested"
+  }
+ },
+ {
+  "name": "job_deep",
+  "fn": "job_interval",
+  "args": {
+   "text": "global:\n  scrape_interval: 15s\nscrape_configs:\n  - job_name: prometheus\n    static_configs:\n      - targets: ['localhost:9090']\n  - job_name: \"scrapy_app\"  # the crawler\n    # comment line\n    metrics_path: /metrics\n\n    scrape_interval: 30s   # its own\n    static_configs:\n      - targets: ['scrapy:8000']\n  - job_name: 'quick'\n    scrape_interval: \"1m30s\"\n  - job_name: nested\n    relabel:\n      scrape_interval: 5s\n  - job_name: deep\n      scrape_interval: 7s\n  - job_name: odd\n    scrape_interval: 10x\n",
+   "job": "deep"
+  }
+ },
+ {
+  "name": "job_odd",
+  "fn": "job_interval",
+  "args": {
+   "text": "global:\n  scrape_interval: 15s\nscrape_configs:\n  - job_name: prometheus\n    static_configs:\n      - targets: ['localhost:9090']\n  - job_name: \"scrapy_app\"  # the crawler\n    # comment line\n    metrics_path: /metrics\n\n    scrape_interval: 30s   # its own\n    static_configs:\n      - targets: ['scrapy:8000']\n  - job_name: 'quick'\n    scrape_interval: \"1m30s\"\n  - job_name: nested\n    relabel:\n      scrape_interval: 5s\n  - job_name: deep\n      scrape_interval: 7s\n  - job_name: odd\n    scrape_interval: 10x\n",
+   "job": "odd"
+  }
+ },
+ {
+  "name": "job_absent",
+  "fn": "job_interval",
+  "args": {
+   "text": "global:\n  scrape_interval: 15s\nscrape_configs:\n  - job_name: prometheus\n    static_configs:\n      - targets: ['localhost:9090']\n  - job_name: \"scrapy_app\"  # the crawler\n    # comment line\n    metrics_path: /metrics\n\n    scrape_interval: 30s   # its own\n    static_configs:\n      - targets: ['scrapy:8000']\n  - job_name: 'quick'\n    scrape_interval: \"1m30s\"\n  - job_name: nested\n    relabel:\n      scrape_interval: 5s\n  - job_name: deep\n      scrape_interval: 7s\n  - job_name: odd\n    scrape_interval: 10x\n",
+   "job": "absent"
+  }
+ },
+ {
+  "name": "job_crlf",
+  "fn": "job_interval",
+  "args": {
+   "text": "global:\r\n  scrape_interval: 15s\r\nscrape_configs:\r\n  - job_name: prometheus\r\n    static_configs:\r\n      - targets: ['localhost:9090']\r\n  - job_name: \"scrapy_app\"  # the crawler\r\n    # comment line\r\n    metrics_path: /metrics\r\n\r\n    scrape_interval: 30s   # its own\r\n    static_configs:\r\n      - targets: ['scrapy:8000']\r\n  - job_name: 'quick'\r\n    scrape_interval: \"1m30s\"\r\n  - job_name: nested\r\n    relabel:\r\n      scrape_interval: 5s\r\n  - job_name: deep\r\n      scrape_interval: 7s\r\n  - job_name: odd\r\n    scrape_interval: 10x\r\n",
+   "job": "scrapy_app"
+  }
+ },
+ {
+  "name": "job_tabs",
+  "fn": "job_interval",
+  "args": {
+   "text": "scrape_configs:\n\t- job_name: t\n\t  scrape_interval: 9s\n",
+   "job": "t"
+  }
+ },
+ {
+  "name": "cited_0",
+  "fn": "cited",
+  "args": {
+   "claim": {
+    "source": "Scrapy:Scraping_project/monitoring/prometheus.yml (job scrapy_app, lines 27-28)"
+   }
+  }
+ },
+ {
+  "name": "cited_1",
+  "fn": "cited",
+  "args": {
+   "claim": {
+    "source": "Scrapy:prom.yml"
+   }
+  }
+ },
+ {
+  "name": "cited_2",
+  "fn": "cited",
+  "args": {
+   "claim": {
+    "source": "no colon here"
+   }
+  }
+ },
+ {
+  "name": "cited_3",
+  "fn": "cited",
+  "args": {
+   "claim": {
+    "source": null
+   }
+  }
+ },
+ {
+  "name": "cited_4",
+  "fn": "cited",
+  "args": {
+   "claim": {
+    "source": "a: b"
+   }
+  }
+ },
+ {
+  "name": "cited_5",
+  "fn": "cited",
+  "args": {
+   "claim": {
+    "source": "R:p(q) job x.y-z_1"
+   }
+  }
+ },
+ {
+  "name": "cited_6",
+  "fn": "cited",
+  "args": {
+   "claim": {
+    "source": "R:p jobs x"
+   }
+  }
+ },
+ {
+  "name": "verify_real_agrees",
+  "fn": "verify_scrape_interval",
+  "args": {
+   "claims": {
+    "workers": {
+     "value": "256–1024",
+     "unit": "permits",
+     "source": "Rust-sitemap:src/orchestration/governor.rs",
+     "sha": "00a877d1fcd0c5ee91da8fb0b81f8150ae46d5c9",
+     "measured": false
+    },
+    "shards": {
+     "value": "num_cpus",
+     "unit": "shards",
+     "source": "Rust-sitemap:src/lib.rs (num_cpus::get())",
+     "sha": "00a877d1fcd0c5ee91da8fb0b81f8150ae46d5c9",
+     "measured": true
+    },
+    "scrape_interval": {
+     "value": 30,
+     "unit": "s",
+     "source": "Scrapy:Scraping_project/monitoring/prometheus.yml (job scrapy_app, scrape_interval, lines 27-28)",
+     "sha": "74fd4f71b341a2b02f036bf8c8b75b3c4b2818e0",
+     "measured": true
+    }
+   },
+   "files": {
+    "Scrapy|74fd4f71b341a2b02f036bf8c8b75b3c4b2818e0|Scraping_project/monitoring/prometheus.yml": "global:\n  scrape_interval: 15s\nscrape_configs:\n  - job_name: prometheus\n    static_configs:\n      - targets: ['localhost:9090']\n  - job_name: \"scrapy_app\"  # the crawler\n    # comment line\n    metrics_path: /metrics\n\n    scrape_interval: 30s   # its own\n    static_configs:\n      - targets: ['scrapy:8000']\n  - job_name: 'quick'\n    scrape_interval: \"1m30s\"\n  - job_name: nested\n    relabel:\n      scrape_interval: 5s\n  - job_name: deep\n      scrape_interval: 7s\n  - job_name: odd\n    scrape_interval: 10x\n"
+   }
+  }
+ },
+ {
+  "name": "verify_real_unread",
+  "fn": "verify_scrape_interval",
+  "args": {
+   "claims": {
+    "workers": {
+     "value": "256–1024",
+     "unit": "permits",
+     "source": "Rust-sitemap:src/orchestration/governor.rs",
+     "sha": "00a877d1fcd0c5ee91da8fb0b81f8150ae46d5c9",
+     "measured": false
+    },
+    "shards": {
+     "value": "num_cpus",
+     "unit": "shards",
+     "source": "Rust-sitemap:src/lib.rs (num_cpus::get())",
+     "sha": "00a877d1fcd0c5ee91da8fb0b81f8150ae46d5c9",
+     "measured": true
+    },
+    "scrape_interval": {
+     "value": 30,
+     "unit": "s",
+     "source": "Scrapy:Scraping_project/monitoring/prometheus.yml (job scrapy_app, scrape_interval, lines 27-28)",
+     "sha": "74fd4f71b341a2b02f036bf8c8b75b3c4b2818e0",
+     "measured": true
+    }
+   },
+   "files": {}
+  }
+ },
+ {
+  "name": "verify_real_disagrees",
+  "fn": "verify_scrape_interval",
+  "args": {
+   "claims": {
+    "workers": {
+     "value": "256–1024",
+     "unit": "permits",
+     "source": "Rust-sitemap:src/orchestration/governor.rs",
+     "sha": "00a877d1fcd0c5ee91da8fb0b81f8150ae46d5c9",
+     "measured": false
+    },
+    "shards": {
+     "value": "num_cpus",
+     "unit": "shards",
+     "source": "Rust-sitemap:src/lib.rs (num_cpus::get())",
+     "sha": "00a877d1fcd0c5ee91da8fb0b81f8150ae46d5c9",
+     "measured": true
+    },
+    "scrape_interval": {
+     "value": 30,
+     "unit": "s",
+     "source": "Scrapy:Scraping_project/monitoring/prometheus.yml (job scrapy_app, scrape_interval, lines 27-28)",
+     "sha": "74fd4f71b341a2b02f036bf8c8b75b3c4b2818e0",
+     "measured": true
+    }
+   },
+   "files": {
+    "Scrapy|74fd4f71b341a2b02f036bf8c8b75b3c4b2818e0|Scraping_project/monitoring/prometheus.yml": "global:\n  scrape_interval: 15s\nscrape_configs:\n  - job_name: prometheus\n    static_configs:\n      - targets: ['localhost:9090']\n  - job_name: \"scrapy_app\"  # the crawler\n    # comment line\n    metrics_path: /metrics\n\n    scrape_interval: 45s\n    static_configs:\n      - targets: ['scrapy:8000']\n  - job_name: 'quick'\n    scrape_interval: \"1m30s\"\n  - job_name: nested\n    relabel:\n      scrape_interval: 5s\n  - job_name: deep\n      scrape_interval: 7s\n  - job_name: odd\n    scrape_interval: 10x\n"
+   }
+  }
+ },
+ {
+  "name": "verify_real_inherits",
+  "fn": "verify_scrape_interval",
+  "args": {
+   "claims": {
+    "workers": {
+     "value": "256–1024",
+     "unit": "permits",
+     "source": "Rust-sitemap:src/orchestration/governor.rs",
+     "sha": "00a877d1fcd0c5ee91da8fb0b81f8150ae46d5c9",
+     "measured": false
+    },
+    "shards": {
+     "value": "num_cpus",
+     "unit": "shards",
+     "source": "Rust-sitemap:src/lib.rs (num_cpus::get())",
+     "sha": "00a877d1fcd0c5ee91da8fb0b81f8150ae46d5c9",
+     "measured": true
+    },
+    "scrape_interval": {
+     "value": 30,
+     "unit": "s",
+     "source": "Scrapy:Scraping_project/monitoring/prometheus.yml (job scrapy_app, scrape_interval, lines 27-28)",
+     "sha": "74fd4f71b341a2b02f036bf8c8b75b3c4b2818e0",
+     "measured": true
+    }
+   },
+   "files": {
+    "Scrapy|74fd4f71b341a2b02f036bf8c8b75b3c4b2818e0|Scraping_project/monitoring/prometheus.yml": "global:\n  scrape_interval: 15s\nscrape_configs:\n  - job_name: prometheus\n    static_configs:\n      - targets: ['localhost:9090']\n  - job_name: \"scrapy_app\"  # the crawler\n    # comment line\n    metrics_path: /metrics\n\n    static_configs:\n      - targets: ['scrapy:8000']\n  - job_name: 'quick'\n    scrape_interval: \"1m30s\"\n  - job_name: nested\n    relabel:\n      scrape_interval: 5s\n  - job_name: deep\n      scrape_interval: 7s\n  - job_name: odd\n    scrape_interval: 10x\n"
+   }
+  }
+ },
+ {
+  "name": "verify_no_job",
+  "fn": "verify_scrape_interval",
+  "args": {
+   "claims": {
+    "workers": {
+     "value": "256–1024",
+     "unit": "permits",
+     "source": "Rust-sitemap:src/orchestration/governor.rs",
+     "sha": "00a877d1fcd0c5ee91da8fb0b81f8150ae46d5c9",
+     "measured": false
+    },
+    "shards": {
+     "value": "num_cpus",
+     "unit": "shards",
+     "source": "Rust-sitemap:src/lib.rs (num_cpus::get())",
+     "sha": "00a877d1fcd0c5ee91da8fb0b81f8150ae46d5c9",
+     "measured": true
+    },
+    "scrape_interval": {
+     "value": 30,
+     "unit": "s",
+     "source": "Scrapy:prom.yml",
+     "sha": "74fd4f71b341a2b02f036bf8c8b75b3c4b2818e0",
+     "measured": true
+    }
+   },
+   "files": {}
+  }
+ },
+ {
+  "name": "verify_not_measured",
+  "fn": "verify_scrape_interval",
+  "args": {
+   "claims": {
+    "workers": {
+     "value": "256–1024",
+     "unit": "permits",
+     "source": "Rust-sitemap:src/governor.rs",
+     "sha": null,
+     "measured": false
+    },
+    "shards": {
+     "value": "num_cpus",
+     "unit": "shards",
+     "source": "Rust-sitemap:src/frontier.rs",
+     "sha": null,
+     "measured": false
+    },
+    "scrape_interval": {
+     "value": null,
+     "unit": "s",
+     "source": null,
+     "sha": null,
+     "measured": false
+    }
+   },
+   "files": {}
+  }
+ },
+ {
+  "name": "verify_value_none",
+  "fn": "verify_scrape_interval",
+  "args": {
+   "claims": {
+    "workers": {
+     "value": "256–1024",
+     "unit": "permits",
+     "source": "Rust-sitemap:src/orchestration/governor.rs",
+     "sha": "00a877d1fcd0c5ee91da8fb0b81f8150ae46d5c9",
+     "measured": false
+    },
+    "shards": {
+     "value": "num_cpus",
+     "unit": "shards",
+     "source": "Rust-sitemap:src/lib.rs (num_cpus::get())",
+     "sha": "00a877d1fcd0c5ee91da8fb0b81f8150ae46d5c9",
+     "measured": true
+    },
+    "scrape_interval": {
+     "value": null,
+     "unit": "s",
+     "source": "Scrapy:Scraping_project/monitoring/prometheus.yml (job scrapy_app, scrape_interval, lines 27-28)",
+     "sha": "74fd4f71b341a2b02f036bf8c8b75b3c4b2818e0",
+     "measured": true
+    }
+   },
+   "files": {
+    "Scrapy|74fd4f71b341a2b02f036bf8c8b75b3c4b2818e0|Scraping_project/monitoring/prometheus.yml": "global:\n  scrape_interval: 15s\nscrape_configs:\n  - job_name: prometheus\n    static_configs:\n      - targets: ['localhost:9090']\n  - job_name: \"scrapy_app\"  # the crawler\n    # comment line\n    metrics_path: /metrics\n\n    scrape_interval: 30s   # its own\n    static_configs:\n      - targets: ['scrapy:8000']\n  - job_name: 'quick'\n    scrape_interval: \"1m30s\"\n  - job_name: nested\n    relabel:\n      scrape_interval: 5s\n  - job_name: deep\n      scrape_interval: 7s\n  - job_name: odd\n    scrape_interval: 10x\n"
+   }
+  }
+ },
+ {
+  "name": "verify_value_str",
+  "fn": "verify_scrape_interval",
+  "args": {
+   "claims": {
+    "workers": {
+     "value": "256–1024",
+     "unit": "permits",
+     "source": "Rust-sitemap:src/orchestration/governor.rs",
+     "sha": "00a877d1fcd0c5ee91da8fb0b81f8150ae46d5c9",
+     "measured": false
+    },
+    "shards": {
+     "value": "num_cpus",
+     "unit": "shards",
+     "source": "Rust-sitemap:src/lib.rs (num_cpus::get())",
+     "sha": "00a877d1fcd0c5ee91da8fb0b81f8150ae46d5c9",
+     "measured": true
+    },
+    "scrape_interval": {
+     "value": "30",
+     "unit": "s",
+     "source": "Scrapy:Scraping_project/monitoring/prometheus.yml (job scrapy_app, scrape_interval, lines 27-28)",
+     "sha": "74fd4f71b341a2b02f036bf8c8b75b3c4b2818e0",
+     "measured": true
+    }
+   },
+   "files": {
+    "Scrapy|74fd4f71b341a2b02f036bf8c8b75b3c4b2818e0|Scraping_project/monitoring/prometheus.yml": "global:\n  scrape_interval: 15s\nscrape_configs:\n  - job_name: prometheus\n    static_configs:\n      - targets: ['localhost:9090']\n  - job_name: \"scrapy_app\"  # the crawler\n    # comment line\n    metrics_path: /metrics\n\n    scrape_interval: 30s   # its own\n    static_configs:\n      - targets: ['scrapy:8000']\n  - job_name: 'quick'\n    scrape_interval: \"1m30s\"\n  - job_name: nested\n    relabel:\n      scrape_interval: 5s\n  - job_name: deep\n      scrape_interval: 7s\n  - job_name: odd\n    scrape_interval: 10x\n"
+   }
+  }
+ },
+ {
+  "name": "verify_value_bad",
+  "fn": "verify_scrape_interval",
+  "args": {
+   "claims": {
+    "workers": {
+     "value": "256–1024",
+     "unit": "permits",
+     "source": "Rust-sitemap:src/orchestration/governor.rs",
+     "sha": "00a877d1fcd0c5ee91da8fb0b81f8150ae46d5c9",
+     "measured": false
+    },
+    "shards": {
+     "value": "num_cpus",
+     "unit": "shards",
+     "source": "Rust-sitemap:src/lib.rs (num_cpus::get())",
+     "sha": "00a877d1fcd0c5ee91da8fb0b81f8150ae46d5c9",
+     "measured": true
+    },
+    "scrape_interval": {
+     "value": "thirty",
+     "unit": "s",
+     "source": "Scrapy:Scraping_project/monitoring/prometheus.yml (job scrapy_app, scrape_interval, lines 27-28)",
+     "sha": "74fd4f71b341a2b02f036bf8c8b75b3c4b2818e0",
+     "measured": true
+    }
+   },
+   "files": {
+    "Scrapy|74fd4f71b341a2b02f036bf8c8b75b3c4b2818e0|Scraping_project/monitoring/prometheus.yml": "global:\n  scrape_interval: 15s\nscrape_configs:\n  - job_name: prometheus\n    static_configs:\n      - targets: ['localhost:9090']\n  - job_name: \"scrapy_app\"  # the crawler\n    # comment line\n    metrics_path: /metrics\n\n    scrape_interval: 30s   # its own\n    static_configs:\n      - targets: ['scrapy:8000']\n  - job_name: 'quick'\n    scrape_interval: \"1m30s\"\n  - job_name: nested\n    relabel:\n      scrape_interval: 5s\n  - job_name: deep\n      scrape_interval: 7s\n  - job_name: odd\n    scrape_interval: 10x\n"
+   }
+  }
+ },
+ {
+  "name": "verify_no_sha",
+  "fn": "verify_scrape_interval",
+  "args": {
+   "claims": {
+    "scrape_interval": {
+     "measured": true,
+     "source": "R:p job j",
+     "value": 1
+    }
+   },
+   "files": {}
+  }
+ }
+]

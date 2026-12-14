@@ -1,0 +1,32 @@
+{
+ "ok": {
+  "workers": {
+   "value": null,
+   "unit": null,
+   "source": "x",
+   "sha": null,
+   "measured": false
+  },
+  "shards": {
+   "value": "num_cpus",
+   "unit": "shards",
+   "source": "Rust-sitemap:src/frontier.rs",
+   "sha": null,
+   "measured": false
+  },
+  "scrape_interval": {
+   "value": 15,
+   "unit": null,
+   "source": null,
+   "sha": null,
+   "measured": false
+  },
+  "extra": {
+   "value": 0,
+   "unit": null,
+   "source": "a:b",
+   "sha": "c",
+   "measured": true
+  }
+ }
+}

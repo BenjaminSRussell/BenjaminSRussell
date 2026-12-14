@@ -1,0 +1,43 @@
+{
+  "raised": true,
+  "calls": [
+    [
+      "user",
+      {
+        "login": "FakeUser"
+      }
+    ],
+    [
+      "year",
+      {
+        "login": "FakeUser",
+        "from": "2024-01-01T00:00:00Z",
+        "to": "2024-12-31T23:59:59Z"
+      }
+    ],
+    [
+      "year",
+      {
+        "login": "FakeUser",
+        "from": "2025-01-01T00:00:00Z",
+        "to": "2025-12-31T23:59:59Z"
+      }
+    ],
+    [
+      "year",
+      {
+        "login": "FakeUser",
+        "from": "2026-01-01T00:00:00Z",
+        "to": "2026-12-31T23:59:59Z"
+      }
+    ],
+    [
+      "window",
+      {
+        "login": "FakeUser",
+        "from": "2025-12-13T00:00:00Z",
+        "to": "2026-12-13T23:59:59Z"
+      }
+    ]
+  ]
+}

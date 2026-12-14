@@ -1,0 +1,6 @@
+{
+ "code": 1,
+ "stdout": "",
+ "stderr": "cache is not a valid v2 model:\n  taken must be YYYY-MM-DD, got 'not-a-date'\n  Data_science_dev: hours[2]/weekdays[7] wrong length\n  Data_science_dev: sum(hours)=3 sum(weekdays)=24 commit_days=24\n  commits != Σ repos[].commits\n  hours != Σ repos[].hours\n  $.taken: 'not-a-date' does not match /^\\d{4}-\\d{2}-\\d{2}$/\n  $.provenance.instruments.graphql: 'bogus' not in ['live', 'partial', 'cache', 'none']\n  $.repos[0].hours: 2 items < minItems 24\n",
+ "file": null
+}

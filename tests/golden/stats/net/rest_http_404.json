@@ -1,0 +1,17 @@
+{
+  "result": null,
+  "request": {
+    "url": "https://api.github.com/repos/FakeUser/nope",
+    "headers": [
+      [
+        "user-agent",
+        "profile-stats (+https://github.com/BenjaminSRussell/BenjaminSRussell)"
+      ],
+      [
+        "accept",
+        "application/vnd.github+json"
+      ]
+    ],
+    "timeout": 20
+  }
+}

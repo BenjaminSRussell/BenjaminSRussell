@@ -1,0 +1,74 @@
+{
+ "ok": [
+  {
+   "time": "0900",
+   "t": 0,
+   "kind": "crawl",
+   "text": "rustmapper crawl --start-url http://127.0.0.1:9000",
+   "log": 0,
+   "speed": null,
+   "wind": null,
+   "in_flight": null
+  },
+  {
+   "time": "0905",
+   "t": 300,
+   "kind": "health",
+   "text": "fetched 2,280 · 1,024 permits",
+   "log": 2280,
+   "speed": 8.0,
+   "wind": null,
+   "in_flight": null
+  },
+  {
+   "time": "0910",
+   "t": 600,
+   "kind": "out",
+   "text": "at 4,680 of 100,000 · 8.0 req/s · 3h 28m",
+   "log": 4680,
+   "speed": 8.0,
+   "wind": null,
+   "in_flight": null
+  },
+  {
+   "time": "0915",
+   "t": 900,
+   "kind": "remark",
+   "text": "seven and {missing} and 1,234,567",
+   "log": 7080,
+   "speed": 8.0,
+   "wind": null,
+   "in_flight": null
+  },
+  {
+   "time": "1228",
+   "t": 12515,
+   "kind": "out",
+   "text": "done · 100,000 urls",
+   "log": 100000,
+   "speed": 0.0,
+   "wind": null,
+   "in_flight": null
+  },
+  {
+   "time": "1228",
+   "t": 12516,
+   "kind": "beat",
+   "text": "x",
+   "log": 100000,
+   "speed": null,
+   "wind": null,
+   "in_flight": null
+  },
+  {
+   "time": "late",
+   "t": null,
+   "kind": "watch",
+   "text": "no clock 4",
+   "log": null,
+   "speed": null,
+   "wind": null,
+   "in_flight": null
+  }
+ ]
+}

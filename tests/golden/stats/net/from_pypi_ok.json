@@ -1,0 +1,36 @@
+{
+  "result": [
+    {
+      "repo": "flag",
+      "tag": "v0.0.1",
+      "date": "2025-12-31",
+      "title": "fakepkg 0.0.1 on PyPI",
+      "url": "https://pypi.org/project/fakepkg/0.0.1/",
+      "source": "pypi"
+    },
+    {
+      "repo": "flag",
+      "tag": "v0.1.5",
+      "date": "2026-03-01",
+      "title": "fakepkg 0.1.5 on PyPI",
+      "url": "https://pypi.org/project/fakepkg/0.1.5/",
+      "source": "pypi"
+    },
+    {
+      "repo": "flag",
+      "tag": "v0.1.0",
+      "date": "2026-03-01",
+      "title": "fakepkg 0.1.0 on PyPI",
+      "url": "https://pypi.org/project/fakepkg/0.1.0/",
+      "source": "pypi"
+    },
+    {
+      "repo": "flag",
+      "tag": "v0.2.0",
+      "date": "2026-06-01",
+      "title": "fakepkg 0.2.0 on PyPI",
+      "url": "https://pypi.org/project/fakepkg/0.2.0/",
+      "source": "pypi"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+ "hour": 10,
+ "year": 2026,
+ "prior_hour": 15,
+ "annual_change": null,
+ "basis_days": [
+  42,
+  45
+ ],
+ "min_basis_days": 60
+}

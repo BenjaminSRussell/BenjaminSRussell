@@ -1,0 +1,1 @@
+{"kind": "trial", "input": {"commits": [[["exports/run-2026-11-01.json", "{\"date\": \"2026-12-01\", \"host\": \"fake-host\", \"rows\": {\"ok\": 120, \"5xx\": 3, \"nested\": {\"a\": [1, 2]}}, \"delta_versions\": {\"a\": 1, \"b\": \"x\"}, \"wall_s\": 12.5, \"fivexx_rate\": 0.025, \"extra\": true}"], ["exports/run-2026-12-01.json", "{oops"]]]}}

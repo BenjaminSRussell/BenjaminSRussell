@@ -1,0 +1,1 @@
+{"kind": "tide", "input": {"weeks": [{"start": "2026-12-07", "n": 5, "days": 1, "sweep": 0, "repos": {"tA": 3, "tB": 2}}], "repos": [{"name": "tA", "days": [{"d": "2026-12-07", "h": 1, "n": 1}]}, {"name": "tB", "days": []}]}}

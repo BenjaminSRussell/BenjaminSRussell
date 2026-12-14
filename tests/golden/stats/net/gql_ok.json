@@ -1,0 +1,32 @@
+{
+  "result": {
+    "user": {
+      "contributionsCollection": {
+        "totalCommitContributions": 5
+      }
+    }
+  },
+  "request": {
+    "url": "https://api.github.com/graphql",
+    "headers": [
+      [
+        "user-agent",
+        "profile-stats (+https://github.com/BenjaminSRussell/BenjaminSRussell)"
+      ],
+      [
+        "accept",
+        "application/vnd.github+json"
+      ],
+      [
+        "authorization",
+        "bearer t0ken"
+      ],
+      [
+        "content-type",
+        "application/json"
+      ]
+    ],
+    "body": "{\"query\": \"\\nquery($login: String!, $from: DateTime!, $to: DateTime!) {\\n  user(login: $login) {\\n    contributionsCollection(from: $from, to: $to) { totalCommitContributions }\\n  }\\n}\", \"variables\": {\"login\": \"FakeUser\", \"from\": \"2026-01-01T00:00:00Z\", \"to\": \"2026-12-31T23:59:59Z\", \"note\": \"caf\\u00e9 \\u2713\"}}",
+    "timeout": 30
+  }
+}

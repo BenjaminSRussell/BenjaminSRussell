@@ -1,0 +1,24 @@
+{
+ "ok": [
+  {
+   "time": "",
+   "t": null,
+   "kind": "out",
+   "text": "{log}",
+   "log": null,
+   "speed": null,
+   "wind": null,
+   "in_flight": null
+  },
+  {
+   "time": "",
+   "t": null,
+   "kind": "out",
+   "text": "t",
+   "log": null,
+   "speed": null,
+   "wind": null,
+   "in_flight": null
+  }
+ ]
+}

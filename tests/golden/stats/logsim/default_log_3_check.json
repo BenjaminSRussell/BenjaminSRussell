@@ -1,0 +1,6 @@
+{
+ "ok": [
+  "machine.cores must be a positive integer or null",
+  "profile.shards 8 != machine.cores 0 (decision 14)"
+ ]
+}

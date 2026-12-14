@@ -1,0 +1,10 @@
+{
+ "result": {
+  "schema": 2,
+  "measured": true,
+  "date": "2026-01-01",
+  "note": "café"
+ },
+ "exit": null,
+ "file": "{\"schema\": 2, \"measured\": true, \"date\": \"2026-01-01\", \"note\": \"café\"}\n"
+}

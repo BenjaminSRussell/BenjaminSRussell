@@ -1,0 +1,26 @@
+[
+ {
+  "name": "Another",
+  "reason": "no history"
+ },
+ {
+  "name": "Data_science_dev",
+  "reason": "clone failed"
+ },
+ {
+  "name": "Scrapy",
+  "reason": "no history"
+ },
+ {
+  "name": "failed-only",
+  "reason": "clone failed"
+ },
+ {
+  "name": "game_engine",
+  "reason": "no history"
+ },
+ {
+  "name": "ghost-repo",
+  "reason": "no history"
+ }
+]

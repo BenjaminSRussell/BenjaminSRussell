@@ -1,0 +1,42 @@
+{
+  "result": [
+    {
+      "repo": "flag",
+      "tag": "v0.3.0",
+      "date": "2026-07-01",
+      "title": "Third",
+      "url": "https://example.invalid/v3",
+      "source": "release"
+    },
+    {
+      "repo": "flag",
+      "tag": "v0.2.0",
+      "date": "2026-06-01",
+      "title": "v0.2.0",
+      "url": "",
+      "source": "release"
+    },
+    {
+      "repo": "flag",
+      "tag": "",
+      "date": null,
+      "title": "untagged",
+      "url": "",
+      "source": "release"
+    },
+    {
+      "repo": "flag",
+      "tag": "v0.1.0",
+      "date": "2026-03-01",
+      "title": "v0.1.0",
+      "url": "",
+      "source": "release"
+    }
+  ],
+  "calls": [
+    [
+      "repos/FakeUser/flag/releases?per_page=100",
+      "t0ken"
+    ]
+  ]
+}

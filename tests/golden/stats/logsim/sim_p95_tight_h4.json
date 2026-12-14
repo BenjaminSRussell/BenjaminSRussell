@@ -1,0 +1,104 @@
+{
+ "ok": [
+  {
+   "time": "1402",
+   "t": -60,
+   "kind": "cmd",
+   "text": "pip install rustmapper",
+   "log": null,
+   "speed": null,
+   "wind": null,
+   "in_flight": null
+  },
+  {
+   "time": "1402",
+   "t": -60,
+   "kind": "out",
+   "text": "Successfully installed rustmapper-0.1.3",
+   "log": null,
+   "speed": null,
+   "wind": null,
+   "in_flight": null
+  },
+  {
+   "time": "1403",
+   "t": 0,
+   "kind": "crawl",
+   "text": "rustmapper crawl --start-url http://127.0.0.1:8080 --workers 512",
+   "log": 0,
+   "speed": null,
+   "wind": null,
+   "in_flight": null
+  },
+  {
+   "time": "1403",
+   "t": 0,
+   "kind": "out",
+   "text": "seeded · sitemap · 4 host · robots.txt read · delay 0.5 s · frontier {shards} shards · wal on",
+   "log": 0,
+   "speed": 1.3333333333333333,
+   "wind": null,
+   "in_flight": 2
+  },
+  {
+   "time": "1405",
+   "t": 120,
+   "kind": "health",
+   "text": "fetched 160 · p95 1500 ms · 2 of 2 permits",
+   "log": 160,
+   "speed": 1.3333333333333333,
+   "wind": null,
+   "in_flight": 2
+  },
+  {
+   "time": "1430",
+   "t": 1620,
+   "kind": "remark",
+   "text": "remarks · nothing to report",
+   "log": 2160,
+   "speed": 1.3333333333333333,
+   "wind": null,
+   "in_flight": 2
+  },
+  {
+   "time": "1431",
+   "t": 1680,
+   "kind": "beat",
+   "text": "Nothing on fire.",
+   "log": 2240,
+   "speed": 1.3333333333333333,
+   "wind": null,
+   "in_flight": 2
+  },
+  {
+   "time": "1505",
+   "t": 3750,
+   "kind": "out",
+   "text": "crawl complete · plateau · 5,000 urls",
+   "log": 5000,
+   "speed": 0.0,
+   "wind": null,
+   "in_flight": null
+  },
+  {
+   "time": "1507",
+   "t": 3870,
+   "kind": "cmd",
+   "text": "rustmapper export-sitemap --data-dir ./data --output sitemap.xml",
+   "log": 5000,
+   "speed": null,
+   "wind": null,
+   "in_flight": null
+  },
+  {
+   "time": "1507",
+   "t": 3870,
+   "kind": "out",
+   "text": "wrote sitemap.xml · 5,000 urls",
+   "log": 5000,
+   "speed": null,
+   "wind": null,
+   "in_flight": null
+  }
+ ]
+}

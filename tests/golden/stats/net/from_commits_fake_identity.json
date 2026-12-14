@@ -1,0 +1,36 @@
+{
+  "result": [
+    {
+      "repo": "FakeUser",
+      "tag": "ddddddd",
+      "date": "2026-02-01",
+      "title": "noreplyé",
+      "url": "https://github.com/FakeUser/FakeUser/commit/dddddddddddddddddddddddddddddddddddddddd",
+      "source": "commit"
+    },
+    {
+      "repo": "FakeUser",
+      "tag": "aaaaaaa",
+      "date": "2026-03-02",
+      "title": "later string, earlier instant? no: later",
+      "url": "https://github.com/FakeUser/FakeUser/commit/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "source": "commit"
+    },
+    {
+      "repo": "FakeUser",
+      "tag": "fffffff",
+      "date": "2026-03-02",
+      "title": "same instant as the first",
+      "url": "https://github.com/FakeUser/FakeUser/commit/ffffffffffffffffffffffffffffffffffffffff",
+      "source": "commit"
+    },
+    {
+      "repo": "FakeUser",
+      "tag": "bbbbbbb",
+      "date": "2026-03-01",
+      "title": "by address, evening local",
+      "url": "https://github.com/FakeUser/FakeUser/commit/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "source": "commit"
+    }
+  ]
+}

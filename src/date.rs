@@ -4,7 +4,7 @@ pub const MONTHS_MIXED: [&str; 12] = [
     "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
 ];
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct Date {
     pub y: i32,
     pub m: u32,
@@ -99,6 +99,11 @@ impl Date {
     }
 
     /// `strftime("%b %Y")`.
+    /// `date.isoformat()`.
+    pub fn iso(&self) -> String {
+        format!("{:04}-{:02}-{:02}", self.y, self.m, self.d)
+    }
+
     pub fn b_y(&self) -> String {
         format!("{} {}", MONTHS_MIXED[(self.m - 1) as usize], self.y)
     }

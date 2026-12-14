@@ -1,0 +1,28 @@
+{
+ "ok": {
+  "claims": {
+   "workers": {
+    "value": "256–1024",
+    "unit": "permits",
+    "source": "Rust-sitemap:src/orchestration/governor.rs",
+    "sha": "00a877d1fcd0c5ee91da8fb0b81f8150ae46d5c9",
+    "measured": false
+   },
+   "shards": {
+    "value": "num_cpus",
+    "unit": "shards",
+    "source": "Rust-sitemap:src/lib.rs (num_cpus::get())",
+    "sha": "00a877d1fcd0c5ee91da8fb0b81f8150ae46d5c9",
+    "measured": true
+   },
+   "scrape_interval": {
+    "value": "30",
+    "unit": "s",
+    "source": "Scrapy:Scraping_project/monitoring/prometheus.yml (job scrapy_app, scrape_interval, lines 27-28)",
+    "sha": "74fd4f71b341a2b02f036bf8c8b75b3c4b2818e0",
+    "measured": true
+   }
+  },
+  "stdout": ""
+ }
+}

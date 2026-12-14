@@ -1,0 +1,3844 @@
+[
+  {
+    "kind": "fetch",
+    "token": "t0ken",
+    "login": "FakeUser",
+    "now": "2026-12-13T08:09:10Z",
+    "user": {
+      "user": {
+        "createdAt": "2024-02-29T23:59:59Z",
+        "followers": {
+          "totalCount": 42
+        },
+        "repositories": {
+          "totalCount": 4,
+          "nodes": [
+            {
+              "name": "alpha",
+              "stargazerCount": 7,
+              "isArchived": false,
+              "pushedAt": "2026-11-30T10:11:12Z",
+              "createdAt": "2023-04-05T06:07:08Z",
+              "defaultBranchRef": {
+                "name": "main"
+              },
+              "primaryLanguage": {
+                "name": "Rust"
+              },
+              "languages": {
+                "edges": [
+                  {
+                    "size": 90000,
+                    "node": {
+                      "name": "Rust"
+                    }
+                  },
+                  {
+                    "size": 30000,
+                    "node": {
+                      "name": "Python"
+                    }
+                  },
+                  {
+                    "size": 1234,
+                    "node": {
+                      "name": "Shell"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "name": "beta",
+              "stargazerCount": 0,
+              "isArchived": false,
+              "pushedAt": null,
+              "defaultBranchRef": null,
+              "primaryLanguage": null,
+              "languages": {
+                "edges": []
+              }
+            },
+            {
+              "name": "gamma",
+              "stargazerCount": 3,
+              "isArchived": true,
+              "pushedAt": "2026-11-30T10:11:12Z",
+              "createdAt": null,
+              "defaultBranchRef": {
+                "name": "trunk"
+              },
+              "primaryLanguage": {
+                "name": "Rust"
+              },
+              "languages": {
+                "edges": [
+                  {
+                    "size": 5000,
+                    "node": {
+                      "name": "Python"
+                    }
+                  },
+                  {
+                    "size": 777,
+                    "node": {
+                      "name": "TypeScript"
+                    }
+                  },
+                  {
+                    "size": 4321,
+                    "node": {
+                      "name": "HTML"
+                    }
+                  },
+                  {
+                    "size": 99,
+                    "node": {
+                      "name": "CSS"
+                    }
+                  },
+                  {
+                    "size": 3,
+                    "node": {
+                      "name": "Go"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "name": "delta",
+              "stargazerCount": 1,
+              "isArchived": false,
+              "pushedAt": "2026-11-30T10:11:12Z",
+              "createdAt": "2023-04-05T06:07:08Z",
+              "defaultBranchRef": {
+                "name": null
+              },
+              "primaryLanguage": {
+                "name": null
+              },
+              "languages": {
+                "edges": [
+                  {
+                    "size": 1,
+                    "node": {
+                      "name": "Rust"
+                    }
+                  },
+                  {
+                    "size": 10,
+                    "node": {
+                      "name": "Nix"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "years": {
+      "2024": 10,
+      "2025": 200,
+      "2026": 300
+    },
+    "window_resp": {
+      "user": {
+        "contributionsCollection": {
+          "totalCommitContributions": 321,
+          "totalIssueContributions": 4,
+          "totalPullRequestContributions": 12,
+          "totalPullRequestReviewContributions": 2,
+          "restrictedContributionsCount": 55,
+          "contributionCalendar": {
+            "totalContributions": 399,
+            "weeks": [
+              {
+                "contributionDays": [
+                  {
+                    "contributionCount": 1,
+                    "date": "2025-12-07"
+                  },
+                  {
+                    "contributionCount": 4,
+                    "date": "2025-12-08"
+                  }
+                ]
+              },
+              {
+                "contributionDays": []
+              },
+              {
+                "contributionDays": [
+                  {
+                    "contributionCount": 0,
+                    "date": "2025-12-14"
+                  }
+                ]
+              }
+            ]
+          },
+          "commitContributionsByRepository": [
+            {
+              "repository": {
+                "name": "alpha",
+                "owner": {
+                  "login": "FakeUser"
+                },
+                "isPrivate": false
+              },
+              "contributions": {
+                "totalCount": 100
+              }
+            },
+            {
+              "repository": {
+                "name": "secret",
+                "owner": {
+                  "login": "FakeUser"
+                },
+                "isPrivate": true
+              },
+              "contributions": {
+                "totalCount": 9
+              }
+            },
+            {
+              "repository": {
+                "name": "theirs",
+                "owner": {
+                  "login": "SomeoneElse"
+                },
+                "isPrivate": false
+              },
+              "contributions": {
+                "totalCount": 5
+              }
+            },
+            {
+              "repository": {
+                "name": "orphan",
+                "owner": null
+              },
+              "contributions": {
+                "totalCount": 2
+              }
+            },
+            {
+              "repository": {
+                "name": "beta",
+                "owner": {
+                  "login": "FakeUser"
+                }
+              },
+              "contributions": {
+                "totalCount": "3"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "name": "fetch_window",
+    "window": [
+      "2025-12-15",
+      "2026-12-13"
+    ]
+  },
+  {
+    "kind": "fetch",
+    "token": "t0ken",
+    "login": "FakeUser",
+    "now": "2026-01-02T23:30:00Z",
+    "user": {
+      "user": {
+        "createdAt": "2024-02-29T23:59:59Z",
+        "followers": {
+          "totalCount": 42
+        },
+        "repositories": {
+          "totalCount": 4,
+          "nodes": [
+            {
+              "name": "alpha",
+              "stargazerCount": 7,
+              "isArchived": false,
+              "pushedAt": "2026-11-30T10:11:12Z",
+              "createdAt": "2023-04-05T06:07:08Z",
+              "defaultBranchRef": {
+                "name": "main"
+              },
+              "primaryLanguage": {
+                "name": "Rust"
+              },
+              "languages": {
+                "edges": [
+                  {
+                    "size": 90000,
+                    "node": {
+                      "name": "Rust"
+                    }
+                  },
+                  {
+                    "size": 30000,
+                    "node": {
+                      "name": "Python"
+                    }
+                  },
+                  {
+                    "size": 1234,
+                    "node": {
+                      "name": "Shell"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "name": "beta",
+              "stargazerCount": 0,
+              "isArchived": false,
+              "pushedAt": null,
+              "defaultBranchRef": null,
+              "primaryLanguage": null,
+              "languages": {
+                "edges": []
+              }
+            },
+            {
+              "name": "gamma",
+              "stargazerCount": 3,
+              "isArchived": true,
+              "pushedAt": "2026-11-30T10:11:12Z",
+              "createdAt": null,
+              "defaultBranchRef": {
+                "name": "trunk"
+              },
+              "primaryLanguage": {
+                "name": "Rust"
+              },
+              "languages": {
+                "edges": [
+                  {
+                    "size": 5000,
+                    "node": {
+                      "name": "Python"
+                    }
+                  },
+                  {
+                    "size": 777,
+                    "node": {
+                      "name": "TypeScript"
+                    }
+                  },
+                  {
+                    "size": 4321,
+                    "node": {
+                      "name": "HTML"
+                    }
+                  },
+                  {
+                    "size": 99,
+                    "node": {
+                      "name": "CSS"
+                    }
+                  },
+                  {
+                    "size": 3,
+                    "node": {
+                      "name": "Go"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "name": "delta",
+              "stargazerCount": 1,
+              "isArchived": false,
+              "pushedAt": "2026-11-30T10:11:12Z",
+              "createdAt": "2023-04-05T06:07:08Z",
+              "defaultBranchRef": {
+                "name": null
+              },
+              "primaryLanguage": {
+                "name": null
+              },
+              "languages": {
+                "edges": [
+                  {
+                    "size": 1,
+                    "node": {
+                      "name": "Rust"
+                    }
+                  },
+                  {
+                    "size": 10,
+                    "node": {
+                      "name": "Nix"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "years": {
+      "2024": 1,
+      "2025": 2,
+      "2026": 3
+    },
+    "window_resp": {
+      "user": {
+        "contributionsCollection": {
+          "totalCommitContributions": 321,
+          "totalIssueContributions": 4,
+          "totalPullRequestContributions": 12,
+          "totalPullRequestReviewContributions": 2,
+          "restrictedContributionsCount": 55,
+          "contributionCalendar": {
+            "totalContributions": 399,
+            "weeks": [
+              {
+                "contributionDays": [
+                  {
+                    "contributionCount": 1,
+                    "date": "2025-12-07"
+                  },
+                  {
+                    "contributionCount": 4,
+                    "date": "2025-12-08"
+                  }
+                ]
+              }
+            ]
+          },
+          "commitContributionsByRepository": null
+        }
+      }
+    },
+    "name": "fetch_default_window",
+    "window": null
+  },
+  {
+    "kind": "fetch",
+    "token": "t0ken",
+    "login": "FakeUser",
+    "now": "2026-12-13T08:09:10Z",
+    "user": {
+      "user": {
+        "createdAt": "2024-02-29T23:59:59Z",
+        "followers": {
+          "totalCount": 42
+        },
+        "repositories": {
+          "totalCount": 4,
+          "nodes": [
+            {
+              "name": "alpha",
+              "stargazerCount": 7,
+              "isArchived": false,
+              "pushedAt": "2026-11-30T10:11:12Z",
+              "createdAt": "2023-04-05T06:07:08Z",
+              "defaultBranchRef": {
+                "name": "main"
+              },
+              "primaryLanguage": {
+                "name": "Rust"
+              },
+              "languages": {
+                "edges": [
+                  {
+                    "size": 90000,
+                    "node": {
+                      "name": "Rust"
+                    }
+                  },
+                  {
+                    "size": 30000,
+                    "node": {
+                      "name": "Python"
+                    }
+                  },
+                  {
+                    "size": 1234,
+                    "node": {
+                      "name": "Shell"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "name": "beta",
+              "stargazerCount": 0,
+              "isArchived": false,
+              "pushedAt": null,
+              "defaultBranchRef": null,
+              "primaryLanguage": null,
+              "languages": {
+                "edges": []
+              }
+            },
+            {
+              "name": "gamma",
+              "stargazerCount": 3,
+              "isArchived": true,
+              "pushedAt": "2026-11-30T10:11:12Z",
+              "createdAt": null,
+              "defaultBranchRef": {
+                "name": "trunk"
+              },
+              "primaryLanguage": {
+                "name": "Rust"
+              },
+              "languages": {
+                "edges": [
+                  {
+                    "size": 5000,
+                    "node": {
+                      "name": "Python"
+                    }
+                  },
+                  {
+                    "size": 777,
+                    "node": {
+                      "name": "TypeScript"
+                    }
+                  },
+                  {
+                    "size": 4321,
+                    "node": {
+                      "name": "HTML"
+                    }
+                  },
+                  {
+                    "size": 99,
+                    "node": {
+                      "name": "CSS"
+                    }
+                  },
+                  {
+                    "size": 3,
+                    "node": {
+                      "name": "Go"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "name": "delta",
+              "stargazerCount": 1,
+              "isArchived": false,
+              "pushedAt": "2026-11-30T10:11:12Z",
+              "createdAt": "2023-04-05T06:07:08Z",
+              "defaultBranchRef": {
+                "name": null
+              },
+              "primaryLanguage": {
+                "name": null
+              },
+              "languages": {
+                "edges": [
+                  {
+                    "size": 1,
+                    "node": {
+                      "name": "Rust"
+                    }
+                  },
+                  {
+                    "size": 10,
+                    "node": {
+                      "name": "Nix"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "years": {
+      "2024": 1
+    },
+    "window_resp": {
+      "user": {
+        "contributionsCollection": {
+          "totalCommitContributions": 321,
+          "totalIssueContributions": 4,
+          "totalPullRequestContributions": 12,
+          "totalPullRequestReviewContributions": 2,
+          "restrictedContributionsCount": 55,
+          "contributionCalendar": {
+            "totalContributions": 399,
+            "weeks": [
+              {
+                "contributionDays": [
+                  {
+                    "contributionCount": 1,
+                    "date": "2025-12-07"
+                  },
+                  {
+                    "contributionCount": 4,
+                    "date": "2025-12-08"
+                  }
+                ]
+              },
+              {
+                "contributionDays": []
+              },
+              {
+                "contributionDays": [
+                  {
+                    "contributionCount": 0,
+                    "date": "2025-12-14"
+                  }
+                ]
+              }
+            ]
+          },
+          "commitContributionsByRepository": [
+            {
+              "repository": {
+                "name": "alpha",
+                "owner": {
+                  "login": "FakeUser"
+                },
+                "isPrivate": false
+              },
+              "contributions": {
+                "totalCount": 100
+              }
+            },
+            {
+              "repository": {
+                "name": "secret",
+                "owner": {
+                  "login": "FakeUser"
+                },
+                "isPrivate": true
+              },
+              "contributions": {
+                "totalCount": 9
+              }
+            },
+            {
+              "repository": {
+                "name": "theirs",
+                "owner": {
+                  "login": "SomeoneElse"
+                },
+                "isPrivate": false
+              },
+              "contributions": {
+                "totalCount": 5
+              }
+            },
+            {
+              "repository": {
+                "name": "orphan",
+                "owner": null
+              },
+              "contributions": {
+                "totalCount": 2
+              }
+            },
+            {
+              "repository": {
+                "name": "beta",
+                "owner": {
+                  "login": "FakeUser"
+                }
+              },
+              "contributions": {
+                "totalCount": "3"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "name": "fetch_year_fails",
+    "window": null
+  },
+  {
+    "kind": "fetch",
+    "token": "t0ken",
+    "login": "FakeUser",
+    "now": "2026-12-13T08:09:10Z",
+    "user": {
+      "user": {
+        "createdAt": "2024-02-29T23:59:59Z",
+        "repositories": {
+          "totalCount": 4,
+          "nodes": [
+            {
+              "name": "alpha",
+              "stargazerCount": 7,
+              "isArchived": false,
+              "pushedAt": "2026-11-30T10:11:12Z",
+              "createdAt": "2023-04-05T06:07:08Z",
+              "defaultBranchRef": {
+                "name": "main"
+              },
+              "primaryLanguage": {
+                "name": "Rust"
+              },
+              "languages": {
+                "edges": [
+                  {
+                    "size": 90000,
+                    "node": {
+                      "name": "Rust"
+                    }
+                  },
+                  {
+                    "size": 30000,
+                    "node": {
+                      "name": "Python"
+                    }
+                  },
+                  {
+                    "size": 1234,
+                    "node": {
+                      "name": "Shell"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "name": "beta",
+              "stargazerCount": 0,
+              "isArchived": false,
+              "pushedAt": null,
+              "defaultBranchRef": null,
+              "primaryLanguage": null,
+              "languages": {
+                "edges": []
+              }
+            },
+            {
+              "name": "gamma",
+              "stargazerCount": 3,
+              "isArchived": true,
+              "pushedAt": "2026-11-30T10:11:12Z",
+              "createdAt": null,
+              "defaultBranchRef": {
+                "name": "trunk"
+              },
+              "primaryLanguage": {
+                "name": "Rust"
+              },
+              "languages": {
+                "edges": [
+                  {
+                    "size": 5000,
+                    "node": {
+                      "name": "Python"
+                    }
+                  },
+                  {
+                    "size": 777,
+                    "node": {
+                      "name": "TypeScript"
+                    }
+                  },
+                  {
+                    "size": 4321,
+                    "node": {
+                      "name": "HTML"
+                    }
+                  },
+                  {
+                    "size": 99,
+                    "node": {
+                      "name": "CSS"
+                    }
+                  },
+                  {
+                    "size": 3,
+                    "node": {
+                      "name": "Go"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "name": "delta",
+              "stargazerCount": 1,
+              "isArchived": false,
+              "pushedAt": "2026-11-30T10:11:12Z",
+              "createdAt": "2023-04-05T06:07:08Z",
+              "defaultBranchRef": {
+                "name": null
+              },
+              "primaryLanguage": {
+                "name": null
+              },
+              "languages": {
+                "edges": [
+                  {
+                    "size": 1,
+                    "node": {
+                      "name": "Rust"
+                    }
+                  },
+                  {
+                    "size": 10,
+                    "node": {
+                      "name": "Nix"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "years": {
+      "2024": 10,
+      "2025": 200,
+      "2026": 300
+    },
+    "window_resp": {
+      "user": {
+        "contributionsCollection": {
+          "totalCommitContributions": 321,
+          "totalIssueContributions": 4,
+          "totalPullRequestContributions": 12,
+          "totalPullRequestReviewContributions": 2,
+          "restrictedContributionsCount": 55,
+          "contributionCalendar": {
+            "totalContributions": 399,
+            "weeks": [
+              {
+                "contributionDays": [
+                  {
+                    "contributionCount": 1,
+                    "date": "2025-12-07"
+                  },
+                  {
+                    "contributionCount": 4,
+                    "date": "2025-12-08"
+                  }
+                ]
+              },
+              {
+                "contributionDays": []
+              },
+              {
+                "contributionDays": [
+                  {
+                    "contributionCount": 0,
+                    "date": "2025-12-14"
+                  }
+                ]
+              }
+            ]
+          },
+          "commitContributionsByRepository": [
+            {
+              "repository": {
+                "name": "alpha",
+                "owner": {
+                  "login": "FakeUser"
+                },
+                "isPrivate": false
+              },
+              "contributions": {
+                "totalCount": 100
+              }
+            },
+            {
+              "repository": {
+                "name": "secret",
+                "owner": {
+                  "login": "FakeUser"
+                },
+                "isPrivate": true
+              },
+              "contributions": {
+                "totalCount": 9
+              }
+            },
+            {
+              "repository": {
+                "name": "theirs",
+                "owner": {
+                  "login": "SomeoneElse"
+                },
+                "isPrivate": false
+              },
+              "contributions": {
+                "totalCount": 5
+              }
+            },
+            {
+              "repository": {
+                "name": "orphan",
+                "owner": null
+              },
+              "contributions": {
+                "totalCount": 2
+              }
+            },
+            {
+              "repository": {
+                "name": "beta",
+                "owner": {
+                  "login": "FakeUser"
+                }
+              },
+              "contributions": {
+                "totalCount": "3"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "name": "fetch_missing_followers",
+    "window": null
+  },
+  {
+    "kind": "fetch",
+    "token": "t0ken",
+    "login": "FakeUser",
+    "now": "2026-12-13T08:09:10Z",
+    "user": {
+      "user": {
+        "createdAt": "2024-02-29T23:59:59Z",
+        "followers": {
+          "totalCount": 42
+        },
+        "repositories": {
+          "totalCount": 4,
+          "nodes": [
+            {
+              "name": "alpha",
+              "stargazerCount": 7,
+              "isArchived": false,
+              "pushedAt": "2026-11-30T10:11:12Z",
+              "createdAt": "2023-04-05T06:07:08Z",
+              "defaultBranchRef": {
+                "name": "main"
+              },
+              "primaryLanguage": {
+                "name": "Rust"
+              },
+              "languages": {
+                "edges": []
+              }
+            },
+            {
+              "name": "beta",
+              "stargazerCount": 0,
+              "isArchived": false,
+              "pushedAt": null,
+              "defaultBranchRef": null,
+              "primaryLanguage": null,
+              "languages": {
+                "edges": []
+              }
+            },
+            {
+              "name": "gamma",
+              "stargazerCount": 3,
+              "isArchived": true,
+              "pushedAt": "2026-11-30T10:11:12Z",
+              "createdAt": null,
+              "defaultBranchRef": {
+                "name": "trunk"
+              },
+              "primaryLanguage": {
+                "name": "Rust"
+              },
+              "languages": {
+                "edges": []
+              }
+            },
+            {
+              "name": "delta",
+              "stargazerCount": 1,
+              "isArchived": false,
+              "pushedAt": "2026-11-30T10:11:12Z",
+              "createdAt": "2023-04-05T06:07:08Z",
+              "defaultBranchRef": {
+                "name": null
+              },
+              "primaryLanguage": {
+                "name": null
+              },
+              "languages": {
+                "edges": []
+              }
+            }
+          ]
+        }
+      }
+    },
+    "years": {
+      "2024": 10,
+      "2025": 200,
+      "2026": 300
+    },
+    "window_resp": {
+      "user": {
+        "contributionsCollection": {
+          "totalCommitContributions": 321,
+          "totalIssueContributions": 4,
+          "totalPullRequestContributions": 12,
+          "totalPullRequestReviewContributions": 2,
+          "restrictedContributionsCount": 55,
+          "contributionCalendar": {
+            "totalContributions": 399,
+            "weeks": [
+              {
+                "contributionDays": [
+                  {
+                    "contributionCount": 1,
+                    "date": "2025-12-07"
+                  },
+                  {
+                    "contributionCount": 4,
+                    "date": "2025-12-08"
+                  }
+                ]
+              },
+              {
+                "contributionDays": []
+              },
+              {
+                "contributionDays": [
+                  {
+                    "contributionCount": 0,
+                    "date": "2025-12-14"
+                  }
+                ]
+              }
+            ]
+          },
+          "commitContributionsByRepository": [
+            {
+              "repository": {
+                "name": "alpha",
+                "owner": {
+                  "login": "FakeUser"
+                },
+                "isPrivate": false
+              },
+              "contributions": {
+                "totalCount": 100
+              }
+            },
+            {
+              "repository": {
+                "name": "secret",
+                "owner": {
+                  "login": "FakeUser"
+                },
+                "isPrivate": true
+              },
+              "contributions": {
+                "totalCount": 9
+              }
+            },
+            {
+              "repository": {
+                "name": "theirs",
+                "owner": {
+                  "login": "SomeoneElse"
+                },
+                "isPrivate": false
+              },
+              "contributions": {
+                "totalCount": 5
+              }
+            },
+            {
+              "repository": {
+                "name": "orphan",
+                "owner": null
+              },
+              "contributions": {
+                "totalCount": 2
+              }
+            },
+            {
+              "repository": {
+                "name": "beta",
+                "owner": {
+                  "login": "FakeUser"
+                }
+              },
+              "contributions": {
+                "totalCount": "3"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "name": "fetch_no_languages",
+    "window": [
+      "2026-01-01",
+      "2026-06-30"
+    ]
+  },
+  {
+    "name": "gql_ok",
+    "kind": "gql_http",
+    "token": "t0ken",
+    "query": "QUERY_YEAR",
+    "variables": {
+      "login": "FakeUser",
+      "from": "2026-01-01T00:00:00Z",
+      "to": "2026-12-31T23:59:59Z",
+      "note": "café ✓"
+    },
+    "body": "{\"data\": {\"user\": {\"contributionsCollection\": {\"totalCommitContributions\": 5}}}}"
+  },
+  {
+    "name": "gql_errors",
+    "kind": "gql_http",
+    "token": "t0ken",
+    "query": "QUERY_USER",
+    "variables": {
+      "login": "FakeUser"
+    },
+    "body": "{\"data\": null, \"errors\": [{\"message\": \"bad\"}]}"
+  },
+  {
+    "name": "gql_http_error",
+    "kind": "gql_http",
+    "token": "t0ken",
+    "query": "QUERY_USER",
+    "variables": {
+      "login": "FakeUser"
+    },
+    "http_error": 502
+  },
+  {
+    "name": "gql_no_data",
+    "kind": "gql_http",
+    "token": "t0ken",
+    "query": "QUERY_WINDOW",
+    "variables": {
+      "login": "FakeUser"
+    },
+    "body": "{}"
+  },
+  {
+    "name": "rest_http_ok",
+    "kind": "rest_http",
+    "path": "/repos/FakeUser/alpha",
+    "token": null,
+    "body": "{\"name\": \"alpha\", \"n\": 1.5}"
+  },
+  {
+    "name": "rest_http_token",
+    "kind": "rest_http",
+    "path": "repos/FakeUser/alpha/languages",
+    "token": "t0ken",
+    "body": "{\"Rust\": 10}"
+  },
+  {
+    "name": "rest_http_404",
+    "kind": "rest_http",
+    "path": "repos/FakeUser/nope",
+    "token": null,
+    "http_error": 404
+  },
+  {
+    "name": "rest_http_down",
+    "kind": "rest_http",
+    "path": "repos/FakeUser/nope",
+    "token": null,
+    "url_error": true
+  },
+  {
+    "name": "rest_http_bad_json",
+    "kind": "rest_http",
+    "path": "repos/FakeUser/x",
+    "token": null,
+    "body": "<html>rate limited</html>"
+  },
+  {
+    "name": "languages_top3",
+    "kind": "languages_from_meta",
+    "top": 3,
+    "meta": {
+      "a": {
+        "languages": {
+          "Rust": 3,
+          "Python": 3,
+          "C": 1,
+          "Go": 1
+        }
+      },
+      "b": {
+        "languages": null
+      },
+      "c": {
+        "languages": {
+          "C": 2,
+          "Zig": 1
+        }
+      },
+      "d": {}
+    }
+  },
+  {
+    "name": "languages_empty",
+    "kind": "languages_from_meta",
+    "top": 5,
+    "meta": {
+      "a": {
+        "languages": {}
+      }
+    }
+  },
+  {
+    "name": "rest_repo_full",
+    "kind": "rest",
+    "fn": "repo",
+    "responses": {
+      "repos/FakeUser/alpha": {
+        "name": "alpha",
+        "stargazers_count": 7,
+        "archived": false,
+        "pushed_at": "2026-11-30T10:11:12Z",
+        "created_at": "2023-04-05T06:07:08Z",
+        "language": "Rust",
+        "fork": false,
+        "default_branch": "main"
+      },
+      "repos/FakeUser/alpha/languages": {
+        "Rust": 90000,
+        "Python": 30000
+      },
+      "repos/FakeUser/beta": {
+        "name": "beta",
+        "pushed_at": null,
+        "archived": 1,
+        "default_branch": "",
+        "fork": null
+      },
+      "repos/FakeUser/beta/languages": {
+        "message": "API rate limit exceeded"
+      },
+      "repos/FakeUser/gamma": {
+        "message": "Not Found"
+      },
+      "repos/FakeUser/delta": [
+        1,
+        2
+      ],
+      "repos/FakeUser/eps": {
+        "name": "eps",
+        "stargazers_count": null
+      },
+      "repos/FakeUser/eps/languages": {},
+      "repos/FakeUser/alpha/releases?per_page=100": [
+        {
+          "tag_name": "v1"
+        }
+      ],
+      "repos/FakeUser/beta/releases?per_page=100": {
+        "message": "Not Found"
+      },
+      "repos/FakeUser/alpha/actions/runs?branch=main&event=push&status=completed&per_page=5": {
+        "workflow_runs": [
+          {
+            "name": "CI",
+            "conclusion": "success",
+            "updated_at": "2026-12-12T01:02:03Z",
+            "html_url": "https://example.invalid/r/1"
+          },
+          {
+            "conclusion": "failure"
+          },
+          {
+            "conclusion": null
+          }
+        ]
+      },
+      "repos/FakeUser/beta/actions/runs?branch=trunk&event=push&status=completed&per_page=2": {
+        "workflow_runs": [
+          {
+            "name": "Build",
+            "created_at": "2026-10-01T00:00:00Z"
+          }
+        ]
+      },
+      "repos/FakeUser/gamma/actions/runs?branch=main&event=push&status=completed&per_page=5": {
+        "workflow_runs": []
+      }
+    },
+    "args": {
+      "owner": "FakeUser",
+      "token": null,
+      "repo": "alpha"
+    }
+  },
+  {
+    "name": "rest_repo_sparse",
+    "kind": "rest",
+    "fn": "repo",
+    "responses": {
+      "repos/FakeUser/alpha": {
+        "name": "alpha",
+        "stargazers_count": 7,
+        "archived": false,
+        "pushed_at": "2026-11-30T10:11:12Z",
+        "created_at": "2023-04-05T06:07:08Z",
+        "language": "Rust",
+        "fork": false,
+        "default_branch": "main"
+      },
+      "repos/FakeUser/alpha/languages": {
+        "Rust": 90000,
+        "Python": 30000
+      },
+      "repos/FakeUser/beta": {
+        "name": "beta",
+        "pushed_at": null,
+        "archived": 1,
+        "default_branch": "",
+        "fork": null
+      },
+      "repos/FakeUser/beta/languages": {
+        "message": "API rate limit exceeded"
+      },
+      "repos/FakeUser/gamma": {
+        "message": "Not Found"
+      },
+      "repos/FakeUser/delta": [
+        1,
+        2
+      ],
+      "repos/FakeUser/eps": {
+        "name": "eps",
+        "stargazers_count": null
+      },
+      "repos/FakeUser/eps/languages": {},
+      "repos/FakeUser/alpha/releases?per_page=100": [
+        {
+          "tag_name": "v1"
+        }
+      ],
+      "repos/FakeUser/beta/releases?per_page=100": {
+        "message": "Not Found"
+      },
+      "repos/FakeUser/alpha/actions/runs?branch=main&event=push&status=completed&per_page=5": {
+        "workflow_runs": [
+          {
+            "name": "CI",
+            "conclusion": "success",
+            "updated_at": "2026-12-12T01:02:03Z",
+            "html_url": "https://example.invalid/r/1"
+          },
+          {
+            "conclusion": "failure"
+          },
+          {
+            "conclusion": null
+          }
+        ]
+      },
+      "repos/FakeUser/beta/actions/runs?branch=trunk&event=push&status=completed&per_page=2": {
+        "workflow_runs": [
+          {
+            "name": "Build",
+            "created_at": "2026-10-01T00:00:00Z"
+          }
+        ]
+      },
+      "repos/FakeUser/gamma/actions/runs?branch=main&event=push&status=completed&per_page=5": {
+        "workflow_runs": []
+      }
+    },
+    "args": {
+      "owner": "FakeUser",
+      "token": null,
+      "repo": "beta"
+    }
+  },
+  {
+    "name": "rest_repo_not_found",
+    "kind": "rest",
+    "fn": "repo",
+    "responses": {
+      "repos/FakeUser/alpha": {
+        "name": "alpha",
+        "stargazers_count": 7,
+        "archived": false,
+        "pushed_at": "2026-11-30T10:11:12Z",
+        "created_at": "2023-04-05T06:07:08Z",
+        "language": "Rust",
+        "fork": false,
+        "default_branch": "main"
+      },
+      "repos/FakeUser/alpha/languages": {
+        "Rust": 90000,
+        "Python": 30000
+      },
+      "repos/FakeUser/beta": {
+        "name": "beta",
+        "pushed_at": null,
+        "archived": 1,
+        "default_branch": "",
+        "fork": null
+      },
+      "repos/FakeUser/beta/languages": {
+        "message": "API rate limit exceeded"
+      },
+      "repos/FakeUser/gamma": {
+        "message": "Not Found"
+      },
+      "repos/FakeUser/delta": [
+        1,
+        2
+      ],
+      "repos/FakeUser/eps": {
+        "name": "eps",
+        "stargazers_count": null
+      },
+      "repos/FakeUser/eps/languages": {},
+      "repos/FakeUser/alpha/releases?per_page=100": [
+        {
+          "tag_name": "v1"
+        }
+      ],
+      "repos/FakeUser/beta/releases?per_page=100": {
+        "message": "Not Found"
+      },
+      "repos/FakeUser/alpha/actions/runs?branch=main&event=push&status=completed&per_page=5": {
+        "workflow_runs": [
+          {
+            "name": "CI",
+            "conclusion": "success",
+            "updated_at": "2026-12-12T01:02:03Z",
+            "html_url": "https://example.invalid/r/1"
+          },
+          {
+            "conclusion": "failure"
+          },
+          {
+            "conclusion": null
+          }
+        ]
+      },
+      "repos/FakeUser/beta/actions/runs?branch=trunk&event=push&status=completed&per_page=2": {
+        "workflow_runs": [
+          {
+            "name": "Build",
+            "created_at": "2026-10-01T00:00:00Z"
+          }
+        ]
+      },
+      "repos/FakeUser/gamma/actions/runs?branch=main&event=push&status=completed&per_page=5": {
+        "workflow_runs": []
+      }
+    },
+    "args": {
+      "owner": "FakeUser",
+      "token": null,
+      "repo": "gamma"
+    }
+  },
+  {
+    "name": "rest_repo_list",
+    "kind": "rest",
+    "fn": "repo",
+    "responses": {
+      "repos/FakeUser/alpha": {
+        "name": "alpha",
+        "stargazers_count": 7,
+        "archived": false,
+        "pushed_at": "2026-11-30T10:11:12Z",
+        "created_at": "2023-04-05T06:07:08Z",
+        "language": "Rust",
+        "fork": false,
+        "default_branch": "main"
+      },
+      "repos/FakeUser/alpha/languages": {
+        "Rust": 90000,
+        "Python": 30000
+      },
+      "repos/FakeUser/beta": {
+        "name": "beta",
+        "pushed_at": null,
+        "archived": 1,
+        "default_branch": "",
+        "fork": null
+      },
+      "repos/FakeUser/beta/languages": {
+        "message": "API rate limit exceeded"
+      },
+      "repos/FakeUser/gamma": {
+        "message": "Not Found"
+      },
+      "repos/FakeUser/delta": [
+        1,
+        2
+      ],
+      "repos/FakeUser/eps": {
+        "name": "eps",
+        "stargazers_count": null
+      },
+      "repos/FakeUser/eps/languages": {},
+      "repos/FakeUser/alpha/releases?per_page=100": [
+        {
+          "tag_name": "v1"
+        }
+      ],
+      "repos/FakeUser/beta/releases?per_page=100": {
+        "message": "Not Found"
+      },
+      "repos/FakeUser/alpha/actions/runs?branch=main&event=push&status=completed&per_page=5": {
+        "workflow_runs": [
+          {
+            "name": "CI",
+            "conclusion": "success",
+            "updated_at": "2026-12-12T01:02:03Z",
+            "html_url": "https://example.invalid/r/1"
+          },
+          {
+            "conclusion": "failure"
+          },
+          {
+            "conclusion": null
+          }
+        ]
+      },
+      "repos/FakeUser/beta/actions/runs?branch=trunk&event=push&status=completed&per_page=2": {
+        "workflow_runs": [
+          {
+            "name": "Build",
+            "created_at": "2026-10-01T00:00:00Z"
+          }
+        ]
+      },
+      "repos/FakeUser/gamma/actions/runs?branch=main&event=push&status=completed&per_page=5": {
+        "workflow_runs": []
+      }
+    },
+    "args": {
+      "owner": "FakeUser",
+      "token": null,
+      "repo": "delta"
+    }
+  },
+  {
+    "name": "rest_repo_none",
+    "kind": "rest",
+    "fn": "repo",
+    "responses": {
+      "repos/FakeUser/alpha": {
+        "name": "alpha",
+        "stargazers_count": 7,
+        "archived": false,
+        "pushed_at": "2026-11-30T10:11:12Z",
+        "created_at": "2023-04-05T06:07:08Z",
+        "language": "Rust",
+        "fork": false,
+        "default_branch": "main"
+      },
+      "repos/FakeUser/alpha/languages": {
+        "Rust": 90000,
+        "Python": 30000
+      },
+      "repos/FakeUser/beta": {
+        "name": "beta",
+        "pushed_at": null,
+        "archived": 1,
+        "default_branch": "",
+        "fork": null
+      },
+      "repos/FakeUser/beta/languages": {
+        "message": "API rate limit exceeded"
+      },
+      "repos/FakeUser/gamma": {
+        "message": "Not Found"
+      },
+      "repos/FakeUser/delta": [
+        1,
+        2
+      ],
+      "repos/FakeUser/eps": {
+        "name": "eps",
+        "stargazers_count": null
+      },
+      "repos/FakeUser/eps/languages": {},
+      "repos/FakeUser/alpha/releases?per_page=100": [
+        {
+          "tag_name": "v1"
+        }
+      ],
+      "repos/FakeUser/beta/releases?per_page=100": {
+        "message": "Not Found"
+      },
+      "repos/FakeUser/alpha/actions/runs?branch=main&event=push&status=completed&per_page=5": {
+        "workflow_runs": [
+          {
+            "name": "CI",
+            "conclusion": "success",
+            "updated_at": "2026-12-12T01:02:03Z",
+            "html_url": "https://example.invalid/r/1"
+          },
+          {
+            "conclusion": "failure"
+          },
+          {
+            "conclusion": null
+          }
+        ]
+      },
+      "repos/FakeUser/beta/actions/runs?branch=trunk&event=push&status=completed&per_page=2": {
+        "workflow_runs": [
+          {
+            "name": "Build",
+            "created_at": "2026-10-01T00:00:00Z"
+          }
+        ]
+      },
+      "repos/FakeUser/gamma/actions/runs?branch=main&event=push&status=completed&per_page=5": {
+        "workflow_runs": []
+      }
+    },
+    "args": {
+      "owner": "FakeUser",
+      "token": null,
+      "repo": "zeta"
+    }
+  },
+  {
+    "name": "rest_languages_ok",
+    "kind": "rest",
+    "fn": "languages",
+    "responses": {
+      "repos/FakeUser/alpha": {
+        "name": "alpha",
+        "stargazers_count": 7,
+        "archived": false,
+        "pushed_at": "2026-11-30T10:11:12Z",
+        "created_at": "2023-04-05T06:07:08Z",
+        "language": "Rust",
+        "fork": false,
+        "default_branch": "main"
+      },
+      "repos/FakeUser/alpha/languages": {
+        "Rust": 90000,
+        "Python": 30000
+      },
+      "repos/FakeUser/beta": {
+        "name": "beta",
+        "pushed_at": null,
+        "archived": 1,
+        "default_branch": "",
+        "fork": null
+      },
+      "repos/FakeUser/beta/languages": {
+        "message": "API rate limit exceeded"
+      },
+      "repos/FakeUser/gamma": {
+        "message": "Not Found"
+      },
+      "repos/FakeUser/delta": [
+        1,
+        2
+      ],
+      "repos/FakeUser/eps": {
+        "name": "eps",
+        "stargazers_count": null
+      },
+      "repos/FakeUser/eps/languages": {},
+      "repos/FakeUser/alpha/releases?per_page=100": [
+        {
+          "tag_name": "v1"
+        }
+      ],
+      "repos/FakeUser/beta/releases?per_page=100": {
+        "message": "Not Found"
+      },
+      "repos/FakeUser/alpha/actions/runs?branch=main&event=push&status=completed&per_page=5": {
+        "workflow_runs": [
+          {
+            "name": "CI",
+            "conclusion": "success",
+            "updated_at": "2026-12-12T01:02:03Z",
+            "html_url": "https://example.invalid/r/1"
+          },
+          {
+            "conclusion": "failure"
+          },
+          {
+            "conclusion": null
+          }
+        ]
+      },
+      "repos/FakeUser/beta/actions/runs?branch=trunk&event=push&status=completed&per_page=2": {
+        "workflow_runs": [
+          {
+            "name": "Build",
+            "created_at": "2026-10-01T00:00:00Z"
+          }
+        ]
+      },
+      "repos/FakeUser/gamma/actions/runs?branch=main&event=push&status=completed&per_page=5": {
+        "workflow_runs": []
+      }
+    },
+    "args": {
+      "owner": "FakeUser",
+      "token": "t0ken",
+      "repo": "alpha"
+    }
+  },
+  {
+    "name": "rest_languages_message",
+    "kind": "rest",
+    "fn": "languages",
+    "responses": {
+      "repos/FakeUser/alpha": {
+        "name": "alpha",
+        "stargazers_count": 7,
+        "archived": false,
+        "pushed_at": "2026-11-30T10:11:12Z",
+        "created_at": "2023-04-05T06:07:08Z",
+        "language": "Rust",
+        "fork": false,
+        "default_branch": "main"
+      },
+      "repos/FakeUser/alpha/languages": {
+        "Rust": 90000,
+        "Python": 30000
+      },
+      "repos/FakeUser/beta": {
+        "name": "beta",
+        "pushed_at": null,
+        "archived": 1,
+        "default_branch": "",
+        "fork": null
+      },
+      "repos/FakeUser/beta/languages": {
+        "message": "API rate limit exceeded"
+      },
+      "repos/FakeUser/gamma": {
+        "message": "Not Found"
+      },
+      "repos/FakeUser/delta": [
+        1,
+        2
+      ],
+      "repos/FakeUser/eps": {
+        "name": "eps",
+        "stargazers_count": null
+      },
+      "repos/FakeUser/eps/languages": {},
+      "repos/FakeUser/alpha/releases?per_page=100": [
+        {
+          "tag_name": "v1"
+        }
+      ],
+      "repos/FakeUser/beta/releases?per_page=100": {
+        "message": "Not Found"
+      },
+      "repos/FakeUser/alpha/actions/runs?branch=main&event=push&status=completed&per_page=5": {
+        "workflow_runs": [
+          {
+            "name": "CI",
+            "conclusion": "success",
+            "updated_at": "2026-12-12T01:02:03Z",
+            "html_url": "https://example.invalid/r/1"
+          },
+          {
+            "conclusion": "failure"
+          },
+          {
+            "conclusion": null
+          }
+        ]
+      },
+      "repos/FakeUser/beta/actions/runs?branch=trunk&event=push&status=completed&per_page=2": {
+        "workflow_runs": [
+          {
+            "name": "Build",
+            "created_at": "2026-10-01T00:00:00Z"
+          }
+        ]
+      },
+      "repos/FakeUser/gamma/actions/runs?branch=main&event=push&status=completed&per_page=5": {
+        "workflow_runs": []
+      }
+    },
+    "args": {
+      "owner": "FakeUser",
+      "token": null,
+      "repo": "beta"
+    }
+  },
+  {
+    "name": "rest_languages_none",
+    "kind": "rest",
+    "fn": "languages",
+    "responses": {
+      "repos/FakeUser/alpha": {
+        "name": "alpha",
+        "stargazers_count": 7,
+        "archived": false,
+        "pushed_at": "2026-11-30T10:11:12Z",
+        "created_at": "2023-04-05T06:07:08Z",
+        "language": "Rust",
+        "fork": false,
+        "default_branch": "main"
+      },
+      "repos/FakeUser/alpha/languages": {
+        "Rust": 90000,
+        "Python": 30000
+      },
+      "repos/FakeUser/beta": {
+        "name": "beta",
+        "pushed_at": null,
+        "archived": 1,
+        "default_branch": "",
+        "fork": null
+      },
+      "repos/FakeUser/beta/languages": {
+        "message": "API rate limit exceeded"
+      },
+      "repos/FakeUser/gamma": {
+        "message": "Not Found"
+      },
+      "repos/FakeUser/delta": [
+        1,
+        2
+      ],
+      "repos/FakeUser/eps": {
+        "name": "eps",
+        "stargazers_count": null
+      },
+      "repos/FakeUser/eps/languages": {},
+      "repos/FakeUser/alpha/releases?per_page=100": [
+        {
+          "tag_name": "v1"
+        }
+      ],
+      "repos/FakeUser/beta/releases?per_page=100": {
+        "message": "Not Found"
+      },
+      "repos/FakeUser/alpha/actions/runs?branch=main&event=push&status=completed&per_page=5": {
+        "workflow_runs": [
+          {
+            "name": "CI",
+            "conclusion": "success",
+            "updated_at": "2026-12-12T01:02:03Z",
+            "html_url": "https://example.invalid/r/1"
+          },
+          {
+            "conclusion": "failure"
+          },
+          {
+            "conclusion": null
+          }
+        ]
+      },
+      "repos/FakeUser/beta/actions/runs?branch=trunk&event=push&status=completed&per_page=2": {
+        "workflow_runs": [
+          {
+            "name": "Build",
+            "created_at": "2026-10-01T00:00:00Z"
+          }
+        ]
+      },
+      "repos/FakeUser/gamma/actions/runs?branch=main&event=push&status=completed&per_page=5": {
+        "workflow_runs": []
+      }
+    },
+    "args": {
+      "owner": "FakeUser",
+      "token": null,
+      "repo": "zeta"
+    }
+  },
+  {
+    "name": "rest_releases_ok",
+    "kind": "rest",
+    "fn": "releases",
+    "responses": {
+      "repos/FakeUser/alpha": {
+        "name": "alpha",
+        "stargazers_count": 7,
+        "archived": false,
+        "pushed_at": "2026-11-30T10:11:12Z",
+        "created_at": "2023-04-05T06:07:08Z",
+        "language": "Rust",
+        "fork": false,
+        "default_branch": "main"
+      },
+      "repos/FakeUser/alpha/languages": {
+        "Rust": 90000,
+        "Python": 30000
+      },
+      "repos/FakeUser/beta": {
+        "name": "beta",
+        "pushed_at": null,
+        "archived": 1,
+        "default_branch": "",
+        "fork": null
+      },
+      "repos/FakeUser/beta/languages": {
+        "message": "API rate limit exceeded"
+      },
+      "repos/FakeUser/gamma": {
+        "message": "Not Found"
+      },
+      "repos/FakeUser/delta": [
+        1,
+        2
+      ],
+      "repos/FakeUser/eps": {
+        "name": "eps",
+        "stargazers_count": null
+      },
+      "repos/FakeUser/eps/languages": {},
+      "repos/FakeUser/alpha/releases?per_page=100": [
+        {
+          "tag_name": "v1"
+        }
+      ],
+      "repos/FakeUser/beta/releases?per_page=100": {
+        "message": "Not Found"
+      },
+      "repos/FakeUser/alpha/actions/runs?branch=main&event=push&status=completed&per_page=5": {
+        "workflow_runs": [
+          {
+            "name": "CI",
+            "conclusion": "success",
+            "updated_at": "2026-12-12T01:02:03Z",
+            "html_url": "https://example.invalid/r/1"
+          },
+          {
+            "conclusion": "failure"
+          },
+          {
+            "conclusion": null
+          }
+        ]
+      },
+      "repos/FakeUser/beta/actions/runs?branch=trunk&event=push&status=completed&per_page=2": {
+        "workflow_runs": [
+          {
+            "name": "Build",
+            "created_at": "2026-10-01T00:00:00Z"
+          }
+        ]
+      },
+      "repos/FakeUser/gamma/actions/runs?branch=main&event=push&status=completed&per_page=5": {
+        "workflow_runs": []
+      }
+    },
+    "args": {
+      "owner": "FakeUser",
+      "token": "t0ken",
+      "repo": "alpha"
+    }
+  },
+  {
+    "name": "rest_releases_dict",
+    "kind": "rest",
+    "fn": "releases",
+    "responses": {
+      "repos/FakeUser/alpha": {
+        "name": "alpha",
+        "stargazers_count": 7,
+        "archived": false,
+        "pushed_at": "2026-11-30T10:11:12Z",
+        "created_at": "2023-04-05T06:07:08Z",
+        "language": "Rust",
+        "fork": false,
+        "default_branch": "main"
+      },
+      "repos/FakeUser/alpha/languages": {
+        "Rust": 90000,
+        "Python": 30000
+      },
+      "repos/FakeUser/beta": {
+        "name": "beta",
+        "pushed_at": null,
+        "archived": 1,
+        "default_branch": "",
+        "fork": null
+      },
+      "repos/FakeUser/beta/languages": {
+        "message": "API rate limit exceeded"
+      },
+      "repos/FakeUser/gamma": {
+        "message": "Not Found"
+      },
+      "repos/FakeUser/delta": [
+        1,
+        2
+      ],
+      "repos/FakeUser/eps": {
+        "name": "eps",
+        "stargazers_count": null
+      },
+      "repos/FakeUser/eps/languages": {},
+      "repos/FakeUser/alpha/releases?per_page=100": [
+        {
+          "tag_name": "v1"
+        }
+      ],
+      "repos/FakeUser/beta/releases?per_page=100": {
+        "message": "Not Found"
+      },
+      "repos/FakeUser/alpha/actions/runs?branch=main&event=push&status=completed&per_page=5": {
+        "workflow_runs": [
+          {
+            "name": "CI",
+            "conclusion": "success",
+            "updated_at": "2026-12-12T01:02:03Z",
+            "html_url": "https://example.invalid/r/1"
+          },
+          {
+            "conclusion": "failure"
+          },
+          {
+            "conclusion": null
+          }
+        ]
+      },
+      "repos/FakeUser/beta/actions/runs?branch=trunk&event=push&status=completed&per_page=2": {
+        "workflow_runs": [
+          {
+            "name": "Build",
+            "created_at": "2026-10-01T00:00:00Z"
+          }
+        ]
+      },
+      "repos/FakeUser/gamma/actions/runs?branch=main&event=push&status=completed&per_page=5": {
+        "workflow_runs": []
+      }
+    },
+    "args": {
+      "owner": "FakeUser",
+      "token": null,
+      "repo": "beta"
+    }
+  },
+  {
+    "name": "rest_runs_ok",
+    "kind": "rest",
+    "fn": "runs",
+    "responses": {
+      "repos/FakeUser/alpha": {
+        "name": "alpha",
+        "stargazers_count": 7,
+        "archived": false,
+        "pushed_at": "2026-11-30T10:11:12Z",
+        "created_at": "2023-04-05T06:07:08Z",
+        "language": "Rust",
+        "fork": false,
+        "default_branch": "main"
+      },
+      "repos/FakeUser/alpha/languages": {
+        "Rust": 90000,
+        "Python": 30000
+      },
+      "repos/FakeUser/beta": {
+        "name": "beta",
+        "pushed_at": null,
+        "archived": 1,
+        "default_branch": "",
+        "fork": null
+      },
+      "repos/FakeUser/beta/languages": {
+        "message": "API rate limit exceeded"
+      },
+      "repos/FakeUser/gamma": {
+        "message": "Not Found"
+      },
+      "repos/FakeUser/delta": [
+        1,
+        2
+      ],
+      "repos/FakeUser/eps": {
+        "name": "eps",
+        "stargazers_count": null
+      },
+      "repos/FakeUser/eps/languages": {},
+      "repos/FakeUser/alpha/releases?per_page=100": [
+        {
+          "tag_name": "v1"
+        }
+      ],
+      "repos/FakeUser/beta/releases?per_page=100": {
+        "message": "Not Found"
+      },
+      "repos/FakeUser/alpha/actions/runs?branch=main&event=push&status=completed&per_page=5": {
+        "workflow_runs": [
+          {
+            "name": "CI",
+            "conclusion": "success",
+            "updated_at": "2026-12-12T01:02:03Z",
+            "html_url": "https://example.invalid/r/1"
+          },
+          {
+            "conclusion": "failure"
+          },
+          {
+            "conclusion": null
+          }
+        ]
+      },
+      "repos/FakeUser/beta/actions/runs?branch=trunk&event=push&status=completed&per_page=2": {
+        "workflow_runs": [
+          {
+            "name": "Build",
+            "created_at": "2026-10-01T00:00:00Z"
+          }
+        ]
+      },
+      "repos/FakeUser/gamma/actions/runs?branch=main&event=push&status=completed&per_page=5": {
+        "workflow_runs": []
+      }
+    },
+    "args": {
+      "owner": "FakeUser",
+      "token": "t0ken",
+      "repo": "alpha",
+      "branch": "main",
+      "n": 5
+    }
+  },
+  {
+    "name": "rest_runs_created",
+    "kind": "rest",
+    "fn": "runs",
+    "responses": {
+      "repos/FakeUser/alpha": {
+        "name": "alpha",
+        "stargazers_count": 7,
+        "archived": false,
+        "pushed_at": "2026-11-30T10:11:12Z",
+        "created_at": "2023-04-05T06:07:08Z",
+        "language": "Rust",
+        "fork": false,
+        "default_branch": "main"
+      },
+      "repos/FakeUser/alpha/languages": {
+        "Rust": 90000,
+        "Python": 30000
+      },
+      "repos/FakeUser/beta": {
+        "name": "beta",
+        "pushed_at": null,
+        "archived": 1,
+        "default_branch": "",
+        "fork": null
+      },
+      "repos/FakeUser/beta/languages": {
+        "message": "API rate limit exceeded"
+      },
+      "repos/FakeUser/gamma": {
+        "message": "Not Found"
+      },
+      "repos/FakeUser/delta": [
+        1,
+        2
+      ],
+      "repos/FakeUser/eps": {
+        "name": "eps",
+        "stargazers_count": null
+      },
+      "repos/FakeUser/eps/languages": {},
+      "repos/FakeUser/alpha/releases?per_page=100": [
+        {
+          "tag_name": "v1"
+        }
+      ],
+      "repos/FakeUser/beta/releases?per_page=100": {
+        "message": "Not Found"
+      },
+      "repos/FakeUser/alpha/actions/runs?branch=main&event=push&status=completed&per_page=5": {
+        "workflow_runs": [
+          {
+            "name": "CI",
+            "conclusion": "success",
+            "updated_at": "2026-12-12T01:02:03Z",
+            "html_url": "https://example.invalid/r/1"
+          },
+          {
+            "conclusion": "failure"
+          },
+          {
+            "conclusion": null
+          }
+        ]
+      },
+      "repos/FakeUser/beta/actions/runs?branch=trunk&event=push&status=completed&per_page=2": {
+        "workflow_runs": [
+          {
+            "name": "Build",
+            "created_at": "2026-10-01T00:00:00Z"
+          }
+        ]
+      },
+      "repos/FakeUser/gamma/actions/runs?branch=main&event=push&status=completed&per_page=5": {
+        "workflow_runs": []
+      }
+    },
+    "args": {
+      "owner": "FakeUser",
+      "token": null,
+      "repo": "beta",
+      "branch": "trunk",
+      "n": 2
+    }
+  },
+  {
+    "name": "rest_runs_empty",
+    "kind": "rest",
+    "fn": "runs",
+    "responses": {
+      "repos/FakeUser/alpha": {
+        "name": "alpha",
+        "stargazers_count": 7,
+        "archived": false,
+        "pushed_at": "2026-11-30T10:11:12Z",
+        "created_at": "2023-04-05T06:07:08Z",
+        "language": "Rust",
+        "fork": false,
+        "default_branch": "main"
+      },
+      "repos/FakeUser/alpha/languages": {
+        "Rust": 90000,
+        "Python": 30000
+      },
+      "repos/FakeUser/beta": {
+        "name": "beta",
+        "pushed_at": null,
+        "archived": 1,
+        "default_branch": "",
+        "fork": null
+      },
+      "repos/FakeUser/beta/languages": {
+        "message": "API rate limit exceeded"
+      },
+      "repos/FakeUser/gamma": {
+        "message": "Not Found"
+      },
+      "repos/FakeUser/delta": [
+        1,
+        2
+      ],
+      "repos/FakeUser/eps": {
+        "name": "eps",
+        "stargazers_count": null
+      },
+      "repos/FakeUser/eps/languages": {},
+      "repos/FakeUser/alpha/releases?per_page=100": [
+        {
+          "tag_name": "v1"
+        }
+      ],
+      "repos/FakeUser/beta/releases?per_page=100": {
+        "message": "Not Found"
+      },
+      "repos/FakeUser/alpha/actions/runs?branch=main&event=push&status=completed&per_page=5": {
+        "workflow_runs": [
+          {
+            "name": "CI",
+            "conclusion": "success",
+            "updated_at": "2026-12-12T01:02:03Z",
+            "html_url": "https://example.invalid/r/1"
+          },
+          {
+            "conclusion": "failure"
+          },
+          {
+            "conclusion": null
+          }
+        ]
+      },
+      "repos/FakeUser/beta/actions/runs?branch=trunk&event=push&status=completed&per_page=2": {
+        "workflow_runs": [
+          {
+            "name": "Build",
+            "created_at": "2026-10-01T00:00:00Z"
+          }
+        ]
+      },
+      "repos/FakeUser/gamma/actions/runs?branch=main&event=push&status=completed&per_page=5": {
+        "workflow_runs": []
+      }
+    },
+    "args": {
+      "owner": "FakeUser",
+      "token": null,
+      "repo": "gamma",
+      "branch": "main",
+      "n": 5
+    }
+  },
+  {
+    "name": "rest_runs_none",
+    "kind": "rest",
+    "fn": "runs",
+    "responses": {
+      "repos/FakeUser/alpha": {
+        "name": "alpha",
+        "stargazers_count": 7,
+        "archived": false,
+        "pushed_at": "2026-11-30T10:11:12Z",
+        "created_at": "2023-04-05T06:07:08Z",
+        "language": "Rust",
+        "fork": false,
+        "default_branch": "main"
+      },
+      "repos/FakeUser/alpha/languages": {
+        "Rust": 90000,
+        "Python": 30000
+      },
+      "repos/FakeUser/beta": {
+        "name": "beta",
+        "pushed_at": null,
+        "archived": 1,
+        "default_branch": "",
+        "fork": null
+      },
+      "repos/FakeUser/beta/languages": {
+        "message": "API rate limit exceeded"
+      },
+      "repos/FakeUser/gamma": {
+        "message": "Not Found"
+      },
+      "repos/FakeUser/delta": [
+        1,
+        2
+      ],
+      "repos/FakeUser/eps": {
+        "name": "eps",
+        "stargazers_count": null
+      },
+      "repos/FakeUser/eps/languages": {},
+      "repos/FakeUser/alpha/releases?per_page=100": [
+        {
+          "tag_name": "v1"
+        }
+      ],
+      "repos/FakeUser/beta/releases?per_page=100": {
+        "message": "Not Found"
+      },
+      "repos/FakeUser/alpha/actions/runs?branch=main&event=push&status=completed&per_page=5": {
+        "workflow_runs": [
+          {
+            "name": "CI",
+            "conclusion": "success",
+            "updated_at": "2026-12-12T01:02:03Z",
+            "html_url": "https://example.invalid/r/1"
+          },
+          {
+            "conclusion": "failure"
+          },
+          {
+            "conclusion": null
+          }
+        ]
+      },
+      "repos/FakeUser/beta/actions/runs?branch=trunk&event=push&status=completed&per_page=2": {
+        "workflow_runs": [
+          {
+            "name": "Build",
+            "created_at": "2026-10-01T00:00:00Z"
+          }
+        ]
+      },
+      "repos/FakeUser/gamma/actions/runs?branch=main&event=push&status=completed&per_page=5": {
+        "workflow_runs": []
+      }
+    },
+    "args": {
+      "owner": "FakeUser",
+      "token": null,
+      "repo": "zeta",
+      "branch": "main",
+      "n": 5
+    }
+  },
+  {
+    "name": "rest_meta",
+    "kind": "rest",
+    "fn": "meta",
+    "responses": {
+      "repos/FakeUser/alpha": {
+        "name": "alpha",
+        "stargazers_count": 7,
+        "archived": false,
+        "pushed_at": "2026-11-30T10:11:12Z",
+        "created_at": "2023-04-05T06:07:08Z",
+        "language": "Rust",
+        "fork": false,
+        "default_branch": "main"
+      },
+      "repos/FakeUser/alpha/languages": {
+        "Rust": 90000,
+        "Python": 30000
+      },
+      "repos/FakeUser/beta": {
+        "name": "beta",
+        "pushed_at": null,
+        "archived": 1,
+        "default_branch": "",
+        "fork": null
+      },
+      "repos/FakeUser/beta/languages": {
+        "message": "API rate limit exceeded"
+      },
+      "repos/FakeUser/gamma": {
+        "message": "Not Found"
+      },
+      "repos/FakeUser/delta": [
+        1,
+        2
+      ],
+      "repos/FakeUser/eps": {
+        "name": "eps",
+        "stargazers_count": null
+      },
+      "repos/FakeUser/eps/languages": {},
+      "repos/FakeUser/alpha/releases?per_page=100": [
+        {
+          "tag_name": "v1"
+        }
+      ],
+      "repos/FakeUser/beta/releases?per_page=100": {
+        "message": "Not Found"
+      },
+      "repos/FakeUser/alpha/actions/runs?branch=main&event=push&status=completed&per_page=5": {
+        "workflow_runs": [
+          {
+            "name": "CI",
+            "conclusion": "success",
+            "updated_at": "2026-12-12T01:02:03Z",
+            "html_url": "https://example.invalid/r/1"
+          },
+          {
+            "conclusion": "failure"
+          },
+          {
+            "conclusion": null
+          }
+        ]
+      },
+      "repos/FakeUser/beta/actions/runs?branch=trunk&event=push&status=completed&per_page=2": {
+        "workflow_runs": [
+          {
+            "name": "Build",
+            "created_at": "2026-10-01T00:00:00Z"
+          }
+        ]
+      },
+      "repos/FakeUser/gamma/actions/runs?branch=main&event=push&status=completed&per_page=5": {
+        "workflow_runs": []
+      }
+    },
+    "args": {
+      "owner": "FakeUser",
+      "token": null,
+      "repos": [
+        "alpha",
+        "beta",
+        "gamma",
+        "delta",
+        "eps",
+        "zeta"
+      ]
+    }
+  },
+  {
+    "name": "pypi_parse_full",
+    "kind": "pypi_parse",
+    "project": "fakepkg",
+    "doc": {
+      "info": {
+        "version": "0.2.0",
+        "classifiers": [
+          "License :: OSI Approved :: MIT License",
+          "Development Status :: 4 - Beta",
+          "Programming Language :: Rust"
+        ]
+      },
+      "releases": {
+        "0.1.0": [
+          {
+            "filename": "fakepkg-0.1.0.tar.gz",
+            "upload_time": "2026-03-01T10:00:00",
+            "yanked": false
+          }
+        ],
+        "0.0.1": [
+          {
+            "filename": "fakepkg-0.0.1.tar.gz",
+            "upload_time": "2025-12-31T23:59:59",
+            "yanked": true
+          }
+        ],
+        "0.0.0": [],
+        "0.2.0": [
+          {
+            "filename": "fakepkg-0.2.0-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+            "upload_time": "2026-06-02T08:00:00"
+          },
+          {
+            "filename": "fakepkg-0.2.0-cp312-abi3-macosx_11_0_arm64.whl",
+            "upload_time": "2026-06-01T09:30:00",
+            "yanked": true
+          },
+          {
+            "filename": "fakepkg-0.2.0-py3-none-any.whl",
+            "upload_time": null
+          },
+          {
+            "filename": "fakepkg-0.2.0.tar.gz",
+            "upload_time": "2026-06-01T09:00:00"
+          },
+          {
+            "filename": "fakepkg-0.2.0-1-cp311-cp311-win_amd64.whl",
+            "upload_time": "2026-06-03T00:00:00"
+          }
+        ],
+        "0.1.5": [
+          {
+            "filename": "fakepkg-0.1.5-py3-none-any.whl",
+            "upload_time": "2026-03-01T09:00:00"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "pypi_parse_unreleased_version",
+    "kind": "pypi_parse",
+    "project": "fakepkg",
+    "doc": {
+      "info": {
+        "version": "9.9.9",
+        "classifiers": [
+          "Development Status :: 8 - Something New  ",
+          "Development Status :: 5 - Production/Stable"
+        ]
+      },
+      "releases": {
+        "0.1.0": [
+          {
+            "filename": "fakepkg-0.1.0.tar.gz",
+            "upload_time": "2026-03-01T10:00:00",
+            "yanked": false
+          }
+        ],
+        "0.0.1": [
+          {
+            "filename": "fakepkg-0.0.1.tar.gz",
+            "upload_time": "2025-12-31T23:59:59",
+            "yanked": true
+          }
+        ],
+        "0.0.0": [],
+        "0.2.0": [
+          {
+            "filename": "fakepkg-0.2.0-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+            "upload_time": "2026-06-02T08:00:00"
+          },
+          {
+            "filename": "fakepkg-0.2.0-cp312-abi3-macosx_11_0_arm64.whl",
+            "upload_time": "2026-06-01T09:30:00",
+            "yanked": true
+          },
+          {
+            "filename": "fakepkg-0.2.0-py3-none-any.whl",
+            "upload_time": null
+          },
+          {
+            "filename": "fakepkg-0.2.0.tar.gz",
+            "upload_time": "2026-06-01T09:00:00"
+          },
+          {
+            "filename": "fakepkg-0.2.0-1-cp311-cp311-win_amd64.whl",
+            "upload_time": "2026-06-03T00:00:00"
+          }
+        ],
+        "0.1.5": [
+          {
+            "filename": "fakepkg-0.1.5-py3-none-any.whl",
+            "upload_time": "2026-03-01T09:00:00"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "pypi_parse_odd_status",
+    "kind": "pypi_parse",
+    "project": "fakepkg",
+    "doc": {
+      "info": {
+        "version": "0.0.0",
+        "classifiers": [
+          "Development Status :: 9 - Odd Thing"
+        ]
+      },
+      "releases": {
+        "0.1.0": [
+          {
+            "filename": "fakepkg-0.1.0.tar.gz",
+            "upload_time": "2026-03-01T10:00:00",
+            "yanked": false
+          }
+        ],
+        "0.0.1": [
+          {
+            "filename": "fakepkg-0.0.1.tar.gz",
+            "upload_time": "2025-12-31T23:59:59",
+            "yanked": true
+          }
+        ],
+        "0.0.0": [],
+        "0.2.0": [
+          {
+            "filename": "fakepkg-0.2.0-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+            "upload_time": "2026-06-02T08:00:00"
+          },
+          {
+            "filename": "fakepkg-0.2.0-cp312-abi3-macosx_11_0_arm64.whl",
+            "upload_time": "2026-06-01T09:30:00",
+            "yanked": true
+          },
+          {
+            "filename": "fakepkg-0.2.0-py3-none-any.whl",
+            "upload_time": null
+          },
+          {
+            "filename": "fakepkg-0.2.0.tar.gz",
+            "upload_time": "2026-06-01T09:00:00"
+          },
+          {
+            "filename": "fakepkg-0.2.0-1-cp311-cp311-win_amd64.whl",
+            "upload_time": "2026-06-03T00:00:00"
+          }
+        ],
+        "0.1.5": [
+          {
+            "filename": "fakepkg-0.1.5-py3-none-any.whl",
+            "upload_time": "2026-03-01T09:00:00"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "pypi_parse_nulls",
+    "kind": "pypi_parse",
+    "project": "fakepkg",
+    "doc": {
+      "info": {
+        "version": "1.0",
+        "classifiers": null
+      },
+      "releases": {
+        "1.0": null
+      }
+    }
+  },
+  {
+    "name": "pypi_parse_no_info",
+    "kind": "pypi_parse",
+    "project": "fakepkg",
+    "doc": {
+      "releases": {}
+    }
+  },
+  {
+    "name": "wheel_tags",
+    "kind": "wheel_tag",
+    "filenames": [
+      "rustmapper-0.1.3-cp313-cp313-macosx_11_0_arm64.whl",
+      "a-1-py3-none-any.whl",
+      "a-1-2-py3-none-any.whl",
+      "short-1-any.whl",
+      "not-a-wheel.tar.gz",
+      "x.whl",
+      ""
+    ]
+  },
+  {
+    "name": "edition_ok",
+    "kind": "edition_http",
+    "project": "fakepkg",
+    "body": "{\"info\": {\"version\": \"0.2.0\", \"classifiers\": [\"License :: OSI Approved :: MIT License\", \"Development Status :: 4 - Beta\", \"Programming Language :: Rust\"]}, \"releases\": {\"0.1.0\": [{\"filename\": \"fakepkg-0.1.0.tar.gz\", \"upload_time\": \"2026-03-01T10:00:00\", \"yanked\": false}], \"0.0.1\": [{\"filename\": \"fakepkg-0.0.1.tar.gz\", \"upload_time\": \"2025-12-31T23:59:59\", \"yanked\": true}], \"0.0.0\": [], \"0.2.0\": [{\"filename\": \"fakepkg-0.2.0-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl\", \"upload_time\": \"2026-06-02T08:00:00\"}, {\"filename\": \"fakepkg-0.2.0-cp312-abi3-macosx_11_0_arm64.whl\", \"upload_time\": \"2026-06-01T09:30:00\", \"yanked\": true}, {\"filename\": \"fakepkg-0.2.0-py3-none-any.whl\", \"upload_time\": null}, {\"filename\": \"fakepkg-0.2.0.tar.gz\", \"upload_time\": \"2026-06-01T09:00:00\"}, {\"filename\": \"fakepkg-0.2.0-1-cp311-cp311-win_amd64.whl\", \"upload_time\": \"2026-06-03T00:00:00\"}], \"0.1.5\": [{\"filename\": \"fakepkg-0.1.5-py3-none-any.whl\", \"upload_time\": \"2026-03-01T09:00:00\"}]}}"
+  },
+  {
+    "name": "edition_http_error",
+    "kind": "edition_http",
+    "project": "fakepkg",
+    "http_error": 404
+  },
+  {
+    "name": "edition_down",
+    "kind": "edition_http",
+    "project": "fakepkg",
+    "url_error": true
+  },
+  {
+    "name": "edition_bad_schema",
+    "kind": "edition_http",
+    "project": "fakepkg",
+    "body": "{\"info\": {}}"
+  },
+  {
+    "name": "from_releases_ok",
+    "kind": "from_releases",
+    "responses": {
+      "repos/FakeUser/flag/releases?per_page=100": [
+        {
+          "tag_name": "v0.3.0",
+          "name": "  Third  ",
+          "published_at": "2026-07-01T12:00:00Z",
+          "html_url": "https://example.invalid/v3"
+        },
+        {
+          "tag_name": "v0.4.0-draft",
+          "draft": true,
+          "published_at": "2026-08-01T00:00:00Z"
+        },
+        {
+          "tag_name": "v0.2.0",
+          "name": null,
+          "published_at": null,
+          "created_at": "2026-06-01T00:00:00Z"
+        },
+        {
+          "tag_name": null,
+          "name": "untagged"
+        },
+        {
+          "tag_name": "v0.1.0",
+          "name": "",
+          "published_at": "2026-03-01T00:00:00Z",
+          "html_url": null
+        }
+      ],
+      "repos/FakeUser/empty/releases?per_page=100": []
+    },
+    "owner": "FakeUser",
+    "repo": "flag",
+    "token": "t0ken"
+  },
+  {
+    "name": "from_releases_down",
+    "kind": "from_releases",
+    "responses": {
+      "repos/FakeUser/flag/releases?per_page=100": [
+        {
+          "tag_name": "v0.3.0",
+          "name": "  Third  ",
+          "published_at": "2026-07-01T12:00:00Z",
+          "html_url": "https://example.invalid/v3"
+        },
+        {
+          "tag_name": "v0.4.0-draft",
+          "draft": true,
+          "published_at": "2026-08-01T00:00:00Z"
+        },
+        {
+          "tag_name": "v0.2.0",
+          "name": null,
+          "published_at": null,
+          "created_at": "2026-06-01T00:00:00Z"
+        },
+        {
+          "tag_name": null,
+          "name": "untagged"
+        },
+        {
+          "tag_name": "v0.1.0",
+          "name": "",
+          "published_at": "2026-03-01T00:00:00Z",
+          "html_url": null
+        }
+      ],
+      "repos/FakeUser/empty/releases?per_page=100": []
+    },
+    "owner": "FakeUser",
+    "repo": "down",
+    "token": null
+  },
+  {
+    "name": "from_pypi_ok",
+    "kind": "from_pypi",
+    "repo": "flag",
+    "ed": {
+      "project": "fakepkg",
+      "version": "0.2.0",
+      "date": "2026-06-01",
+      "releases": 5,
+      "status": "beta",
+      "wheels": [
+        "cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64",
+        "cp312-abi3-macosx_11_0_arm64",
+        "py3-none-any",
+        "cp311-cp311-win_amd64"
+      ],
+      "uploads": [
+        {
+          "version": "0.0.1",
+          "date": "2025-12-31",
+          "time": "2025-12-31T23:59:59"
+        },
+        {
+          "version": "0.1.5",
+          "date": "2026-03-01",
+          "time": "2026-03-01T09:00:00"
+        },
+        {
+          "version": "0.1.0",
+          "date": "2026-03-01",
+          "time": "2026-03-01T10:00:00"
+        },
+        {
+          "version": "0.2.0",
+          "date": "2026-06-01",
+          "time": "2026-06-01T09:00:00"
+        }
+      ],
+      "stale": false
+    }
+  },
+  {
+    "name": "from_pypi_none",
+    "kind": "from_pypi",
+    "repo": "flag",
+    "ed": null
+  },
+  {
+    "name": "from_pypi_no_uploads",
+    "kind": "from_pypi",
+    "repo": "flag",
+    "ed": {
+      "project": "fakepkg",
+      "version": "0.2.0",
+      "date": "2026-06-01",
+      "releases": 5,
+      "status": "beta",
+      "wheels": [
+        "cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64",
+        "cp312-abi3-macosx_11_0_arm64",
+        "py3-none-any",
+        "cp311-cp311-win_amd64"
+      ],
+      "uploads": [],
+      "stale": false
+    }
+  },
+  {
+    "name": "from_commits_fake_identity",
+    "kind": "from_commits",
+    "repo": "FakeUser",
+    "commits": [
+      {
+        "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "when": "2026-03-02T02:00:00+00:00",
+        "name": "Fake Person",
+        "email": "someone@example.invalid",
+        "subject": "Notice:  later string, earlier instant? no: later"
+      },
+      {
+        "sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "when": "2026-03-01T23:00:00-05:00",
+        "name": "Nobody",
+        "email": "fake.person@example.invalid",
+        "subject": "Notice: by address, evening local"
+      },
+      {
+        "sha": "cccccccccccccccccccccccccccccccccccccccc",
+        "when": "2026-03-01T20:00:00-05:00",
+        "name": "Stranger",
+        "email": "someone@example.invalid",
+        "subject": "Notice: by someone else"
+      },
+      {
+        "sha": "dddddddddddddddddddddddddddddddddddddddd",
+        "when": "2026-02-01T10:00:00+09:30",
+        "name": "x",
+        "email": "123+fakeuser@users.noreply.github.com",
+        "subject": "Notice:noreplyé "
+      },
+      {
+        "sha": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "when": "2026-01-01T00:00:00Z",
+        "name": "Fake Person",
+        "email": "someone@example.invalid",
+        "subject": "Not a notice: fix"
+      },
+      {
+        "sha": "ffffffffffffffffffffffffffffffffffffffff",
+        "when": "2026-03-02T02:00:00+00:00",
+        "name": "F. Person",
+        "email": "someone@example.invalid",
+        "subject": "Notice: same instant as the first"
+      },
+      {
+        "sha": "1234567",
+        "when": "2026-04-01T00:00:00+14:00",
+        "name": "Ben Russell",
+        "email": "someone@example.invalid",
+        "subject": "Notice: a default-identity name"
+      }
+    ],
+    "identity": {
+      "login": "FakeUser",
+      "names": [
+        "Fake Person",
+        "F. Person"
+      ],
+      "emails": [
+        "fake.person@example.invalid"
+      ],
+      "bots": [
+        "Claude"
+      ]
+    },
+    "owner": "FakeUser"
+  },
+  {
+    "name": "from_commits_default_identity",
+    "kind": "from_commits",
+    "repo": "Prof",
+    "commits": [
+      {
+        "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "when": "2026-03-02T02:00:00+00:00",
+        "name": "Fake Person",
+        "email": "someone@example.invalid",
+        "subject": "Notice:  later string, earlier instant? no: later"
+      },
+      {
+        "sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "when": "2026-03-01T23:00:00-05:00",
+        "name": "Nobody",
+        "email": "fake.person@example.invalid",
+        "subject": "Notice: by address, evening local"
+      },
+      {
+        "sha": "cccccccccccccccccccccccccccccccccccccccc",
+        "when": "2026-03-01T20:00:00-05:00",
+        "name": "Stranger",
+        "email": "someone@example.invalid",
+        "subject": "Notice: by someone else"
+      },
+      {
+        "sha": "dddddddddddddddddddddddddddddddddddddddd",
+        "when": "2026-02-01T10:00:00+09:30",
+        "name": "x",
+        "email": "123+fakeuser@users.noreply.github.com",
+        "subject": "Notice:noreplyé "
+      },
+      {
+        "sha": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "when": "2026-01-01T00:00:00Z",
+        "name": "Fake Person",
+        "email": "someone@example.invalid",
+        "subject": "Not a notice: fix"
+      },
+      {
+        "sha": "ffffffffffffffffffffffffffffffffffffffff",
+        "when": "2026-03-02T02:00:00+00:00",
+        "name": "F. Person",
+        "email": "someone@example.invalid",
+        "subject": "Notice: same instant as the first"
+      },
+      {
+        "sha": "1234567",
+        "when": "2026-04-01T00:00:00+14:00",
+        "name": "Ben Russell",
+        "email": "someone@example.invalid",
+        "subject": "Notice: a default-identity name"
+      }
+    ],
+    "identity": null,
+    "owner": "FakeOwner"
+  },
+  {
+    "name": "hand_notices",
+    "kind": "hand_notice",
+    "hand": [
+      {
+        "n": 3,
+        "date": "2026-05",
+        "title": "Light moved",
+        "body": "The light at the point moved.",
+        "cite": "NtM 1/26"
+      },
+      {
+        "tag": "X1",
+        "repo": "flag",
+        "title": "With tag",
+        "url": "https://example.invalid/x",
+        "body": ""
+      },
+      {
+        "n": 0,
+        "title": "zero"
+      },
+      {
+        "n": null,
+        "title": "no n"
+      },
+      {
+        "tag": 7,
+        "date": null
+      },
+      {}
+    ]
+  },
+  {
+    "kind": "notices",
+    "ed": {
+      "project": "fakepkg",
+      "version": "0.2.0",
+      "date": "2026-06-01",
+      "releases": 5,
+      "status": "beta",
+      "wheels": [
+        "cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64",
+        "cp312-abi3-macosx_11_0_arm64",
+        "py3-none-any",
+        "cp311-cp311-win_amd64"
+      ],
+      "uploads": [
+        {
+          "version": "0.0.1",
+          "date": "2025-12-31",
+          "time": "2025-12-31T23:59:59"
+        },
+        {
+          "version": "0.1.5",
+          "date": "2026-03-01",
+          "time": "2026-03-01T09:00:00"
+        },
+        {
+          "version": "0.1.0",
+          "date": "2026-03-01",
+          "time": "2026-03-01T10:00:00"
+        },
+        {
+          "version": "0.2.0",
+          "date": "2026-06-01",
+          "time": "2026-06-01T09:00:00"
+        }
+      ],
+      "stale": false
+    },
+    "commits": [
+      {
+        "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "when": "2026-03-02T02:00:00+00:00",
+        "name": "Fake Person",
+        "email": "someone@example.invalid",
+        "subject": "Notice:  later string, earlier instant? no: later"
+      },
+      {
+        "sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "when": "2026-03-01T23:00:00-05:00",
+        "name": "Nobody",
+        "email": "fake.person@example.invalid",
+        "subject": "Notice: by address, evening local"
+      },
+      {
+        "sha": "cccccccccccccccccccccccccccccccccccccccc",
+        "when": "2026-03-01T20:00:00-05:00",
+        "name": "Stranger",
+        "email": "someone@example.invalid",
+        "subject": "Notice: by someone else"
+      },
+      {
+        "sha": "dddddddddddddddddddddddddddddddddddddddd",
+        "when": "2026-02-01T10:00:00+09:30",
+        "name": "x",
+        "email": "123+fakeuser@users.noreply.github.com",
+        "subject": "Notice:noreplyé "
+      },
+      {
+        "sha": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "when": "2026-01-01T00:00:00Z",
+        "name": "Fake Person",
+        "email": "someone@example.invalid",
+        "subject": "Not a notice: fix"
+      },
+      {
+        "sha": "ffffffffffffffffffffffffffffffffffffffff",
+        "when": "2026-03-02T02:00:00+00:00",
+        "name": "F. Person",
+        "email": "someone@example.invalid",
+        "subject": "Notice: same instant as the first"
+      },
+      {
+        "sha": "1234567",
+        "when": "2026-04-01T00:00:00+14:00",
+        "name": "Ben Russell",
+        "email": "someone@example.invalid",
+        "subject": "Notice: a default-identity name"
+      }
+    ],
+    "hand": [
+      {
+        "n": 3,
+        "date": "2026-05",
+        "title": "Light moved",
+        "body": "The light at the point moved.",
+        "cite": "NtM 1/26"
+      },
+      {
+        "tag": "X1",
+        "repo": "flag",
+        "title": "With tag",
+        "url": "https://example.invalid/x",
+        "body": ""
+      },
+      {
+        "n": 0,
+        "title": "zero"
+      },
+      {
+        "n": null,
+        "title": "no n"
+      },
+      {
+        "tag": 7,
+        "date": null
+      },
+      {},
+      "not a dict",
+      {
+        "tag": "X1",
+        "repo": "flag"
+      }
+    ],
+    "token": "t0ken",
+    "owner": "FakeUser",
+    "profile_repo": "FakeUser",
+    "identity": {
+      "login": "FakeUser",
+      "names": [
+        "Fake Person",
+        "F. Person"
+      ],
+      "emails": [
+        "fake.person@example.invalid"
+      ],
+      "bots": [
+        "Claude"
+      ]
+    },
+    "cached": null,
+    "name": "notices_releases",
+    "flagship": "flag",
+    "responses": {
+      "repos/FakeUser/flag/releases?per_page=100": [
+        {
+          "tag_name": "v0.3.0",
+          "name": "  Third  ",
+          "published_at": "2026-07-01T12:00:00Z",
+          "html_url": "https://example.invalid/v3"
+        },
+        {
+          "tag_name": "v0.4.0-draft",
+          "draft": true,
+          "published_at": "2026-08-01T00:00:00Z"
+        },
+        {
+          "tag_name": "v0.2.0",
+          "name": null,
+          "published_at": null,
+          "created_at": "2026-06-01T00:00:00Z"
+        },
+        {
+          "tag_name": null,
+          "name": "untagged"
+        },
+        {
+          "tag_name": "v0.1.0",
+          "name": "",
+          "published_at": "2026-03-01T00:00:00Z",
+          "html_url": null
+        }
+      ],
+      "repos/FakeUser/empty/releases?per_page=100": []
+    }
+  },
+  {
+    "kind": "notices",
+    "ed": {
+      "project": "fakepkg",
+      "version": "0.2.0",
+      "date": "2026-06-01",
+      "releases": 5,
+      "status": "beta",
+      "wheels": [
+        "cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64",
+        "cp312-abi3-macosx_11_0_arm64",
+        "py3-none-any",
+        "cp311-cp311-win_amd64"
+      ],
+      "uploads": [
+        {
+          "version": "0.0.1",
+          "date": "2025-12-31",
+          "time": "2025-12-31T23:59:59"
+        },
+        {
+          "version": "0.1.5",
+          "date": "2026-03-01",
+          "time": "2026-03-01T09:00:00"
+        },
+        {
+          "version": "0.1.0",
+          "date": "2026-03-01",
+          "time": "2026-03-01T10:00:00"
+        },
+        {
+          "version": "0.2.0",
+          "date": "2026-06-01",
+          "time": "2026-06-01T09:00:00"
+        }
+      ],
+      "stale": false
+    },
+    "commits": [
+      {
+        "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "when": "2026-03-02T02:00:00+00:00",
+        "name": "Fake Person",
+        "email": "someone@example.invalid",
+        "subject": "Notice:  later string, earlier instant? no: later"
+      },
+      {
+        "sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "when": "2026-03-01T23:00:00-05:00",
+        "name": "Nobody",
+        "email": "fake.person@example.invalid",
+        "subject": "Notice: by address, evening local"
+      },
+      {
+        "sha": "cccccccccccccccccccccccccccccccccccccccc",
+        "when": "2026-03-01T20:00:00-05:00",
+        "name": "Stranger",
+        "email": "someone@example.invalid",
+        "subject": "Notice: by someone else"
+      },
+      {
+        "sha": "dddddddddddddddddddddddddddddddddddddddd",
+        "when": "2026-02-01T10:00:00+09:30",
+        "name": "x",
+        "email": "123+fakeuser@users.noreply.github.com",
+        "subject": "Notice:noreplyé "
+      },
+      {
+        "sha": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "when": "2026-01-01T00:00:00Z",
+        "name": "Fake Person",
+        "email": "someone@example.invalid",
+        "subject": "Not a notice: fix"
+      },
+      {
+        "sha": "ffffffffffffffffffffffffffffffffffffffff",
+        "when": "2026-03-02T02:00:00+00:00",
+        "name": "F. Person",
+        "email": "someone@example.invalid",
+        "subject": "Notice: same instant as the first"
+      },
+      {
+        "sha": "1234567",
+        "when": "2026-04-01T00:00:00+14:00",
+        "name": "Ben Russell",
+        "email": "someone@example.invalid",
+        "subject": "Notice: a default-identity name"
+      }
+    ],
+    "hand": [
+      {
+        "n": 3,
+        "date": "2026-05",
+        "title": "Light moved",
+        "body": "The light at the point moved.",
+        "cite": "NtM 1/26"
+      },
+      {
+        "tag": "X1",
+        "repo": "flag",
+        "title": "With tag",
+        "url": "https://example.invalid/x",
+        "body": ""
+      },
+      {
+        "n": 0,
+        "title": "zero"
+      },
+      {
+        "n": null,
+        "title": "no n"
+      },
+      {
+        "tag": 7,
+        "date": null
+      },
+      {},
+      "not a dict",
+      {
+        "tag": "X1",
+        "repo": "flag"
+      }
+    ],
+    "token": null,
+    "owner": "FakeUser",
+    "profile_repo": "FakeUser",
+    "identity": {
+      "login": "FakeUser",
+      "names": [
+        "Fake Person",
+        "F. Person"
+      ],
+      "emails": [
+        "fake.person@example.invalid"
+      ],
+      "bots": [
+        "Claude"
+      ]
+    },
+    "cached": null,
+    "name": "notices_no_releases",
+    "flagship": "empty",
+    "responses": {
+      "repos/FakeUser/flag/releases?per_page=100": [
+        {
+          "tag_name": "v0.3.0",
+          "name": "  Third  ",
+          "published_at": "2026-07-01T12:00:00Z",
+          "html_url": "https://example.invalid/v3"
+        },
+        {
+          "tag_name": "v0.4.0-draft",
+          "draft": true,
+          "published_at": "2026-08-01T00:00:00Z"
+        },
+        {
+          "tag_name": "v0.2.0",
+          "name": null,
+          "published_at": null,
+          "created_at": "2026-06-01T00:00:00Z"
+        },
+        {
+          "tag_name": null,
+          "name": "untagged"
+        },
+        {
+          "tag_name": "v0.1.0",
+          "name": "",
+          "published_at": "2026-03-01T00:00:00Z",
+          "html_url": null
+        }
+      ],
+      "repos/FakeUser/empty/releases?per_page=100": []
+    }
+  },
+  {
+    "kind": "notices",
+    "ed": {
+      "project": "fakepkg",
+      "version": "0.2.0",
+      "date": "2026-06-01",
+      "releases": 5,
+      "status": "beta",
+      "wheels": [
+        "cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64",
+        "cp312-abi3-macosx_11_0_arm64",
+        "py3-none-any",
+        "cp311-cp311-win_amd64"
+      ],
+      "uploads": [
+        {
+          "version": "0.0.1",
+          "date": "2025-12-31",
+          "time": "2025-12-31T23:59:59"
+        },
+        {
+          "version": "0.1.5",
+          "date": "2026-03-01",
+          "time": "2026-03-01T09:00:00"
+        },
+        {
+          "version": "0.1.0",
+          "date": "2026-03-01",
+          "time": "2026-03-01T10:00:00"
+        },
+        {
+          "version": "0.2.0",
+          "date": "2026-06-01",
+          "time": "2026-06-01T09:00:00"
+        }
+      ],
+      "stale": false
+    },
+    "commits": [
+      {
+        "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "when": "2026-03-02T02:00:00+00:00",
+        "name": "Fake Person",
+        "email": "someone@example.invalid",
+        "subject": "Notice:  later string, earlier instant? no: later"
+      },
+      {
+        "sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "when": "2026-03-01T23:00:00-05:00",
+        "name": "Nobody",
+        "email": "fake.person@example.invalid",
+        "subject": "Notice: by address, evening local"
+      },
+      {
+        "sha": "cccccccccccccccccccccccccccccccccccccccc",
+        "when": "2026-03-01T20:00:00-05:00",
+        "name": "Stranger",
+        "email": "someone@example.invalid",
+        "subject": "Notice: by someone else"
+      },
+      {
+        "sha": "dddddddddddddddddddddddddddddddddddddddd",
+        "when": "2026-02-01T10:00:00+09:30",
+        "name": "x",
+        "email": "123+fakeuser@users.noreply.github.com",
+        "subject": "Notice:noreplyé "
+      },
+      {
+        "sha": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "when": "2026-01-01T00:00:00Z",
+        "name": "Fake Person",
+        "email": "someone@example.invalid",
+        "subject": "Not a notice: fix"
+      },
+      {
+        "sha": "ffffffffffffffffffffffffffffffffffffffff",
+        "when": "2026-03-02T02:00:00+00:00",
+        "name": "F. Person",
+        "email": "someone@example.invalid",
+        "subject": "Notice: same instant as the first"
+      },
+      {
+        "sha": "1234567",
+        "when": "2026-04-01T00:00:00+14:00",
+        "name": "Ben Russell",
+        "email": "someone@example.invalid",
+        "subject": "Notice: a default-identity name"
+      }
+    ],
+    "hand": [
+      {
+        "n": 3,
+        "date": "2026-05",
+        "title": "Light moved",
+        "body": "The light at the point moved.",
+        "cite": "NtM 1/26"
+      },
+      {
+        "tag": "X1",
+        "repo": "flag",
+        "title": "With tag",
+        "url": "https://example.invalid/x",
+        "body": ""
+      },
+      {
+        "n": 0,
+        "title": "zero"
+      },
+      {
+        "n": null,
+        "title": "no n"
+      },
+      {
+        "tag": 7,
+        "date": null
+      },
+      {},
+      "not a dict",
+      {
+        "tag": "X1",
+        "repo": "flag"
+      }
+    ],
+    "token": null,
+    "owner": "FakeUser",
+    "profile_repo": "FakeUser",
+    "identity": {
+      "login": "FakeUser",
+      "names": [
+        "Fake Person",
+        "F. Person"
+      ],
+      "emails": [
+        "fake.person@example.invalid"
+      ],
+      "bots": [
+        "Claude"
+      ]
+    },
+    "cached": [
+      {
+        "repo": "flag",
+        "tag": "v0.0.9",
+        "date": "2025-01-01",
+        "title": "old",
+        "url": "",
+        "source": "release"
+      },
+      {
+        "repo": "flag",
+        "tag": "c0ffee0",
+        "date": "2025-01-02",
+        "title": "c",
+        "url": "",
+        "source": "commit"
+      },
+      {
+        "repo": "flag",
+        "tag": "v0.0.8",
+        "date": null,
+        "title": "p",
+        "url": "",
+        "source": "pypi"
+      }
+    ],
+    "name": "notices_down_cached",
+    "flagship": "down",
+    "responses": {
+      "repos/FakeUser/flag/releases?per_page=100": [
+        {
+          "tag_name": "v0.3.0",
+          "name": "  Third  ",
+          "published_at": "2026-07-01T12:00:00Z",
+          "html_url": "https://example.invalid/v3"
+        },
+        {
+          "tag_name": "v0.4.0-draft",
+          "draft": true,
+          "published_at": "2026-08-01T00:00:00Z"
+        },
+        {
+          "tag_name": "v0.2.0",
+          "name": null,
+          "published_at": null,
+          "created_at": "2026-06-01T00:00:00Z"
+        },
+        {
+          "tag_name": null,
+          "name": "untagged"
+        },
+        {
+          "tag_name": "v0.1.0",
+          "name": "",
+          "published_at": "2026-03-01T00:00:00Z",
+          "html_url": null
+        }
+      ],
+      "repos/FakeUser/empty/releases?per_page=100": []
+    }
+  },
+  {
+    "kind": "notices",
+    "ed": {
+      "project": "fakepkg",
+      "version": "0.2.0",
+      "date": "2026-06-01",
+      "releases": 5,
+      "status": "beta",
+      "wheels": [
+        "cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64",
+        "cp312-abi3-macosx_11_0_arm64",
+        "py3-none-any",
+        "cp311-cp311-win_amd64"
+      ],
+      "uploads": [
+        {
+          "version": "0.0.1",
+          "date": "2025-12-31",
+          "time": "2025-12-31T23:59:59"
+        },
+        {
+          "version": "0.1.5",
+          "date": "2026-03-01",
+          "time": "2026-03-01T09:00:00"
+        },
+        {
+          "version": "0.1.0",
+          "date": "2026-03-01",
+          "time": "2026-03-01T10:00:00"
+        },
+        {
+          "version": "0.2.0",
+          "date": "2026-06-01",
+          "time": "2026-06-01T09:00:00"
+        }
+      ],
+      "stale": false
+    },
+    "commits": [
+      {
+        "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "when": "2026-03-02T02:00:00+00:00",
+        "name": "Fake Person",
+        "email": "someone@example.invalid",
+        "subject": "Notice:  later string, earlier instant? no: later"
+      },
+      {
+        "sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "when": "2026-03-01T23:00:00-05:00",
+        "name": "Nobody",
+        "email": "fake.person@example.invalid",
+        "subject": "Notice: by address, evening local"
+      },
+      {
+        "sha": "cccccccccccccccccccccccccccccccccccccccc",
+        "when": "2026-03-01T20:00:00-05:00",
+        "name": "Stranger",
+        "email": "someone@example.invalid",
+        "subject": "Notice: by someone else"
+      },
+      {
+        "sha": "dddddddddddddddddddddddddddddddddddddddd",
+        "when": "2026-02-01T10:00:00+09:30",
+        "name": "x",
+        "email": "123+fakeuser@users.noreply.github.com",
+        "subject": "Notice:noreplyé "
+      },
+      {
+        "sha": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "when": "2026-01-01T00:00:00Z",
+        "name": "Fake Person",
+        "email": "someone@example.invalid",
+        "subject": "Not a notice: fix"
+      },
+      {
+        "sha": "ffffffffffffffffffffffffffffffffffffffff",
+        "when": "2026-03-02T02:00:00+00:00",
+        "name": "F. Person",
+        "email": "someone@example.invalid",
+        "subject": "Notice: same instant as the first"
+      },
+      {
+        "sha": "1234567",
+        "when": "2026-04-01T00:00:00+14:00",
+        "name": "Ben Russell",
+        "email": "someone@example.invalid",
+        "subject": "Notice: a default-identity name"
+      }
+    ],
+    "hand": [
+      {
+        "n": 3,
+        "date": "2026-05",
+        "title": "Light moved",
+        "body": "The light at the point moved.",
+        "cite": "NtM 1/26"
+      },
+      {
+        "tag": "X1",
+        "repo": "flag",
+        "title": "With tag",
+        "url": "https://example.invalid/x",
+        "body": ""
+      },
+      {
+        "n": 0,
+        "title": "zero"
+      },
+      {
+        "n": null,
+        "title": "no n"
+      },
+      {
+        "tag": 7,
+        "date": null
+      },
+      {},
+      "not a dict",
+      {
+        "tag": "X1",
+        "repo": "flag"
+      }
+    ],
+    "token": null,
+    "owner": "FakeUser",
+    "profile_repo": "FakeUser",
+    "identity": {
+      "login": "FakeUser",
+      "names": [
+        "Fake Person",
+        "F. Person"
+      ],
+      "emails": [
+        "fake.person@example.invalid"
+      ],
+      "bots": [
+        "Claude"
+      ]
+    },
+    "cached": [
+      {
+        "repo": "flag",
+        "tag": "c0ffee0",
+        "date": "2025-01-02",
+        "title": "c",
+        "url": "",
+        "source": "commit"
+      }
+    ],
+    "name": "notices_down_no_cache",
+    "flagship": "down",
+    "responses": {
+      "repos/FakeUser/flag/releases?per_page=100": [
+        {
+          "tag_name": "v0.3.0",
+          "name": "  Third  ",
+          "published_at": "2026-07-01T12:00:00Z",
+          "html_url": "https://example.invalid/v3"
+        },
+        {
+          "tag_name": "v0.4.0-draft",
+          "draft": true,
+          "published_at": "2026-08-01T00:00:00Z"
+        },
+        {
+          "tag_name": "v0.2.0",
+          "name": null,
+          "published_at": null,
+          "created_at": "2026-06-01T00:00:00Z"
+        },
+        {
+          "tag_name": null,
+          "name": "untagged"
+        },
+        {
+          "tag_name": "v0.1.0",
+          "name": "",
+          "published_at": "2026-03-01T00:00:00Z",
+          "html_url": null
+        }
+      ],
+      "repos/FakeUser/empty/releases?per_page=100": []
+    }
+  },
+  {
+    "kind": "notices",
+    "ed": null,
+    "commits": [
+      {
+        "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "when": "2026-03-02T02:00:00+00:00",
+        "name": "Fake Person",
+        "email": "someone@example.invalid",
+        "subject": "Notice:  later string, earlier instant? no: later"
+      },
+      {
+        "sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "when": "2026-03-01T23:00:00-05:00",
+        "name": "Nobody",
+        "email": "fake.person@example.invalid",
+        "subject": "Notice: by address, evening local"
+      },
+      {
+        "sha": "cccccccccccccccccccccccccccccccccccccccc",
+        "when": "2026-03-01T20:00:00-05:00",
+        "name": "Stranger",
+        "email": "someone@example.invalid",
+        "subject": "Notice: by someone else"
+      },
+      {
+        "sha": "dddddddddddddddddddddddddddddddddddddddd",
+        "when": "2026-02-01T10:00:00+09:30",
+        "name": "x",
+        "email": "123+fakeuser@users.noreply.github.com",
+        "subject": "Notice:noreplyé "
+      },
+      {
+        "sha": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "when": "2026-01-01T00:00:00Z",
+        "name": "Fake Person",
+        "email": "someone@example.invalid",
+        "subject": "Not a notice: fix"
+      },
+      {
+        "sha": "ffffffffffffffffffffffffffffffffffffffff",
+        "when": "2026-03-02T02:00:00+00:00",
+        "name": "F. Person",
+        "email": "someone@example.invalid",
+        "subject": "Notice: same instant as the first"
+      },
+      {
+        "sha": "1234567",
+        "when": "2026-04-01T00:00:00+14:00",
+        "name": "Ben Russell",
+        "email": "someone@example.invalid",
+        "subject": "Notice: a default-identity name"
+      }
+    ],
+    "hand": [],
+    "token": null,
+    "owner": "FakeUser",
+    "profile_repo": "FakeUser",
+    "identity": null,
+    "cached": null,
+    "name": "notices_down_no_pypi",
+    "flagship": "down",
+    "responses": {
+      "repos/FakeUser/flag/releases?per_page=100": [
+        {
+          "tag_name": "v0.3.0",
+          "name": "  Third  ",
+          "published_at": "2026-07-01T12:00:00Z",
+          "html_url": "https://example.invalid/v3"
+        },
+        {
+          "tag_name": "v0.4.0-draft",
+          "draft": true,
+          "published_at": "2026-08-01T00:00:00Z"
+        },
+        {
+          "tag_name": "v0.2.0",
+          "name": null,
+          "published_at": null,
+          "created_at": "2026-06-01T00:00:00Z"
+        },
+        {
+          "tag_name": null,
+          "name": "untagged"
+        },
+        {
+          "tag_name": "v0.1.0",
+          "name": "",
+          "published_at": "2026-03-01T00:00:00Z",
+          "html_url": null
+        }
+      ],
+      "repos/FakeUser/empty/releases?per_page=100": []
+    }
+  }
+]
