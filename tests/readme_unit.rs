@@ -18,11 +18,12 @@ fn env() -> Env<'static> {
     }
 }
 
-/// `setUp`: the committed chart.toml and assets/stats.json.
+/// `setUp`: the committed chart.toml and the pinned tests/fixtures/stats.json (as the Python; the live
+/// assets/stats.json is rewritten weekly, so assertions on its values would break every week).
 fn load() -> (Value, Value) {
     readme::load(
         &root().join("chart.toml"),
-        &root().join("assets").join("stats.json"),
+        &root().join("tests").join("fixtures").join("stats.json"),
     )
     .unwrap()
 }
@@ -120,7 +121,7 @@ fn blocks_and_inline_are_idempotent() {
         "<!-- n:account_since -->{}<!-- /n -->",
         to_str(&f["account_since"])
     )));
-    assert!(once.contains("<!-- n:repo_count -->22<!-- /n -->"));
+    assert!(once.contains("<!-- n:repo_count -->21<!-- /n -->"));
     assert!(
         once.contains("<!-- picture:hero:start -->\n<picture>\n<source media="),
         "bare pictures are wrapped"
