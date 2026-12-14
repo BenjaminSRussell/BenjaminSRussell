@@ -815,6 +815,342 @@ pub fn tick(theme: &Theme) -> String {
     )
 }
 
+// ---- ported for sheet: footer ----
+
+/// `SLOOP_DETAIL[key]`: 31's sloop, part by part (hull, main, jib, mast, tiller).
+pub fn sloop_detail(key: &str) -> &'static str {
+    match key {
+        "hull" => "M-17 -2L-14 4L10 4L18 -6Q0 -1 -17 -2Z",
+        "main" => "M3 -39Q-9 -24 -15 -7L3.5 -7Z",
+        "jib" => "M2.5 -34L17.5 -6L5 -8Z",
+        "mast" => "M4 -3L2.5 -40",
+        "tiller" => "M-17 -2L-21 -4",
+        _ => "",
+    }
+}
+
+/// `serpent(theme)`: 31's creature, parts classed hump-1 / hump-2 / head / eye.
+pub fn serpent(theme: &Theme) -> String {
+    let eye = if theme.edition == "night" {
+        theme.accent
+    } else {
+        theme.ink
+    };
+    format!(
+        "<g class=\"serpent\" fill=\"none\"><path class=\"hump-1\" d=\"M-96 0c8 -10 18 -10 26 0\" {}/><path class=\"hump-2\" d=\"M-58 0c10 -20 28 -20 40 0\" {}/><path class=\"head\" d=\"M-6 0c8 -30 22 -40 34 -34q6 3 8 10\" {}/><circle class=\"eye\" cx=\"24\" cy=\"-32\" r=\"1.3\" fill=\"{eye}\"/></g>",
+        stroke("PEN", theme.ink),
+        stroke("LINE", theme.ink),
+        stroke("BRUSH", theme.ink)
+    )
+}
+
+/// `frame(w, h, theme, kind, gaps, rules, bar)` for every kind ("minute-bars", "double", "none", "broken"),
+/// gaps = [(side, a, b)] honoured by "broken" only.
+pub fn frame_kind(
+    w: i64,
+    h: i64,
+    theme: &Theme,
+    kind: &str,
+    gaps: &[(&str, f64, f64)],
+    rules: (i64, i64),
+    bar: i64,
+) -> String {
+    if kind == "none" {
+        return String::new();
+    }
+    let (r0, r1) = rules;
+    let (wf, hf) = (w as f64, h as f64);
+    let gaps: Vec<(&str, f64, f64)> = if kind == "broken" {
+        gaps.to_vec()
+    } else {
+        Vec::new()
+    };
+    let mut out = String::new();
+    for (inset, key, o) in [(r0, "LINE", 0.9), (r1, "HAIR", 0.6)] {
+        let ins = inset as f64;
+        let mut d = String::new();
+        for side in ["top", "right", "bottom", "left"] {
+            let horiz = side == "top" || side == "bottom";
+            let (lo, hi, fixed_c) = if horiz {
+                (ins, wf - ins, if side == "top" { ins } else { hf - ins })
+            } else {
+                (ins, hf - ins, if side == "left" { ins } else { wf - ins })
+            };
+            let axis = |t: f64| if horiz { (t, fixed_c) } else { (fixed_c, t) };
+            let mut cuts: Vec<(f64, f64)> = gaps
+                .iter()
+                .filter(|g| g.0 == side)
+                .map(|g| (lo.max(g.1), hi.min(g.2)))
+                .collect();
+            cuts.sort_by(|a, b| a.partial_cmp(b).unwrap());
+            let mut cur = lo;
+            let mut runs = Vec::new();
+            for (a, b) in cuts {
+                if a > cur {
+                    runs.push((axis(cur), axis(a)));
+                }
+                cur = cur.max(b);
+            }
+            if cur < hi {
+                runs.push((axis(cur), axis(hi)));
+            }
+            for ((ax, ay), (bx, by)) in runs {
+                d.push_str(&format!("M{} {}L{} {}", fmt(ax), fmt(ay), fmt(bx), fmt(by)));
+            }
+        }
+        out.push_str(&path(&d, &stroke_c(key, theme.ink, o, "butt")));
+    }
+    if kind == "minute-bars" || kind == "broken" {
+        let band = (r1 - r0) as f64;
+        let mut d = String::new();
+        for y in [r0, h - r1] {
+            let (mut i, mut x) = (0, r1);
+            while x + bar <= w - r1 {
+                let (xf, yf) = (x as f64, y as f64);
+                if i % 2 == 0
+                    && !gaps.iter().any(|(s, a, b)| {
+                        (*s == "top" || *s == "bottom")
+                            && ((yf < hf / 2.0) == (*s == "top"))
+                            && *a < (x + bar) as f64
+                            && *b > xf
+                    })
+                {
+                    d.push_str(&format!(
+                        "M{} {}h{bar}v{}h-{bar}z",
+                        fmt(xf),
+                        fmt(yf),
+                        fmt(band)
+                    ));
+                }
+                x += bar;
+                i += 1;
+            }
+        }
+        for x in [r0, w - r1] {
+            let (mut i, mut y) = (0, r1);
+            while y + bar <= h - r1 {
+                let (xf, yf) = (x as f64, y as f64);
+                if i % 2 == 0
+                    && !gaps.iter().any(|(s, a, b)| {
+                        (*s == "left" || *s == "right")
+                            && ((xf < wf / 2.0) == (*s == "left"))
+                            && *a < (y + bar) as f64
+                            && *b > yf
+                    })
+                {
+                    d.push_str(&format!(
+                        "M{} {}h{}v{bar}h-{}z",
+                        fmt(xf),
+                        fmt(yf),
+                        fmt(band),
+                        fmt(band)
+                    ));
+                }
+                y += bar;
+                i += 1;
+            }
+        }
+        out.push_str(&format!(
+            "<path d=\"{d}\" fill=\"{}\" fill-opacity=\"{}\"/>",
+            theme.ink,
+            op(0.85)
+        ));
+    }
+    out
+}
+
+/// `_clip_seg_convex(a, b, poly)`: Cyrus–Beck clip of a→b to a convex polygon.
+fn clip_seg_convex(a: Pt, b: Pt, poly: &[Pt]) -> Option<(Pt, Pt)> {
+    let (mut t0, mut t1) = (0.0f64, 1.0f64);
+    let n = poly.len();
+    let sign = if polygon_area(poly) > 0.0 { 1.0 } else { -1.0 };
+    let (dx, dy) = (b.0 - a.0, b.1 - a.1);
+    for i in 0..n {
+        let (p, q) = (poly[i], poly[(i + 1) % n]);
+        let (ex, ey) = (q.0 - p.0, q.1 - p.1);
+        let (nx, ny) = (-ey * sign, ex * sign);
+        let num = nx * (a.0 - p.0) + ny * (a.1 - p.1);
+        let den = nx * dx + ny * dy;
+        if den.abs() < 1e-12 {
+            if num < 0.0 {
+                return None;
+            }
+            continue;
+        }
+        let t = -num / den;
+        if den > 0.0 {
+            t0 = if t > t0 { t } else { t0 };
+        } else {
+            t1 = if t < t1 { t } else { t1 };
+        }
+        if t0 > t1 {
+            return None;
+        }
+    }
+    Some((
+        (a.0 + dx * t0, a.1 + dy * t0),
+        (a.0 + dx * t1, a.1 + dy * t1),
+    ))
+}
+
+/// `hatch_lines(poly, spacing, angle, jit, overshoot)` (angle jitter 1.5°, spacing jitter 12 %).
+pub fn hatch_lines(
+    poly: &[Pt],
+    spacing: f64,
+    angle: f64,
+    jit: &mut Jitter,
+    overshoot: f64,
+) -> Vec<(Pt, Pt, f64)> {
+    let (angle_jitter, spacing_jitter) = (1.5, 0.12);
+    let xmin = poly.iter().map(|p| p.0).fold(f64::INFINITY, f64::min);
+    let xmax = poly.iter().map(|p| p.0).fold(f64::NEG_INFINITY, f64::max);
+    let ymin = poly.iter().map(|p| p.1).fold(f64::INFINITY, f64::min);
+    let ymax = poly.iter().map(|p| p.1).fold(f64::NEG_INFINITY, f64::max);
+    let (cx, cy) = ((xmin + xmax) / 2.0, (ymin + ymax) / 2.0);
+    let (ex, ey) = (xmax - xmin, ymax - ymin);
+    // math.hypot, correctly rounded: sqrt of the exact sum for integral extents
+    let r = (ex * ex + ey * ey).sqrt() / 2.0 + spacing;
+    let mut out = Vec::new();
+    let mut t = -r;
+    while t <= r {
+        let a = (angle + jit.offset(angle_jitter)).to_radians();
+        let (dxl, dyl) = (a.cos(), a.sin());
+        let (nx, ny) = (-dyl, dxl);
+        let p = (cx + nx * t, cy + ny * t);
+        let aa = (p.0 - dxl * r * 1.5, p.1 - dyl * r * 1.5);
+        let bb = (p.0 + dxl * r * 1.5, p.1 + dyl * r * 1.5);
+        if let Some(((mut ax, mut ay), (mut bx, mut by))) = clip_seg_convex(aa, bb, poly) {
+            let (e0, e1) = (jit.offset(overshoot), jit.offset(overshoot));
+            ax -= dxl * e0;
+            ay -= dyl * e0;
+            bx += dxl * e1;
+            by += dyl * e1;
+            let o = jit.uniform(0.40, 0.50);
+            out.push(((ax, ay), (bx, by), o));
+        }
+        t += spacing * (1.0 + jit.offset(spacing_jitter));
+    }
+    out
+}
+
+/// `hatch_paths(lines, attrs_for)`: one `<path>` per opacity bucket (.40 .43 .47 .50).
+pub fn hatch_paths(lines: &[(Pt, Pt, f64)], attrs_for: &dyn Fn(f64) -> String) -> String {
+    let buckets = [0.40, 0.43, 0.47, 0.50];
+    let mut groups: Vec<(f64, String)> = Vec::new();
+    for &((ax, ay), (bx, by), o) in lines {
+        let mut b = buckets[0];
+        for q in buckets {
+            if (q - o).abs() < (b - o).abs() {
+                b = q;
+            }
+        }
+        let seg = format!("M{} {}L{} {}", fmt(ax), fmt(ay), fmt(bx), fmt(by));
+        match groups.iter_mut().find(|g| g.0 == b) {
+            Some(g) => g.1.push_str(&seg),
+            None => groups.push((b, seg)),
+        }
+    }
+    groups.sort_by(|a, b| a.0.partial_cmp(&b.0).unwrap());
+    groups
+        .iter()
+        .map(|(b, d)| path(d, &attrs_for(*b)))
+        .collect()
+}
+
+/// `hatch(rect, theme, jit, kind, clip_id)` → (defs, body): hand-ruled hatch over (x, y, w, h).
+pub fn hatch_rect(
+    rect: (f64, f64, f64, f64),
+    theme: &Theme,
+    jit: &mut Jitter,
+    kind: &str,
+    clip_id: &str,
+) -> (String, String) {
+    let (spacing, angle) = if kind == "foul" {
+        (6.0, -45.0)
+    } else {
+        (8.0, -45.0)
+    };
+    let ink = if kind == "unsurveyed" {
+        theme.unsurveyed
+    } else {
+        theme.ink2
+    };
+    let (x, y, w, h) = rect;
+    // a rectangle is convex: clipped geometrically, no clipPath (`clip_id` names the concave fallback only)
+    let _ = clip_id;
+    let poly = [(x, y), (x + w, y), (x + w, y + h), (x, y + h)];
+    let lines = hatch_lines(&poly, spacing, angle, jit, 2.0);
+    (
+        String::new(),
+        hatch_paths(&lines, &|b| stroke_c("PEN", ink, b, "butt")),
+    )
+}
+
+// ---- ported for sheet: soundings ----
+
+/// `field.monotone_path(pts, baseline)`: Fritsch–Carlson monotone cubic through points of increasing x, one-decimal
+/// coordinates; with a baseline the path closes down to it (a filled tide curve).
+pub fn monotone_path(pts: &[Pt], baseline: Option<f64>) -> String {
+    let n = pts.len();
+    if n == 0 {
+        return String::new();
+    }
+    if n == 1 {
+        return format!("M{} {}", fmt(pts[0].0), fmt(pts[0].1));
+    }
+    let xs: Vec<f64> = pts.iter().map(|p| p.0).collect();
+    let ys: Vec<f64> = pts.iter().map(|p| p.1).collect();
+    let dx: Vec<f64> = (0..n - 1).map(|i| xs[i + 1] - xs[i]).collect();
+    let dy: Vec<f64> = (0..n - 1).map(|i| ys[i + 1] - ys[i]).collect();
+    let delta: Vec<f64> = (0..n - 1)
+        .map(|i| if dx[i] != 0.0 { dy[i] / dx[i] } else { 0.0 })
+        .collect();
+    let mut m = vec![0.0f64; n];
+    m[0] = delta[0];
+    m[n - 1] = delta[n - 2];
+    for i in 1..n - 1 {
+        if delta[i - 1] * delta[i] <= 0.0 {
+            m[i] = 0.0;
+        } else {
+            let (w1, w2) = (2.0 * dx[i] + dx[i - 1], dx[i] + 2.0 * dx[i - 1]);
+            m[i] = (w1 + w2) / (w1 / delta[i - 1] + w2 / delta[i]);
+        }
+    }
+    for i in 0..n - 1 {
+        if delta[i] == 0.0 {
+            m[i] = 0.0;
+            m[i + 1] = 0.0;
+        } else {
+            let (a, b) = (m[i] / delta[i], m[i + 1] / delta[i]);
+            let s = a * a + b * b;
+            if s > 9.0 {
+                let t = 3.0 / s.sqrt();
+                m[i] = t * a * delta[i];
+                m[i + 1] = t * b * delta[i];
+            }
+        }
+    }
+    let mut out = format!("M{} {}", fmt(xs[0]), fmt(ys[0]));
+    for i in 0..n - 1 {
+        let h = dx[i];
+        let c1 = (xs[i] + h / 3.0, ys[i] + m[i] * h / 3.0);
+        let c2 = (xs[i + 1] - h / 3.0, ys[i + 1] - m[i + 1] * h / 3.0);
+        out.push_str(&format!(
+            "C{} {} {} {} {} {}",
+            fmt(c1.0),
+            fmt(c1.1),
+            fmt(c2.0),
+            fmt(c2.1),
+            fmt(xs[i + 1]),
+            fmt(ys[i + 1])
+        ));
+    }
+    if let Some(b) = baseline {
+        out.push_str(&format!("V{}H{}Z", fmt(b), fmt(xs[0])));
+    }
+    out
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
