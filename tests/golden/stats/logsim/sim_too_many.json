@@ -1,0 +1,3 @@
+{
+ "raises": "ValueError: log has 11 entries; the sheet refuses more than 10"
+}

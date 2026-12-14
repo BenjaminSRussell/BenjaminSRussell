@@ -128,7 +128,7 @@ pub fn resolve_times(
     Ok(out)
 }
 
-fn simulate(
+fn simulate_core(
     profile: &Value,
     entries: &[Value],
     hosts: i128,
@@ -226,7 +226,7 @@ pub fn rows(log: &Value) -> PyResult<(Vec<Row>, String, String)> {
         None
     };
     let measured = truthy(get(log, "measured"));
-    let rows = simulate(profile, entries, hosts, start_s.as_deref(), measured)?;
+    let rows = simulate_core(profile, entries, hosts, start_s.as_deref(), measured)?;
     let start = match start_s {
         Some(s) => s,
         None => rows
@@ -279,7 +279,7 @@ mod gate {
         PyErr::other(format!("TypeError: {m}"))
     }
 
-    fn fval(f: f64) -> Value {
+    pub(super) fn fval(f: f64) -> Value {
         py::val(crate::pyfmt::Num::F(f))
     }
 
@@ -288,7 +288,7 @@ mod gate {
     }
 
     /// `math.ceil(f)` as an int.
-    fn ceil(f: f64) -> PyResult<i128> {
+    pub(super) fn ceil(f: f64) -> PyResult<i128> {
         if f.is_nan() {
             Err(PyErr::value("cannot convert float NaN to integer"))
         } else if f.is_infinite() {
@@ -329,7 +329,7 @@ mod gate {
         if b > a { b } else { a }
     }
 
-    fn rate_of(profile: &Value, hosts: i128) -> PyResult<f64> {
+    pub(super) fn rate_of(profile: &Value, hosts: i128) -> PyResult<f64> {
         let mut r = py::float(py::get_or(profile, "rate_rps", &fval(MAX_RPS))?)?;
         let permits = get(profile, "permits")?;
         let p95 = py::float(py::or(get(profile, "p95_fetch_ms")?, &Value::from(0)))? / 1000.0;
@@ -346,7 +346,7 @@ mod gate {
         ))
     }
 
-    fn position(t: i128, profile: &Value, hosts: i128) -> PyResult<f64> {
+    pub(super) fn position(t: i128, profile: &Value, hosts: i128) -> PyResult<f64> {
         if t <= 0 {
             return Ok(0.0);
         }
@@ -366,7 +366,7 @@ mod gate {
         })
     }
 
-    fn t_complete(profile: &Value, hosts: i128) -> PyResult<Option<f64>> {
+    pub(super) fn t_complete(profile: &Value, hosts: i128) -> PyResult<Option<f64>> {
         let total = get(profile, "urls_total")?;
         if !truthy(total) {
             return Ok(None);
@@ -384,7 +384,7 @@ mod gate {
         }))
     }
 
-    fn in_flight(profile: &Value, hosts: i128) -> PyResult<Option<i128>> {
+    pub(super) fn in_flight(profile: &Value, hosts: i128) -> PyResult<Option<i128>> {
         let p95 = get(profile, "p95_fetch_ms")?;
         if p95.is_null() {
             return Ok(None);
@@ -406,7 +406,7 @@ mod gate {
     }
 
     /// `start[a:b]` for the start time.
-    fn slice(v: &Value, a: usize, b: usize) -> PyResult<String> {
+    pub(super) fn slice(v: &Value, a: usize, b: usize) -> PyResult<String> {
         match v {
             Value::String(s) => Ok(char_slice(s, a, b)),
             Value::Array(_) => Err(type_err(
@@ -429,7 +429,7 @@ mod gate {
         Ok(to_str(py::get_or(e, "time", &Value::from(""))?))
     }
 
-    fn resolve_times(
+    pub(super) fn resolve_times(
         entries: &[Value],
         profile: &Value,
         start: &Value,
@@ -773,3 +773,397 @@ mod gate {
 }
 
 pub use gate::check_log;
+
+// ---------------------------------------------------------------- the rest of logsim.py (build_stats, the sheets)
+//
+// `simulate` with the row text, `fill`, `health_text`, `wind`, `elapsed_label`, `rows_to_dict` and `default_log`,
+// over the gate's Python-exact arithmetic. Stored numbers stay JSON values, as in the Python.
+
+use crate::pyfmt::float_value;
+use crate::pyops as py;
+use serde_json::{Map, json};
+
+/// `logsim.Row` with every field: `kind`, `log`, `speed` and `wind` are whatever the entry or the arithmetic
+/// gave (a measured log keeps its stored values verbatim).
+#[derive(Debug, Clone, PartialEq)]
+pub struct LogRow {
+    pub time: String,
+    pub t: Option<i128>,
+    pub kind: Value,
+    pub text: String,
+    pub log: Value,
+    pub speed: Value,
+    pub wind: Value,
+    pub in_flight: Option<i128>,
+}
+
+fn int_value(i: i128) -> Value {
+    match i64::try_from(i) {
+        Ok(x) => Value::from(x),
+        Err(_) => match u64::try_from(i) {
+            Ok(u) => Value::from(u),
+            Err(_) => float_value(i as f64),
+        },
+    }
+}
+
+fn type_err(m: String) -> PyErr {
+    PyErr::other(format!("TypeError: {m}"))
+}
+
+/// `in_flight(profile, hosts)`: `ceil(rate × p95)`, Little's law; `None` without a p95.
+pub fn in_flight(profile: &Value, hosts: i128) -> PyResult<Option<i128>> {
+    gate::in_flight(profile, hosts)
+}
+
+/// `wind(profile)`: the WIND column from the measured ratios; `""` when the profile carries none.
+pub fn wind(profile: &Value) -> PyResult<String> {
+    let keys = ["timeout_ratio", "failed_ratio", "r429_ratio"];
+    let mut any = false;
+    for k in keys {
+        if py::has_key(profile, k)? {
+            any = true;
+            break;
+        }
+    }
+    if !any {
+        return Ok(String::new());
+    }
+    let zero = Value::from(0);
+    let timeout = py::float(py::get_or(profile, "timeout_ratio", &zero)?)?;
+    let failed = py::float(py::get_or(profile, "failed_ratio", &zero)?)?;
+    let r429 = py::float(py::get_or(profile, "r429_ratio", &zero)?)?;
+    // max(a, b, c): the first of the largest (NaN never compares greater).
+    let mut m = timeout;
+    for x in [failed, r429] {
+        if x > m {
+            m = x;
+        }
+    }
+    Ok(if r429 >= 0.01 {
+        "fresh · 429s"
+    } else if m >= 0.01 {
+        "fresh"
+    } else if timeout == 0.0 && r429 == 0.0 && failed == 0.0 {
+        "calm"
+    } else {
+        "light"
+    }
+    .to_string())
+}
+
+/// `elapsed_label(seconds)`: `"1h 44m"` or `"3m 05s"`.
+pub fn elapsed_label(seconds: f64) -> PyResult<String> {
+    if seconds.is_nan() {
+        return Err(PyErr::value("cannot convert float NaN to integer"));
+    }
+    if seconds.is_infinite() {
+        return Err(PyErr::other(
+            "OverflowError: cannot convert float infinity to integer",
+        ));
+    }
+    let s = seconds.round_ties_even() as i128;
+    let (h, m) = (s.div_euclid(3600), s.rem_euclid(3600).div_euclid(60));
+    Ok(if h != 0 {
+        format!("{h}h {m:02}m")
+    } else {
+        format!("{m}m {:02}s", s.rem_euclid(60))
+    })
+}
+
+/// Digits of a formatted number with `,` between thousands in its leading integer part.
+fn group_leading(s: &str) -> String {
+    let (sign, body) = match s.strip_prefix('-') {
+        Some(b) => ("-", b),
+        None => ("", s),
+    };
+    let n = body.chars().take_while(|c| c.is_ascii_digit()).count();
+    if n == 0 {
+        return s.to_string();
+    }
+    let digits = &body[..n];
+    let mut out = String::new();
+    for (i, c) in digits.chars().enumerate() {
+        if i > 0 && (n - i).is_multiple_of(3) {
+            out.push(',');
+        }
+        out.push(c);
+    }
+    format!("{sign}{out}{}", &body[n..])
+}
+
+/// `f"{v:,}"`.
+fn comma(v: &Value) -> PyResult<String> {
+    match v {
+        Value::Bool(b) => Ok((*b as i32).to_string()),
+        Value::Number(_) => Ok(group_leading(&to_str(v))),
+        Value::String(_) => Err(PyErr::value("Cannot specify ',' with 's'.")),
+        _ => Err(type_err(format!(
+            "unsupported format string passed to {}.__format__",
+            type_name(v)
+        ))),
+    }
+}
+
+fn is_py_int(v: &Value) -> bool {
+    v.is_boolean() || v.is_i64() || v.is_u64()
+}
+
+/// `fill(text, ctx)`: `{key}` replaced by `ctx[key]` (thousands-grouped for the counts) unless it is `None`.
+pub fn fill(text: &Value, ctx: &Map<String, Value>) -> PyResult<String> {
+    static FIELD: std::sync::LazyLock<Regex> =
+        std::sync::LazyLock::new(|| Regex::new(r"\{(\w+)\}").unwrap());
+    let Value::String(text) = text else {
+        return Err(type_err(format!(
+            "expected string or bytes-like object, got '{}'",
+            type_name(text)
+        )));
+    };
+    let mut out = String::new();
+    let mut last = 0;
+    for c in FIELD.captures_iter(text) {
+        let m = c.get(0).unwrap();
+        let key = &c[1];
+        out.push_str(&text[last..m.start()]);
+        last = m.end();
+        match ctx.get(key) {
+            None | Some(Value::Null) => out.push_str(m.as_str()),
+            Some(v) => {
+                if is_py_int(v) && ["log", "urls_total", "permits", "fetched"].contains(&key) {
+                    out.push_str(&comma(v)?);
+                } else {
+                    out.push_str(&to_str(v));
+                }
+            }
+        }
+    }
+    out.push_str(&text[last..]);
+    Ok(out)
+}
+
+/// `health_text(profile, log, inflight)`: the position and the permits, plus what a measured p95 brings.
+pub fn health_text(profile: &Value, log: &Value, inflight: Option<i128>) -> PyResult<String> {
+    let mut parts = vec![format!("fetched {}", comma(log)?)];
+    let zero = Value::from(0);
+    if py::has_key(profile, "timeout_ratio")? || py::has_key(profile, "failed_ratio")? {
+        let t = py::float(py::get_or(profile, "timeout_ratio", &zero)?)?;
+        parts.push(format!("timeout {}", py::pct(&float_value(t), 0)?));
+        let f = py::float(py::get_or(profile, "failed_ratio", &zero)?)?;
+        parts.push(format!("failed {}", py::pct(&float_value(f), 1)?));
+    }
+    if !py::get(profile, "p95_fetch_ms")?.is_null() {
+        let v = py::int(py::index(profile, "p95_fetch_ms")?)?;
+        parts.push(format!("p95 {v} ms"));
+    }
+    if !py::get(profile, "wal_fsync_p95_ms")?.is_null() {
+        let v = py::int(py::index(profile, "wal_fsync_p95_ms")?)?;
+        parts.push(format!("wal fsync {v} ms"));
+    }
+    let permits = py::get(profile, "permits")?;
+    if truthy(permits) {
+        let p = group_thousands(py::int(permits)?);
+        parts.push(match inflight {
+            Some(i) => format!("{i} of {p} permits"),
+            None => format!("{p} permits"),
+        });
+    }
+    Ok(parts.join(" · "))
+}
+
+/// `simulate(profile, entries, hosts, start, context, measured)`: one row per entry. `start` is the Python
+/// argument as given (`None` or a falsy value means "from the entries").
+pub fn simulate(
+    profile: &Value,
+    entries: &[Value],
+    hosts: i128,
+    start: &Value,
+    context: Option<&Map<String, Value>>,
+    measured: bool,
+) -> PyResult<Vec<LogRow>> {
+    if entries.len() > MAX_ENTRIES {
+        return Err(PyErr::value(format!(
+            "log has {} entries; the sheet refuses more than {MAX_ENTRIES}",
+            entries.len()
+        )));
+    }
+    let start: Value = if truthy(start) {
+        start.clone()
+    } else {
+        let mut found: Option<String> = None;
+        for e in entries {
+            if py::eq(py::get(e, "kind")?, &Value::from("crawl")) {
+                found = Some(to_str(py::index(e, "time")?));
+                break;
+            }
+        }
+        match found.filter(|s| !s.is_empty()) {
+            Some(f) => Value::from(f),
+            None => {
+                let mut four = None;
+                for e in entries {
+                    let t = to_str(py::get_or(e, "time", &Value::from(""))?);
+                    if is_four_digits(&t) {
+                        four = Some(t);
+                        break;
+                    }
+                }
+                Value::from(four.unwrap_or_else(|| "0000".into()))
+            }
+        }
+    };
+    let r = gate::rate_of(profile, hosts)?;
+    let done = gate::t_complete(profile, hosts)?;
+    let flight = gate::in_flight(profile, hosts)?;
+    let w = wind(profile)?;
+    let times = gate::resolve_times(entries, profile, &start, hosts)?;
+    // resolve_times sliced `start` and read two ints from it, so it is a string here.
+    let start_s = to_str(&start);
+    let empty = Map::new();
+    let context = context.unwrap_or(&empty);
+    let mut rows = Vec::new();
+    for (e, t) in entries.iter().zip(times) {
+        let kind = py::get_or(e, "kind", &Value::from("out"))?.clone();
+        let mut log = Value::Null;
+        let mut speed = Value::Null;
+        let mut rw = Value::Null;
+        if let Some(tt) = t.filter(|t| *t >= 0) {
+            let p = gate::position(tt, profile, hosts)?;
+            if p.is_nan() {
+                return Err(PyErr::value("cannot convert float NaN to integer"));
+            }
+            if p.is_infinite() {
+                return Err(PyErr::other(
+                    "OverflowError: cannot convert float infinity to integer",
+                ));
+            }
+            log = int_value(p.round_ties_even() as i128);
+            if !(py::eq(&kind, &"cmd".into()) || py::eq(&kind, &"crawl".into())) {
+                match done {
+                    Some(d) if (tt as f64) >= d || d.is_nan() => {
+                        if tt == gate::ceil(d)? {
+                            speed = float_value(0.0);
+                        }
+                    }
+                    _ => speed = float_value(r),
+                }
+                if !speed.is_null() {
+                    rw = Value::from(w.clone());
+                }
+            }
+        }
+        if measured {
+            log = py::get_or(e, "log", &log)?.clone();
+            speed = py::get_or(e, "speed", &speed)?.clone();
+            rw = py::get_or(e, "wind", &rw)?.clone();
+        }
+        let elapsed = match done {
+            Some(d) if d != 0.0 => Value::from(elapsed_label(d)?),
+            _ => Value::Null,
+        };
+        let mut ctx = context.clone();
+        for (k, v) in [
+            ("log", log.clone()),
+            ("elapsed", elapsed),
+            ("in_flight", flight.map_or(Value::Null, int_value)),
+            ("permits", py::get(profile, "permits")?.clone()),
+            ("shards", py::get(profile, "shards")?.clone()),
+            ("hosts", int_value(hosts)),
+            ("urls_total", py::get(profile, "urls_total")?.clone()),
+            ("speed", speed.clone()),
+        ] {
+            ctx.insert(k.to_string(), v);
+        }
+        let mut text = py::or(py::get(e, "text")?, &Value::String(String::new())).clone();
+        if py::eq(&kind, &"health".into()) && !truthy(&text) {
+            text = Value::String(health_text(profile, py::or(&log, &Value::from(0)), flight)?);
+        }
+        let text = fill(&text, &ctx)?;
+        let time = match t {
+            Some(tt) => hhmm(&start_s, tt)?,
+            None => to_str(py::get_or(e, "time", &Value::from(""))?),
+        };
+        let row_flight = match flight {
+            Some(f) if !speed.is_null() && py::gt(&speed, &Value::from(0))? => Some(f),
+            _ => None,
+        };
+        rows.push(LogRow {
+            time,
+            t,
+            kind,
+            text,
+            log,
+            speed,
+            wind: if truthy(&rw) { rw } else { Value::Null },
+            in_flight: row_flight,
+        });
+    }
+    Ok(rows)
+}
+
+/// `rows_to_dict(rows)`: `Row._asdict()` for each, in field order.
+pub fn rows_to_dict(rows: &[LogRow]) -> Value {
+    Value::Array(
+        rows.iter()
+            .map(|r| {
+                json!({
+                    "time": r.time,
+                    "t": r.t.map_or(Value::Null, int_value),
+                    "kind": r.kind,
+                    "text": r.text,
+                    "log": r.log,
+                    "speed": r.speed,
+                    "wind": r.wind,
+                    "in_flight": r.in_flight.map_or(Value::Null, int_value),
+                })
+            })
+            .collect(),
+    )
+}
+
+/// `default_log(version, date, cores, host, target)`: assets/log.json v2, source "computed". The arguments are
+/// the Python values as given (`cores` defaults to 8 and `host` to `None` there; pass those for the defaults).
+pub fn default_log(
+    version: &Value,
+    date: &Value,
+    cores: &Value,
+    host: &Value,
+    target: &str,
+) -> Value {
+    let shards = if truthy(cores) {
+        cores.clone()
+    } else {
+        Value::from(8)
+    };
+    let version_s = to_str(version);
+    json!({
+        "schema": 2,
+        "vessel": "rustmapper",
+        "version": version,
+        "target": target,
+        "hosts": 1,
+        "date": date,
+        "measured": false,
+        "source": "computed",
+        "machine": {"cores": cores, "host": host},
+        "profile": {"rate_rps": float_value(2.0), "ramp_s": 10, "urls_total": 12440, "permits": 512, "shards": shards},
+        "start": "1403",
+        "entries": [
+            {"time": "1402", "kind": "cmd", "text": "pip install rustmapper"},
+            {"time": "1402", "kind": "out", "text": format!("Successfully installed rustmapper-{version_s}")},
+            {"time": "1403", "kind": "crawl", "text": format!("rustmapper crawl --start-url {target} --workers 512")},
+            {"time": "1403", "kind": "out",
+             "text": "seeded · sitemap · {hosts} host · robots.txt read · delay 0.5 s · frontier {shards} shards · wal on"},
+            {"time": "1405", "kind": "health"},
+            {"time": "1430", "kind": "remark", "text": "remarks · nothing to report"},
+            {"time": "1431", "kind": "beat", "text": "Nothing on fire."},
+            {"time": "complete", "kind": "out", "text": "crawl complete · plateau · {log} urls"},
+            {"time": "+2m", "kind": "cmd", "text": "rustmapper export-sitemap --data-dir ./data --output sitemap.xml"},
+            {"time": "+0m", "kind": "out", "text": "wrote sitemap.xml · {log} urls"},
+        ],
+        "signoff": {"text": "Log closed", "time": "+2m", "initials": "B.S.R."},
+        "heartbeat": {"template": "{HHMM} UTC · watch kept by cron · {commits} commits · {repos} repositories"},
+    })
+}
+
+/// `default_log`'s Python default target.
+pub const DEFAULT_TARGET: &str = "http://127.0.0.1:8080";

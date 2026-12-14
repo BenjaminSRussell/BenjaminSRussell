@@ -1,0 +1,7 @@
+{
+ "ok": [
+  "Scrapy",
+  "Scraping_project/monitoring/prometheus.yml",
+  "scrapy_app"
+ ]
+}
