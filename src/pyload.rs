@@ -329,7 +329,10 @@ mod tests {
                 "{\"a\": 1 \"b\"}",
                 Some("Expecting ',' delimiter: line 1 column 9 (char 8)"),
             ),
-            ("[1,]", Some("Illegal trailing comma before end of array: line 1 column 3 (char 2)")),
+            (
+                "[1,]",
+                Some("Illegal trailing comma before end of array: line 1 column 3 (char 2)"),
+            ),
             (
                 "{\"a\": 1,}",
                 Some("Illegal trailing comma before end of object: line 1 column 8 (char 7)"),
