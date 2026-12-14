@@ -1,0 +1,14 @@
+{
+  "ls_tree": [
+    "README.md",
+    "docs/notes.txt",
+    "src/lib.py"
+  ],
+  "ls_tree_src": [
+    "src/lib.py"
+  ],
+  "readme": "# fixture\n\nSecond line.\n",
+  "absent": null,
+  "readme_root": "# fixture\n",
+  "bad_rev": null
+}

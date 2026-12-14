@@ -1,0 +1,747 @@
+{
+  "tree_keep": {
+    "name": "fixture",
+    "aliases": [],
+    "slot": null,
+    "commits": 14,
+    "merges": 1,
+    "coauthored": {
+      "count": 5,
+      "share": 0.357,
+      "agent": 4,
+      "names": {
+        "Claude": 1,
+        "Claude Opus 5": 1,
+        "Pair Partner": 1,
+        "Other Human": 1,
+        "test-agent[bot]": 1,
+        "Claude Sonnet 5": 1
+      }
+    },
+    "all_hands": 19,
+    "others": [
+      {
+        "name": "Other Human",
+        "commits": 2,
+        "bot": false
+      },
+      {
+        "name": "Ben Russell",
+        "commits": 1,
+        "bot": false
+      },
+      {
+        "name": "Claude",
+        "commits": 1,
+        "bot": true
+      },
+      {
+        "name": "dependabot[bot]",
+        "commits": 1,
+        "bot": true
+      }
+    ],
+    "first": "2025-11-03",
+    "last": "2026-12-10",
+    "commit_days": 10,
+    "months_active": 8,
+    "hours": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      3,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      1
+    ],
+    "weekdays": [
+      5,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1
+    ],
+    "weeks": [
+      1,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      4,
+      1
+    ],
+    "week_days": [
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      1
+    ],
+    "days": [
+      {
+        "d": "2025-11-03",
+        "h": 9,
+        "n": 1
+      },
+      {
+        "d": "2025-12-20",
+        "h": 23,
+        "n": 1
+      },
+      {
+        "d": "2026-01-05",
+        "h": 14,
+        "n": 2
+      },
+      {
+        "d": "2026-03-01",
+        "h": 22,
+        "n": 2
+      },
+      {
+        "d": "2026-04-20",
+        "h": 8,
+        "n": 1
+      },
+      {
+        "d": "2026-04-21",
+        "h": 9,
+        "n": 1
+      },
+      {
+        "d": "2026-06-15",
+        "h": 13,
+        "n": 1
+      },
+      {
+        "d": "2026-11-30",
+        "h": 9,
+        "n": 3
+      },
+      {
+        "d": "2026-12-02",
+        "h": 0,
+        "n": 1
+      },
+      {
+        "d": "2026-12-10",
+        "h": 18,
+        "n": 1
+      }
+    ],
+    "tz_offsets": {
+      "+0000": 4,
+      "-0400": 2,
+      "+0100": 2,
+      "+0530": 2,
+      "-0500": 2,
+      "-0600": 1,
+      "+0900": 1
+    },
+    "active": false,
+    "dormant": false,
+    "archived": false,
+    "stale": false,
+    "stale_since": null,
+    "language": null,
+    "stars": null,
+    "span": "Nov 2025–",
+    "stale_branches": [
+      {
+        "name": "old-feature",
+        "last": "2026-03-05",
+        "author": "Other Human"
+      },
+      {
+        "name": "bot-branch",
+        "last": "2026-04-10",
+        "author": "dependabot[bot]"
+      }
+    ],
+    "tests": 3,
+    "test_functions": null,
+    "workflows": 1,
+    "manifest": {
+      "repo": "fixture",
+      "cfg": {
+        "exclude_dirs": [
+          "vendor"
+        ],
+        "exclude": {
+          "fixture": [
+            "docs"
+          ]
+        }
+      },
+      "readme": "# fixture\n\nSecond line.\n"
+    },
+    "lines": {
+      "Text": 1
+    },
+    "head_lib": "def f():\n    return 2\n",
+    "_commits": [
+      {
+        "sha": "68b15c8d5fd148280cea0e3eaca18e1b7bce1068",
+        "when": "2026-12-10T18:00:00-06:00",
+        "name": "Test Owner",
+        "email": "owner@example.invalid",
+        "subject": "Last change",
+        "parents": 1,
+        "co_authors": []
+      },
+      {
+        "sha": "0efdfc68a8650efee8db1dd3820f28ebb9142d3b",
+        "when": "2026-12-02T00:05:00+00:00",
+        "name": "Test Owner",
+        "email": "owner@example.invalid",
+        "subject": "Week work 3",
+        "parents": 1,
+        "co_authors": []
+      },
+      {
+        "sha": "ca51a12fe63fa7d26783dfc8b2c6b8f88a42ce2c",
+        "when": "2026-11-30T21:00:00+00:00",
+        "name": "Test Owner",
+        "email": "owner@example.invalid",
+        "subject": "Week work 2",
+        "parents": 1,
+        "co_authors": []
+      },
+      {
+        "sha": "d5fc91bb95a2d60f138fad284888cd0b7ee2347e",
+        "when": "2026-11-30T09:30:00+00:00",
+        "name": "Test Owner",
+        "email": "owner@example.invalid",
+        "subject": "Week work 1",
+        "parents": 1,
+        "co_authors": [
+          "Claude <agent@example.invalid>"
+        ]
+      },
+      {
+        "sha": "a6503f8a5166c9e9b856dab650ac15ef4419497c",
+        "when": "2026-11-30T09:00:00+00:00",
+        "name": "Test Owner",
+        "email": "owner@example.invalid",
+        "subject": "Week work 0",
+        "parents": 1,
+        "co_authors": []
+      },
+      {
+        "sha": "d44d86e0e49258a5c0f92a8fa663a1065acd6bf2",
+        "when": "2026-07-04T11:00:00-07:00",
+        "name": "Ben Russell",
+        "email": "ben@example.invalid",
+        "subject": "The default identity's name",
+        "parents": 1,
+        "co_authors": []
+      },
+      {
+        "sha": "c294e7cc286caf44abfde0176e71312ce6a6017f",
+        "when": "2026-06-15T13:00:00+09:00",
+        "name": "Test Owner",
+        "email": "owner@example.invalid",
+        "subject": "Far east",
+        "parents": 1,
+        "co_authors": [
+          "Claude Opus 5 <agent@example.invalid>"
+        ]
+      },
+      {
+        "sha": "cb46f3c8825cf107aa6c56aedd3f5f1d23bf44a5",
+        "when": "2026-04-21T09:00:00-04:00",
+        "name": "Test Owner",
+        "email": "owner@example.invalid",
+        "subject": "Merge old-feature",
+        "parents": 2,
+        "co_authors": []
+      },
+      {
+        "sha": "6b2ee1cb7e9ad91468fb6bc8410c059eee62e833",
+        "when": "2026-04-20T08:00:00-04:00",
+        "name": "Test Owner",
+        "email": "owner@example.invalid",
+        "subject": "Edit the readme",
+        "parents": 1,
+        "co_authors": []
+      },
+      {
+        "sha": "0335438f49f3ce23448aed8e73686a70cc3047bf",
+        "when": "2026-03-05T16:00:00-03:00",
+        "name": "Other Human",
+        "email": "other@example.invalid",
+        "subject": "Abandoned idea",
+        "parents": 1,
+        "co_authors": []
+      },
+      {
+        "sha": "f954ba7ae2495f3f09daaeb2786c467453d52e4f",
+        "when": "2026-03-01T22:50:00+01:00",
+        "name": "Test Owner",
+        "email": "owner@example.invalid",
+        "subject": "No address",
+        "parents": 1,
+        "co_authors": [
+          "Pair Partner"
+        ]
+      },
+      {
+        "sha": "eeb09a597124b51bec1295fd5264a7d19f95b08a",
+        "when": "2026-03-01T22:14:05+01:00",
+        "name": "Test Owner",
+        "email": "owner@example.invalid",
+        "subject": "Pairing",
+        "parents": 1,
+        "co_authors": [
+          "Other Human <other@example.invalid>",
+          "Test Owner <owner@example.invalid>",
+          "test-agent[bot] <agentbot@example.invalid>"
+        ]
+      },
+      {
+        "sha": "28051052bfe1c108c437bbebaaf4312dc8ebf850",
+        "when": "2026-02-10T12:00:00-08:00",
+        "name": "Claude",
+        "email": "claude@example.invalid",
+        "subject": "Agent authored",
+        "parents": 1,
+        "co_authors": [
+          "Test Owner <owner@example.invalid>"
+        ]
+      },
+      {
+        "sha": "44777774313b565fdda564b1735d043a2c8c8757",
+        "when": "2026-02-02T03:00:00+00:00",
+        "name": "dependabot[bot]",
+        "email": "depbot@example.invalid",
+        "subject": "Bump a dependency",
+        "parents": 1,
+        "co_authors": []
+      },
+      {
+        "sha": "98fcffa52cf1ad5185196517a9871e36786d9f35",
+        "when": "2026-01-05T15:10:00+05:30",
+        "name": "Test Owner",
+        "email": "owner@example.invalid",
+        "subject": "Same day, later hour",
+        "parents": 1,
+        "co_authors": []
+      },
+      {
+        "sha": "399fa9e79497dfcc36e8c1b05a2028b300a298a4",
+        "when": "2026-01-05T14:00:00+05:30",
+        "name": "T. Owner",
+        "email": "9+testowner@users.noreply.github.com",
+        "subject": "Noreply author",
+        "parents": 1,
+        "co_authors": [
+          "Claude Sonnet 5 <agent@example.invalid>"
+        ]
+      },
+      {
+        "sha": "e2f4088e085ecc881a499ab485b80086f2251ca1",
+        "when": "2026-01-05T10:00:00+00:00",
+        "name": "Other Human",
+        "email": "other@example.invalid",
+        "subject": "A contributor",
+        "parents": 1,
+        "co_authors": []
+      },
+      {
+        "sha": "4a8fbec41918fb9c31922d994ef968f481c9712b",
+        "when": "2025-12-20T23:30:00-05:00",
+        "name": "Test Owner",
+        "email": "owner@example.invalid",
+        "subject": "Late night, the next day in UTC",
+        "parents": 1,
+        "co_authors": []
+      },
+      {
+        "sha": "e7e1141909b5d768feb6ec86dd5c626db3b32cdb",
+        "when": "2025-11-03T09:15:00-05:00",
+        "name": "Test Owner",
+        "email": "owner@example.invalid",
+        "subject": "Root commit",
+        "parents": 1,
+        "co_authors": []
+      }
+    ]
+  },
+  "no_tree": {
+    "name": "fixture",
+    "aliases": [],
+    "slot": null,
+    "commits": 14,
+    "merges": 1,
+    "coauthored": {
+      "count": 5,
+      "share": 0.357,
+      "agent": 4,
+      "names": {
+        "Claude": 1,
+        "Claude Opus 5": 1,
+        "Pair Partner": 1,
+        "Other Human": 1,
+        "test-agent[bot]": 1,
+        "Claude Sonnet 5": 1
+      }
+    },
+    "all_hands": 19,
+    "others": [
+      {
+        "name": "Other Human",
+        "commits": 2,
+        "bot": false
+      },
+      {
+        "name": "Ben Russell",
+        "commits": 1,
+        "bot": false
+      },
+      {
+        "name": "Claude",
+        "commits": 1,
+        "bot": true
+      },
+      {
+        "name": "dependabot[bot]",
+        "commits": 1,
+        "bot": true
+      }
+    ],
+    "first": "2025-11-03",
+    "last": "2026-12-10",
+    "commit_days": 10,
+    "months_active": 8,
+    "hours": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      3,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      1
+    ],
+    "weekdays": [
+      5,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1
+    ],
+    "weeks": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "week_days": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "days": [
+      {
+        "d": "2025-11-03",
+        "h": 9,
+        "n": 1
+      },
+      {
+        "d": "2025-12-20",
+        "h": 23,
+        "n": 1
+      },
+      {
+        "d": "2026-01-05",
+        "h": 14,
+        "n": 2
+      },
+      {
+        "d": "2026-03-01",
+        "h": 22,
+        "n": 2
+      },
+      {
+        "d": "2026-04-20",
+        "h": 8,
+        "n": 1
+      },
+      {
+        "d": "2026-04-21",
+        "h": 9,
+        "n": 1
+      },
+      {
+        "d": "2026-06-15",
+        "h": 13,
+        "n": 1
+      },
+      {
+        "d": "2026-11-30",
+        "h": 9,
+        "n": 3
+      },
+      {
+        "d": "2026-12-02",
+        "h": 0,
+        "n": 1
+      },
+      {
+        "d": "2026-12-10",
+        "h": 18,
+        "n": 1
+      }
+    ],
+    "tz_offsets": {
+      "+0000": 4,
+      "-0400": 2,
+      "+0100": 2,
+      "+0530": 2,
+      "-0500": 2,
+      "-0600": 1,
+      "+0900": 1
+    },
+    "active": false,
+    "dormant": false,
+    "archived": false,
+    "stale": false,
+    "stale_since": null,
+    "language": null,
+    "stars": null,
+    "span": "Nov 2025–",
+    "stale_branches": [],
+    "tests": null,
+    "test_functions": null,
+    "workflows": null,
+    "manifest": null,
+    "lines": null
+  },
+  "missing": null
+}

@@ -1,0 +1,27 @@
+{
+  "a": [
+    {
+      "name": "old-feature",
+      "last": "2026-03-05",
+      "author": "Other Human"
+    },
+    {
+      "name": "bot-branch",
+      "last": "2026-04-10",
+      "author": "dependabot[bot]"
+    }
+  ],
+  "b": [],
+  "a_30": [
+    {
+      "name": "old-feature",
+      "last": "2026-03-05",
+      "author": "Other Human"
+    },
+    {
+      "name": "bot-branch",
+      "last": "2026-04-10",
+      "author": "dependabot[bot]"
+    }
+  ]
+}
