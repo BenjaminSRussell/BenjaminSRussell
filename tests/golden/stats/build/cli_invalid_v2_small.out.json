@@ -1,0 +1,6 @@
+{
+ "code": 1,
+ "stdout": "",
+ "stderr": "cache is not a valid v2 model:\n  taken must be YYYY-MM-DD, got 'nope'\n  weeks must have 52 entries, got 0\n  hours_basis must be 'author-local commit-days'\n  $: missing required key 'login'\n  $: missing required key 'repo_count'\n  $: missing required key 'commits'\n  $: missing required key 'all_hands'\n  $: missing required key 'unsurveyed'\n  $: missing required key 'hours'\n  $: missing required key 'weekdays'\n  $: missing required key 'hours_basis'\n  $: missing required key 'tz_offsets'\n  $: missing required key 'variation'\n  $: missing required key 'weeks'\n  $: missing required key 'tide'\n  $: missing required key 'sweeps'\n  $: missing required key 'notices'\n  $: missing required key 'corrections'\n  $: missing required key 'claims'\n  $: missing required key 'sources'\n  $: missing required key 'languages'\n  $.taken: 'nope' does not match /^\\d{4}-\\d{2}-\\d{2}$/\n  $.provenance: missing required key 'soundings_taken'\n  $.provenance: missing required key 'instruments'\n",
+ "file": null
+}

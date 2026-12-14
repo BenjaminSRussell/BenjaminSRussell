@@ -1,0 +1,6 @@
+{
+ "code": 1,
+ "stdout": "",
+ "stderr": "cache-failed needs a v2 cache; nothing to re-stamp\n",
+ "file": null
+}

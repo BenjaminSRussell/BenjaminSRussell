@@ -29,7 +29,10 @@ pub fn cache_fields(cache: &Value) -> Value {
     if !truthy(Some(cache)) {
         return json!({});
     }
-    let fetched = if cache.get("schema") == Some(&json!(2)) {
+    let fetched = if cache
+        .get("schema")
+        .is_some_and(|v| crate::pyops::eq(v, &json!(2)))
+    {
         cache
             .get("provenance")
             .filter(|p| truthy(Some(p)))
@@ -86,6 +89,14 @@ pub fn soundings_taken(root: &Path, path: &Path, days: i64) -> Value {
 
 /// `charted_branches`: drop a stale branch whose tip a bot authored; one with no author stays.
 pub fn charted_branches(branches: &Value, identity: &Value) -> Vec<Value> {
+    // `identity or DEFAULT_IDENTITY`
+    let fallback;
+    let identity = if truthy(Some(identity)) {
+        identity
+    } else {
+        fallback = super::default_identity();
+        &fallback
+    };
     branches
         .as_array()
         .map(|a| {

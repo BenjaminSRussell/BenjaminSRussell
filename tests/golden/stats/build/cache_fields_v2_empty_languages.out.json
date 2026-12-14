@@ -1,0 +1,15 @@
+{
+ "account_since": "2018-05-06",
+ "followers": null,
+ "stars": 12,
+ "repo_count": null,
+ "calendar_total": 1234,
+ "calendar_weeks": [
+  1,
+  2,
+  3
+ ],
+ "calendar": null,
+ "languages": [],
+ "graphql_at": "2026-12-01T01:02:03Z"
+}

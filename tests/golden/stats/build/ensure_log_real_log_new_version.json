@@ -1,0 +1,1 @@
+{"kind": "ensure_log", "input": {"stats": {"taken": "2026-12-13", "edition": {"version": "0.2.0"}}, "existing": null, "existing_fixture": "fixture_log.json"}}

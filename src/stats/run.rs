@@ -168,9 +168,9 @@ pub fn assemble(
         r["slot"] = slot;
     }
     repos.sort_by(|a, b| {
-        let ca = get(a, "commits").as_i64().unwrap_or(0);
-        let cb = get(b, "commits").as_i64().unwrap_or(0);
-        cb.cmp(&ca)
+        let ca = pyops::float(get(a, "commits")).unwrap_or(0.0);
+        let cb = pyops::float(get(b, "commits")).unwrap_or(0.0);
+        cb.total_cmp(&ca)
             .then_with(|| pyops::s(get(a, "name")).cmp(&pyops::s(get(b, "name"))))
     });
     let graphql_at = if t(get(gh, "fetched_at")) {
@@ -240,7 +240,7 @@ pub fn ensure_log(stats: &Value, path: &Path) -> Result<Value, Exit> {
     };
     let existing = crate::pyload::load(path).ok();
     if let Some(e) = existing.as_ref().filter(|e| t(e)) {
-        if get(e, "schema") == &json!(2) && t(get(e, "measured")) {
+        if pyops::eq(get(e, "schema"), &json!(2)) && t(get(e, "measured")) {
             return Ok(e.clone());
         }
     }
@@ -344,7 +344,7 @@ pub fn main(root: &Path, o: &Opts) -> Result<Value, Exit> {
         .collect();
 
     if mode == "cache-failed" {
-        if get(&cache, "schema") != &json!(2) {
+        if !pyops::eq(get(&cache, "schema"), &json!(2)) {
             return Err("cache-failed needs a v2 cache; nothing to re-stamp".into());
         }
         let mut stats = cache.clone();
@@ -483,7 +483,7 @@ pub fn main(root: &Path, o: &Opts) -> Result<Value, Exit> {
             survey::survey_all(&names, &wd, &sopts, &keep, o.workers)
                 .into_iter()
                 .collect();
-        let cached_v2: HashMap<String, Value> = if get(&cache, "schema") == &json!(2) {
+        let cached_v2: HashMap<String, Value> = if pyops::eq(get(&cache, "schema"), &json!(2)) {
             get(&cache, "repos")
                 .as_array()
                 .into_iter()
@@ -543,8 +543,9 @@ pub fn main(root: &Path, o: &Opts) -> Result<Value, Exit> {
                 .cloned()
                 .unwrap_or(json!({}));
             let charted = charted_branches(get(&rec, "stale_branches"), &identity);
-            rec["stale_branch_count"] = json!(charted.len());
+            let count = charted.len();
             rec["stale_branches"] = json!(charted);
+            rec["stale_branch_count"] = json!(count);
             let kind = features
                 .get(name)
                 .map(|f| get(f, "kind").clone())

@@ -1,0 +1,10 @@
+{
+ "date": "2026-12-05",
+ "host": "pi",
+ "rows": {
+  "ok": 1
+ },
+ "delta_versions": {},
+ "wall_s": 12.5,
+ "fivexx_rate": 0.25
+}
