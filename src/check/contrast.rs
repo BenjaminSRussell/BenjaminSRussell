@@ -91,7 +91,7 @@ fn ok_l(hexs: &str) -> f64 {
     oklab(hexs).expect("token colour")[0]
 }
 
-fn de_ok(a: &str, b: &str) -> f64 {
+pub fn de_ok(a: &str, b: &str) -> f64 {
     let (la, lb) = (oklab(a).expect("colour"), oklab(b).expect("colour"));
     pysum((0..3).map(|i| (la[i] - lb[i]).powf(2.0))).powf(0.5)
 }
