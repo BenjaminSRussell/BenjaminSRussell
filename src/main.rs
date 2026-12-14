@@ -1,4 +1,5 @@
 use bsr::build_assets;
+use bsr::check;
 use bsr::pyfmt::Num;
 use bsr::readme::{self, Env};
 use bsr::typeset::{Opts, Typeset};
@@ -100,6 +101,35 @@ enum Cmd {
         #[arg(long)]
         width: bool,
     },
+    /// The chart's gate, as scripts/check.py: exit 0 pass, 1 fail, 2 pass with warnings, 3 could not check
+    Check {
+        /// All three tiers
+        #[arg(long)]
+        ci: bool,
+        /// --ci plus release-only checks
+        #[arg(long)]
+        release: bool,
+        /// Local iteration: permit seeded data, print info
+        #[arg(long)]
+        dev: bool,
+        /// Comma-separated sheet names and/or check names
+        #[arg(long)]
+        only: Option<String>,
+        /// Comma-separated tiers to run (fast,render,perf)
+        #[arg(long)]
+        tier: Option<String>,
+        /// Where the SVGs are (default from chart.toml: assets/v9)
+        #[arg(long)]
+        out_dir: Option<PathBuf>,
+        /// Build report to check against (default assets/build-report.json)
+        #[arg(long)]
+        report: Option<PathBuf>,
+        /// Append a Markdown summary here (default $GITHUB_STEP_SUMMARY)
+        #[arg(long)]
+        summary: Option<PathBuf>,
+        #[arg(short, long)]
+        quiet: bool,
+    },
 }
 
 struct ReadmeArgs {
@@ -135,6 +165,58 @@ fn main() -> ExitCode {
                 no_sheet_alts,
             };
             run_readme(&root, &args)
+        }
+        Cmd::Check {
+            ci,
+            release,
+            dev,
+            only,
+            tier,
+            out_dir,
+            report,
+            summary,
+            quiet,
+        } => {
+            let tiers = tier
+                .as_deref()
+                .filter(|t| !t.is_empty())
+                .map(check::split_list);
+            if tiers
+                .as_ref()
+                .is_some_and(|t| t.iter().any(|x| !check::TIERS.contains(&x.as_str())))
+            {
+                eprint!("{}", check::USAGE);
+                eprintln!("check.py: error: tiers must be among ('fast', 'render', 'perf')");
+                return ExitCode::from(2);
+            }
+            let summary = summary.or_else(|| {
+                std::env::var_os("GITHUB_STEP_SUMMARY")
+                    .filter(|v| !v.is_empty())
+                    .map(PathBuf::from)
+            });
+            let root = build_assets::abspath(&cli.root);
+            let opts = check::Opts {
+                ci,
+                release,
+                dev,
+                only: only
+                    .as_deref()
+                    .filter(|o| !o.is_empty())
+                    .map(check::split_list),
+                tiers,
+                out_dir,
+                report,
+                quiet,
+                summary,
+            };
+            let stdout = std::io::stdout();
+            match check::run(&root, &opts, &mut stdout.lock()) {
+                Ok(code) => ExitCode::from(code),
+                Err(e) => {
+                    eprintln!("error: {e}");
+                    ExitCode::from(1)
+                }
+            }
         }
         Cmd::Charts {
             names,

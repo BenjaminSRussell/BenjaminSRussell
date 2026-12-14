@@ -9,6 +9,7 @@ passing; the workflow switches to the Rust subcommand once the owner merges the 
 | README render | `scripts/render_readme.py` | `bsr readme` | `tests/readme_parity.rs` |
 | Chart build (the hero, 8 editions, `assets/build-report.json`) | `scripts/build_assets.py --heartbeat` | `bsr charts --heartbeat` | `tests/charts_parity.rs` |
 | Same, cache-failed run | `scripts/build_assets.py --no-sounding --heartbeat` | `bsr charts --no-sounding --heartbeat` | same code path |
+| Gate (`fast`, `render`, `perf` tiers) | `scripts/check.py --tier fast,render` | `bsr check --tier fast,render` | `tests/golden/check_parity.sh` |
 | Typeset (text to outlines, inside the chart build) | `scripts/typeset.py` (fontTools, read-only) | `bsr::typeset` + `bsr::font`; `bsr typeset` for one line | through the chart goldens |
 
 The workflow would call, from the repository root:
@@ -50,6 +51,20 @@ Implementation notes that matter for identity:
 - The gzip size uses zlib level 9 through `flate2`'s zlib backend, as CPython's `gzip` does.
 - Fonts are read directly from `scripts/fonts/*.ttf` (cmap, hmtx, post names, GPOS pair kerning, GSUB ligatures,
   glyf outlines drawn as fontTools' glyf pen + SVGPathPen would).
+
+## The gate (`bsr check`)
+
+`bsr check` takes `check.py`'s options (`--ci`, `--release`, `--dev`, `--only`, `--tier`, `--out-dir`, `--report`,
+`--summary` (default `$GITHUB_STEP_SUMMARY`), `-q`), runs the same plug-ins in the same order, prints the same lines
+and the same verdict, appends the same Markdown summary and exits with the same code (0 pass, 1 fail, 2 warnings,
+3 could not check). The per-plug-in timings in the `-- tier name n finding(s)  N ms` lines are the only output that
+differs. The render and perf tiers still drive Playwright through `scripts/render.mjs` and `scripts/perf_check.js`
+(Node), exactly as `frames.py` and `perf.py` do; only their judging moved to Rust.
+
+`tests/golden/check_parity.sh <bsr binary>` builds a base per input set (HEAD and the stats, log and README of every
+commit that changed `assets/stats.json`, each with its hero built) and runs Python and Rust on mutated copies that
+drive each plug-in through its findings; cases live in `tests/golden/check_cases/*.sh`. The render and perf cases
+replace the two Node tools with stubs that emit known rows, so every judging path runs without a browser.
 
 ## What stays in Python, and why
 
