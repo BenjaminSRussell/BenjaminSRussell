@@ -1260,3 +1260,22 @@ impl Typeset {
         Ok(out)
     }
 }
+
+// ---- ported for sheet: approaches ----
+
+impl Typeset {
+    /// `exclusions()`: the boxes (x, y, w, h) of every text run, then every `exclude()`d piece of furniture.
+    pub fn exclusions(&self) -> Vec<(f64, f64, f64, f64)> {
+        let mut out: Vec<(f64, f64, f64, f64)> = self
+            .runs
+            .iter()
+            .map(|r| (r.x0.f(), r.y0.f(), r.x1.sub(r.x0).f(), r.y1.sub(r.y0).f()))
+            .collect();
+        out.extend(
+            self.exclude
+                .iter()
+                .map(|(_, x, y, w, h)| (x.f(), y.f(), w.f(), h.f())),
+        );
+        out
+    }
+}

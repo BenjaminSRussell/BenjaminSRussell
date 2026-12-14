@@ -199,3 +199,9 @@ fn soundings_editions_and_report_match_python() {
     clear_env();
     assert_matches_python("charts_soundings", Some(vec!["soundings".into()]), 6);
 }
+
+#[test]
+fn approaches_editions_and_report_match_python() {
+    clear_env();
+    assert_matches_python("charts_approaches", Some(vec!["approaches".into()]), 6);
+}

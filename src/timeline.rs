@@ -1664,3 +1664,191 @@ impl Timeline {
         ))
     }
 }
+
+// ---- ported for sheet: approaches ----
+
+impl Timeline {
+    /// `set(attr, to, begin, name=name)`: a discrete freeze-in on the grid.
+    pub fn set(
+        &mut self,
+        attr: &str,
+        to: i64,
+        begin: f64,
+        name: Option<&str>,
+    ) -> Result<String, String> {
+        if begin < 0.0 {
+            return Err("begin < 0".into());
+        }
+        let begin = self.snap_begin(begin, &format!("set {attr}"));
+        let geometry = GEOMETRY_ATTRS.contains(&attr);
+        self.anims.push(Anim {
+            attr: attr.to_string(),
+            begin,
+            dur: 0.0,
+            end: begin,
+            loop_: false,
+            discrete: true,
+            geometry,
+            changes: 1,
+            key_times: Vec::new(),
+            still: to,
+            name: name.map(String::from),
+            values: vec![to.to_string()],
+            kind: None,
+            cls: "set",
+            still_v: None,
+        });
+        if geometry {
+            return Err(format!(
+                "set on geometry attribute {}",
+                repr(&Value::from(attr))
+            ));
+        }
+        if !self.motion {
+            return Ok(String::new());
+        }
+        let idattr = match name {
+            Some(n) => format!(" id=\"{}-{n}\"", self.sheet),
+            None => String::new(),
+        };
+        Ok(format!(
+            "<set{idattr} attributeName=\"{attr}\" to=\"{to}\" begin=\"{}\"/>",
+            s(begin)
+        ))
+    }
+
+    /// `reveal(inner, begin, name=name)`: base opacity 0 and one `<set>` to 1 at `begin`; still: `inner`.
+    pub fn reveal(
+        &mut self,
+        inner: &str,
+        begin: f64,
+        name: Option<&str>,
+    ) -> Result<String, String> {
+        let st = self.set("opacity", 1, begin, name)?;
+        if !self.motion {
+            return Ok(inner.to_string());
+        }
+        Ok(inject(inner, "opacity=\"0\"", &st))
+    }
+
+    /// `fixes(points, begin, every, hold=hold, boat=boat, mark=mark, name=name)` (no labels, default fade).
+    #[allow(clippy::too_many_arguments)]
+    pub fn fixes(
+        &mut self,
+        points: &[(f64, f64)],
+        begin: f64,
+        every: f64,
+        hold: Option<f64>,
+        boat: Option<&str>,
+        mark: &str,
+        name: Option<&str>,
+    ) -> Result<String, String> {
+        let pts: Vec<(i64, i64)> = points
+            .iter()
+            .map(|&(x, y)| (crate::pyfmt::round_i(x), crate::pyfmt::round_i(y)))
+            .collect();
+        if pts.len() < 2 {
+            return Err("fixes needs at least two points".into());
+        }
+        if begin < 0.0 {
+            return Err("begin < 0".into());
+        }
+        let begin = self.snap_begin(begin, "fixes begin");
+        if !self.on_grid(every) {
+            return Err(format!("fixes: every={} is off the grid", every));
+        }
+        let n = pts.len();
+        let run = (n - 1) as f64 * every;
+        let fade = self.quantum;
+        let mut out: Vec<String> = Vec::new();
+        let vals: Vec<String> = pts.iter().map(|(x, y)| format!("{x} {y}")).collect();
+        if let Some(hold) = hold {
+            let p = run + hold;
+            Self::check_period(p, "fixes loop")?;
+            let kts: Vec<f64> = (0..n).map(|i| i as f64 * every / p).collect();
+            let mut boat_anim = self.xform(
+                "translate",
+                vals.clone(),
+                p,
+                begin,
+                AnimOpts {
+                    indefinite: true,
+                    key_times: Some(kts),
+                    discrete: true,
+                    still: Some(Value::from(vals[n - 1].clone())),
+                    cls: "loop",
+                    name,
+                    ..Default::default()
+                },
+            )?;
+            boat_anim += &self.anim_with(
+                "opacity",
+                vec!["1".into(), "0".into()],
+                p,
+                begin,
+                AnimOpts {
+                    indefinite: true,
+                    key_times: Some(vec![0.0, (p - fade) / p]),
+                    discrete: true,
+                    still: Some(Value::from(1)),
+                    cls: "loop",
+                    ..Default::default()
+                },
+            )?;
+            if self.motion
+                && let Some(b) = boat
+            {
+                out.push(format!(
+                    "<g transform=\"translate({} {})\" opacity=\"1\">{boat_anim}{b}</g>",
+                    pts[0].0, pts[0].1
+                ));
+            }
+            for (i, (x, y)) in pts.iter().enumerate() {
+                let inner = format!("<g transform=\"translate({x} {y})\">{mark}</g>");
+                if i == 0 {
+                    out.push(inner);
+                } else {
+                    out.push(self.reveal(&inner, begin + i as f64 * every, None)?);
+                }
+            }
+        } else {
+            let kts: Vec<f64> = (0..n).map(|i| i as f64 / (n - 1) as f64).collect();
+            let boat_anim = self.xform(
+                "translate",
+                vals.clone(),
+                run,
+                begin,
+                AnimOpts {
+                    key_times: Some(kts),
+                    discrete: true,
+                    cls: "fixes",
+                    name,
+                    ..Default::default()
+                },
+            )?;
+            if self.motion
+                && let Some(b) = boat
+            {
+                out.push(format!(
+                    "<g transform=\"translate({} {})\">{boat_anim}{b}</g>",
+                    pts[0].0, pts[0].1
+                ));
+            }
+            for (i, (x, y)) in pts.iter().enumerate() {
+                let inner = format!("<g transform=\"translate({x} {y})\">{mark}</g>");
+                if i == 0 {
+                    out.push(inner);
+                } else {
+                    out.push(self.reveal(&inner, begin + i as f64 * every, None)?);
+                }
+            }
+        }
+        if !self.motion
+            && let Some(b) = boat
+        {
+            let (x, y) = pts[n - 1];
+            out.insert(0, format!("<g transform=\"translate({x} {y})\">{b}</g>"));
+        }
+        Ok(out.concat())
+    }
+}

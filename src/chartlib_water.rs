@@ -448,7 +448,7 @@ pub fn hatch_lines(
     let miny = poly.iter().map(|p| p.1).fold(f64::INFINITY, f64::min);
     let maxy = poly.iter().map(|p| p.1).fold(f64::NEG_INFINITY, f64::max);
     let (cx, cy) = ((minx + maxx) / 2.0, (miny + maxy) / 2.0);
-    let r = (maxx - minx).hypot(maxy - miny) / 2.0 + spacing;
+    let r = crate::chartlib_field::hypot(maxx - minx, maxy - miny) / 2.0 + spacing;
     let mut out = Vec::new();
     let mut t = -r;
     while t <= r {
@@ -567,7 +567,7 @@ pub fn polyline_at(pts: &[Pt], s: f64) -> (Pt, Pt) {
     let last = (pts[n - 2], pts[n - 1]);
     for i in 0..n - 1 {
         let (a, b) = (pts[i], pts[i + 1]);
-        let l = (b.0 - a.0).hypot(b.1 - a.1);
+        let l = crate::chartlib_field::hypot(b.0 - a.0, b.1 - a.1);
         if l == 0.0 {
             continue;
         }
@@ -581,7 +581,7 @@ pub fn polyline_at(pts: &[Pt], s: f64) -> (Pt, Pt) {
         acc += l;
     }
     let (a, b) = last;
-    let mut l = (b.0 - a.0).hypot(b.1 - a.1);
+    let mut l = crate::chartlib_field::hypot(b.0 - a.0, b.1 - a.1);
     if l == 0.0 {
         l = 1.0;
     }
@@ -637,7 +637,7 @@ pub fn course_samples(points: &[Pt], n: usize) -> Vec<(f64, f64, f64)> {
     let total = pysum(
         dense
             .windows(2)
-            .map(|w| (w[1].0 - w[0].0).hypot(w[1].1 - w[0].1)),
+            .map(|w| crate::chartlib_field::hypot(w[1].0 - w[0].0, w[1].1 - w[0].1)),
     );
     let mut out = Vec::new();
     for i in 0..n {
@@ -657,7 +657,7 @@ pub fn course_samples(points: &[Pt], n: usize) -> Vec<(f64, f64, f64)> {
 pub fn lateral_offset(leg: (Pt, Pt), s: f64, side: &str, d: f64) -> Pt {
     let ((x1, y1), (x2, y2)) = leg;
     let (mut vx, mut vy) = (x2 - x1, y2 - y1);
-    let mut l = vx.hypot(vy);
+    let mut l = crate::chartlib_field::hypot(vx, vy);
     if l == 0.0 {
         l = 1.0;
     }
@@ -683,7 +683,7 @@ pub fn restricted_line(pts: &[Pt], theme: &Theme) -> String {
     let mut teeth = String::new();
     for w in seq.windows(2) {
         let (a, b) = (w[0], w[1]);
-        let l = (b.0 - a.0).hypot(b.1 - a.1);
+        let l = crate::chartlib_field::hypot(b.0 - a.0, b.1 - a.1);
         if l == 0.0 {
             continue;
         }
