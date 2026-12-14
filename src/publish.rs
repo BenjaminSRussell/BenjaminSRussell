@@ -55,10 +55,10 @@ fn isabs(s: &str) -> bool {
 /// `collect(root, report_path, social_dir)`: (source, path on the branch) for everything that ships.
 pub fn collect(root: &Path, report_path: &Path, social_dir: &Path) -> R<Vec<(PathBuf, String)>> {
     let report = crate::pyload::load(report_path).map_err(|e| {
-        PublishError(format!(
-            "no usable build report at {}: {e}",
-            path_str(report_path)
-        ), false)
+        PublishError(
+            format!("no usable build report at {}: {e}", path_str(report_path)),
+            false,
+        )
     })?;
     if !report.is_object() {
         // Python: report.get(...) on a list/str/number is an uncaught AttributeError (exit 1, traceback).
@@ -151,12 +151,15 @@ fn git(args: &[&str], cwd: &Path, env: &[(&str, String)], capture: bool) -> R<St
         c.env(k, v);
     }
     let fail = |code: Option<i32>, stderr: &str| {
-        PublishError(format!(
-            "git {} failed ({}): {}",
-            args.join(" "),
-            code.unwrap_or(-1),
-            stderr.trim()
-        ), false)
+        PublishError(
+            format!(
+                "git {} failed ({}): {}",
+                args.join(" "),
+                code.unwrap_or(-1),
+                stderr.trim()
+            ),
+            false,
+        )
     };
     if capture {
         let o = c
@@ -238,14 +241,16 @@ pub fn publish(root: &Path, o: &Opts) -> R<i32> {
         let commit = git(&["commit-tree", &tree, "-m", &msg], root, &env, true)?;
         let listing = git(&["ls-tree", "-r", "--long", &tree], root, &[], true)?;
         for line in listing.lines() {
-            let (meta, path) = line
-                .split_once('\t')
-                .ok_or_else(|| PublishError("ValueError: not enough values to unpack".into(), false))?;
+            let (meta, path) = line.split_once('\t').ok_or_else(|| {
+                PublishError("ValueError: not enough values to unpack".into(), false)
+            })?;
             let size: u64 = meta
                 .split_whitespace()
                 .last()
                 .and_then(|s| s.parse().ok())
-                .ok_or_else(|| PublishError(format!("ValueError: invalid size in {meta:?}"), false))?;
+                .ok_or_else(|| {
+                    PublishError(format!("ValueError: invalid size in {meta:?}"), false)
+                })?;
             println!("  {:5} KB  {path}", size / 1024);
         }
         let short = |s: &str| s.chars().take(12).collect::<String>();
