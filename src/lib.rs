@@ -19,6 +19,7 @@ pub mod pyops;
 pub mod pyrand;
 pub mod pyv;
 pub mod readme;
+pub mod stats;
 pub mod timeline;
 pub mod tokens;
 pub mod typeset;
