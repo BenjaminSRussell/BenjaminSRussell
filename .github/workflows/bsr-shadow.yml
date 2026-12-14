@@ -1,0 +1,150 @@
+# The Rust build (`bsr`) run beside the Python one, on the same inputs, failing on any difference.
+#
+# A shadow only: it writes nothing back (read-only token, no commit, no push, no publish) and the
+# chart job (profile.yml) is unchanged and still runs the Python. Once the owner has seen this green
+# on real data, profile.yml can switch its steps to bsr in a later PR.
+#
+# Both pipelines start from two detached worktrees of the same commit. The sounding runs with
+# `--mode cache`: GraphQL figures from the committed cache, the clones and REST/PyPI reads live. The
+# only thing masked before the diff is UTC timestamps (the two runs are seconds apart). The sounding is
+# compared on its own; the later steps then all start from the Python sounding's bytes.
+name: bsr shadow
+
+on:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "50 6 * * 0"    # Sunday, 30 minutes after the chart job
+
+permissions:
+  contents: read
+
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+
+jobs:
+  shadow:
+    name: bsr beside the Python build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Install pinned requirements
+        run: pip install -r requirements.txt
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Build bsr
+        run: cargo build --release --locked
+
+      - name: Two worktrees of this commit
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/py" HEAD
+          git worktree add --detach "$RUNNER_TEMP/rs" HEAD
+
+      - name: Sounding on both sides
+        # `--mode cache` still clones the repos and reads REST, PyPI and releases; only GraphQL comes from
+        # the cache. The read-only job token keeps both sides clear of the unauthenticated rate limit
+        # (60 requests an hour), which the second side would otherwise hit after the first.
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -x
+          (cd "$RUNNER_TEMP/py" && python3 scripts/build_stats.py --mode cache)
+          (cd "$RUNNER_TEMP/rs" && "$GITHUB_WORKSPACE/target/release/bsr" --root . stats --mode cache)
+          # Each stage is compared on its own: the sounding's outputs are kept for the diff, then the
+          # Python ones are given to both sides, so the later steps start from identical bytes. Otherwise
+          # the seconds-apart `updated_at` changes the stats hash every SVG header carries.
+          for side in py rs; do
+            mkdir -p "$RUNNER_TEMP/stage1/$side"
+            cp "$RUNNER_TEMP/$side/assets/stats.json" "$RUNNER_TEMP/$side/assets/log.json" "$RUNNER_TEMP/stage1/$side/"
+          done
+          cp "$RUNNER_TEMP/py/assets/stats.json" "$RUNNER_TEMP/py/assets/log.json" "$RUNNER_TEMP/rs/assets/"
+
+      - name: Python pipeline (the chart job's steps, offline)
+        working-directory: ${{ runner.temp }}/py
+        run: |
+          set -x
+          python3 scripts/build_assets.py --heartbeat
+          python3 scripts/render_readme.py
+          python3 scripts/build_assets.py --no-sounding --heartbeat --out out/pencil --report out/pencil/build-report.json
+          python3 scripts/build_assets.py --sheets _blank,instruments,footer,log,soundings,approaches --heartbeat --out out/sheets --report out/sheets/build-report.json
+          set +e
+          python3 scripts/check.py --tier fast > "$RUNNER_TEMP/py-check.txt" 2>&1
+          echo "rc=$?" >> "$RUNNER_TEMP/py-check.txt"
+          python3 scripts/publish_chart.py --dry-run > "$RUNNER_TEMP/py-publish.txt" 2>&1
+          echo "rc=$?" >> "$RUNNER_TEMP/py-publish.txt"
+          exit 0
+
+      - name: Rust pipeline (the same steps through bsr)
+        working-directory: ${{ runner.temp }}/rs
+        run: |
+          set -x
+          BSR="$GITHUB_WORKSPACE/target/release/bsr"
+          "$BSR" --root . charts --heartbeat
+          "$BSR" --root . readme
+          "$BSR" --root . charts --no-sounding --heartbeat --out out/pencil --report out/pencil/build-report.json
+          "$BSR" --root . charts --sheets _blank,instruments,footer,log,soundings,approaches --heartbeat --out out/sheets --report out/sheets/build-report.json
+          set +e
+          "$BSR" --root . check --tier fast > "$RUNNER_TEMP/rs-check.txt" 2>&1
+          echo "rc=$?" >> "$RUNNER_TEMP/rs-check.txt"
+          "$BSR" --root . publish --dry-run > "$RUNNER_TEMP/rs-publish.txt" 2>&1
+          echo "rc=$?" >> "$RUNNER_TEMP/rs-publish.txt"
+          exit 0
+
+      - name: Diff (any difference fails the job)
+        run: |
+          mask() {
+            # ISO-8601 UTC timestamps, to the second or the minute: the runs are seconds apart.
+            find "$1" -type f \( -name '*.json' -o -name '*.svg' -o -name '*.md' -o -name '*.txt' \) \
+              -not -path '*/.git/*' -print0 | xargs -0 -r sed -i -E \
+              's/[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}(:[0-9]{2})?(\.[0-9]+)?(Z|\+00:00)/<UTC>/g'
+            # the gate's per-check timings, and the dry-run orphan commit's hash (it embeds the commit
+            # time; the tree hash beside it is kept and compared)
+            sed -i -E 's/ +[0-9]+ ms$/ <ms>/; s/ commit [0-9a-f]{12} \(orphan\)/ commit <sha> (orphan)/' \
+              "$1/check.txt" "$1/publish.txt"
+          }
+          cd "$RUNNER_TEMP"
+          mkdir -p cmp/py cmp/rs
+          for side in py rs; do
+            cp -r "$side/assets" "cmp/$side/assets"
+            cp "$side/README.md" "cmp/$side/README.md"
+            mkdir -p "cmp/$side/out"
+            cp -r "$side/out/pencil" "$side/out/sheets" "cmp/$side/out/"
+            cp "$side-check.txt" "cmp/$side/check.txt"
+            cp "$side-publish.txt" "cmp/$side/publish.txt"
+            mkdir -p "cmp/$side/sounding"
+            cp stage1/$side/* "cmp/$side/sounding/"
+            mask "cmp/$side"
+          done
+          status=0
+          diff -ru cmp/py cmp/rs > shadow.diff || status=$?
+          if [ "$status" -ne 0 ]; then
+            echo "::error::bsr differs from the Python build (first 400 lines below; full diff in the artifact)"
+            head -400 shadow.diff
+          else
+            echo "bsr matches the Python build: assets, README, pencil edition, every sheet, gate and publish dry run"
+          fi
+          exit "$status"
+
+      - name: Upload the compared trees and the diff
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bsr-shadow-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/cmp/
+            ${{ runner.temp }}/shadow.diff
+          if-no-files-found: ignore
+          retention-days: 14
