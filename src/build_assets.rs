@@ -30,7 +30,11 @@ pub const ALL_SHEETS: [&str; 6] = [
 ];
 
 /// Every sheet the Rust build can draw. A name not listed here is "not ported" (still built by Python).
-pub static REGISTRY: &[&dyn Sheet] = &[&crate::hero::Hero, &crate::blank::Blank];
+pub static REGISTRY: &[&dyn Sheet] = &[
+    &crate::hero::Hero,
+    &crate::blank::Blank,
+    &crate::footer::Footer,
+];
 
 /// The registered sheet called `name`.
 pub fn sheet(name: &str) -> Option<&'static dyn Sheet> {

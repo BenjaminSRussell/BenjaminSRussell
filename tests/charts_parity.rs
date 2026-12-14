@@ -1,6 +1,6 @@
 //! `bsr charts` against the original Python build (`tests/golden/gen_charts_golden.py`): on the committed fixture
 //! (tests/fixtures/stats.json) every edition of each ported sheet (the hero: `golden/charts`; `_blank`:
-//! `golden/charts_blank`) and the build report must be byte-identical to Python's.
+//! `golden/charts_blank`; `footer`: `golden/charts_footer`) and the build report must be byte-identical to Python's.
 //!
 //! The run happens in a scratch root (chart.toml, the fonts and the fixture copied in), laid out like the repository,
 //! so the report's repo-relative paths are the same as in the golden. Those two path fields use the OS separator
@@ -140,4 +140,10 @@ fn hero_editions_and_report_match_python() {
 fn blank_editions_and_report_match_python() {
     clear_env();
     assert_matches_python("charts_blank", Some(vec!["_blank".into()]), 6);
+}
+
+#[test]
+fn footer_editions_and_report_match_python() {
+    clear_env();
+    assert_matches_python("charts_footer", Some(vec!["footer".into()]), 6);
 }
