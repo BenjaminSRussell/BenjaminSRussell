@@ -1101,3 +1101,12 @@ pub fn lint_records(
     }
     errors
 }
+
+// ---- ported for sheet: footer ----
+
+impl Typeset {
+    /// `exclude(name, x, y, w, h)`: a furniture box the cullers must avoid (reported in `exclusions`).
+    pub fn exclude(&mut self, name: &str, x: Num, y: Num, w: Num, h: Num) {
+        self.exclude.push((name.to_string(), x, y, w, h));
+    }
+}
