@@ -255,6 +255,33 @@ pub fn count_paths(doc: &str) -> usize {
     n
 }
 
+// ---- ported for sheet: log ----
+
+/// `svg(ed, w, h, body, defs, sheet=sheet, paper_fill=paper_fill)`: the envelope on another paper (the log's).
+pub fn svg_paper(
+    ed: &Edition,
+    w: i64,
+    h: i64,
+    body: &str,
+    defs: &str,
+    sheet: &str,
+    paper_fill: &str,
+) -> String {
+    let inner = prefix_ids(
+        &if defs.is_empty() {
+            String::new()
+        } else {
+            format!("<defs>{defs}</defs>")
+        },
+        sheet,
+    ) + &prefix_ids(body, sheet);
+    format!(
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n{}\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 {w} {h}\" width=\"{w}\" height=\"{h}\" role=\"img\" data-sheet=\"{sheet}\" data-edition=\"{}\">\n<rect width=\"{w}\" height=\"{h}\" fill=\"{paper_fill}\"/>{inner}\n</svg>\n",
+        header(ed, sheet, STATS_SHA_PLACEHOLDER),
+        ed.name,
+    )
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

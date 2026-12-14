@@ -153,6 +153,7 @@ fn build(
         cfg: cfg.to_path_buf(),
         stats: stats.to_path_buf(),
         quiet: true,
+        heartbeat: true,
     };
     let n = run(root(), &a).unwrap();
     (n, read_json(&report), out)

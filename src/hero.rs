@@ -879,6 +879,52 @@ fn round1(v: f64) -> Value {
     float_value(round_n(v, 1))
 }
 
+/// The hero in the build's sheet registry (`build_assets::REGISTRY`).
+pub struct Hero;
+
+impl crate::build_assets::Sheet for Hero {
+    fn name(&self) -> &'static str {
+        NAME
+    }
+    fn kind(&self) -> &'static str {
+        KIND
+    }
+    fn size(&self, scale: &str) -> (i64, i64) {
+        size(scale)
+    }
+    fn breaks(&self) -> &'static [(&'static str, &'static str, &'static str)] {
+        BREAKS
+    }
+    /// The six editions plus the phone stills (`editions_for`).
+    fn editions(&self) -> Vec<&'static str> {
+        crate::edition::EDITION_NAMES
+            .iter()
+            .chain(crate::edition::HERO_EXTRA.iter())
+            .copied()
+            .collect()
+    }
+    fn build(&self, ctx: &mut crate::build_assets::Ctx) -> HResult<crate::build_assets::SheetOut> {
+        let (doc, hr) = build(ctx.ed, ctx.data, ctx.cfg, ctx.tl, ctx.k, ctx.no_sounding)?;
+        // `_report_hook`
+        Ok(crate::build_assets::SheetOut {
+            doc,
+            report: vec![
+                ("lights", hr.lights),
+                ("symbols_used", hr.symbols_used),
+                ("features", hr.features),
+                (
+                    "area_law",
+                    Value::from("half-thickness∝commit-days per week (sweeps out)"),
+                ),
+                ("hero", hr.hero),
+            ],
+        })
+    }
+    fn alt(&self, data: &Value, cfg: &Value) -> String {
+        alt(data, cfg)
+    }
+}
+
 /// `build(ctx)`: the whole document and what the report hook adds.
 pub fn build(
     ed: &Edition,
