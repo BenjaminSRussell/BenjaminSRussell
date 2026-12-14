@@ -6,7 +6,7 @@
 //! written stats.json keeps Python's key order byte for byte.
 
 use crate::date::Date;
-use serde_json::{json, Value};
+use serde_json::{Value, json};
 
 pub mod build;
 pub mod derive;
@@ -19,7 +19,8 @@ pub mod tree;
 /// `data.LOGIN`.
 pub const LOGIN: &str = "BenjaminSRussell";
 /// `data.USER_AGENT`.
-pub const USER_AGENT: &str = "profile-stats (+https://github.com/BenjaminSRussell/BenjaminSRussell)";
+pub const USER_AGENT: &str =
+    "profile-stats (+https://github.com/BenjaminSRussell/BenjaminSRussell)";
 /// `survey.WEEKS`.
 pub const WEEKS: usize = 52;
 /// `survey.AUTOMATION`: dependency and CI bots, which are not coding agents.
@@ -76,7 +77,11 @@ pub fn default_identity() -> Value {
     let emails = toml::from_str::<toml::Value>(CHART_TOML)
         .ok()
         .and_then(|t| t.get("identity")?.get("emails")?.as_array().cloned())
-        .map(|a| a.iter().filter_map(|v| v.as_str().map(str::to_string)).collect::<Vec<_>>())
+        .map(|a| {
+            a.iter()
+                .filter_map(|v| v.as_str().map(str::to_string))
+                .collect::<Vec<_>>()
+        })
         .unwrap_or_default();
     json!({
         "login": LOGIN,
@@ -120,7 +125,11 @@ pub fn identity_from_toml(cfg: &Value) -> Value {
 
 fn strs(v: Option<&Value>) -> Vec<String> {
     v.and_then(Value::as_array)
-        .map(|a| a.iter().filter_map(|x| x.as_str().map(str::to_string)).collect())
+        .map(|a| {
+            a.iter()
+                .filter_map(|x| x.as_str().map(str::to_string))
+                .collect()
+        })
         .unwrap_or_default()
 }
 
@@ -136,10 +145,18 @@ pub fn is_ben(name: &str, email: &str, identity: &Value) -> bool {
     if strs(identity.get("names")).iter().any(|x| casefold(x) == n) {
         return true;
     }
-    if strs(identity.get("emails")).iter().any(|x| casefold(x) == e) {
+    if strs(identity.get("emails"))
+        .iter()
+        .any(|x| casefold(x) == e)
+    {
         return true;
     }
-    let login = casefold(identity.get("login").and_then(Value::as_str).unwrap_or(LOGIN));
+    let login = casefold(
+        identity
+            .get("login")
+            .and_then(Value::as_str)
+            .unwrap_or(LOGIN),
+    );
     e.ends_with("@users.noreply.github.com") && e.contains(&login)
 }
 
@@ -175,7 +192,9 @@ pub fn week_start(d: Date) -> Date {
 /// `survey.week_starts`: `n` ISO weeks ending at the week containing `taken`, oldest first.
 pub fn week_starts(taken: Date, n: usize) -> Vec<Date> {
     let last = week_start(taken);
-    (0..n).map(|i| last.add_days(-7 * (n - 1 - i) as i64)).collect()
+    (0..n)
+        .map(|i| last.add_days(-7 * (n - 1 - i) as i64))
+        .collect()
 }
 
 /// `tree.NOT_PROGRAMS`.
@@ -227,11 +246,18 @@ mod tests {
         let id = default_identity();
         assert_eq!(id["emails"].as_array().map(Vec::len), Some(2));
         assert!(is_ben(" ben russell ", "", &id));
-        assert!(is_ben("x", "123+benjaminsrussell@users.noreply.github.com", &id));
+        assert!(is_ben(
+            "x",
+            "123+benjaminsrussell@users.noreply.github.com",
+            &id
+        ));
         assert!(!is_ben("x", "a@b.c", &id));
         assert!(is_agent_author("Claude", &id));
         assert!(!is_agent_author("dependabot[bot]", &id));
-        assert!(is_agent_trailer("Claude Sonnet 5 <noreply@anthropic.com>", &id));
+        assert!(is_agent_trailer(
+            "Claude Sonnet 5 <noreply@anthropic.com>",
+            &id
+        ));
         assert!(!is_agent_trailer("Ben Russell <x@y.z>", &id));
         let cfg = json!({"identity": {"names": ["N"], "login": "L"}, "chart": {"login": ""}});
         let m = identity_from_toml(&cfg);
@@ -254,7 +280,10 @@ mod tests {
             main_language(&json!({"Markdown": 900, "Rust": 10, "Python": 10})).as_deref(),
             Some("Python")
         );
-        assert_eq!(main_language(&json!({"Markdown": 9, "JSON": 9})).as_deref(), Some("JSON"));
+        assert_eq!(
+            main_language(&json!({"Markdown": 9, "JSON": 9})).as_deref(),
+            Some("JSON")
+        );
         assert_eq!(main_language(&json!({})), None);
         assert_eq!(main_language(&Value::Null), None);
     }

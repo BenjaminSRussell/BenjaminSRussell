@@ -4,7 +4,7 @@
 use super::{is_bot, truthy};
 use crate::build_assets::display_path;
 use crate::pyjson;
-use serde_json::{json, Map, Value};
+use serde_json::{Map, Value, json};
 use std::path::Path;
 use std::process::Command;
 
@@ -18,9 +18,8 @@ pub const SOUNDING_WINDOW_DAYS: i64 = 150;
 pub fn load_cache(path: &Path) -> Result<Value, String> {
     match std::fs::read(path) {
         Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(Value::Object(Map::new())),
-        _ => crate::pyload::load(path).map_err(|exc| {
-            format!("cache {} is not valid JSON: {exc}", path.to_string_lossy())
-        }),
+        _ => crate::pyload::load(path)
+            .map_err(|exc| format!("cache {} is not valid JSON: {exc}", path.to_string_lossy())),
     }
 }
 
@@ -129,7 +128,10 @@ mod tests {
         assert_eq!(f["followers"], json!(3));
         assert_eq!(f["languages"], json!([]));
         assert_eq!(f["stars"], Value::Null);
-        assert_eq!(f.as_object().unwrap().keys().last().map(String::as_str), Some("graphql_at"));
+        assert_eq!(
+            f.as_object().unwrap().keys().last().map(String::as_str),
+            Some("graphql_at")
+        );
     }
 
     #[test]
