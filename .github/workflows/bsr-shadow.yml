@@ -6,7 +6,8 @@
 #
 # Both pipelines start from two detached worktrees of the same commit. The sounding runs with
 # `--mode cache`, so neither side touches the network and both read the same committed figures. The
-# only thing masked before the diff is UTC timestamps (the two runs are seconds apart).
+# only thing masked before the diff is UTC timestamps (the two runs are seconds apart). The sounding is
+# compared on its own; the later steps then all start from the Python sounding's bytes.
 name: bsr shadow
 
 on:
@@ -52,11 +53,24 @@ jobs:
           git worktree add --detach "$RUNNER_TEMP/py" HEAD
           git worktree add --detach "$RUNNER_TEMP/rs" HEAD
 
+      - name: Sounding on both sides (offline)
+        run: |
+          set -x
+          (cd "$RUNNER_TEMP/py" && python3 scripts/build_stats.py --mode cache)
+          (cd "$RUNNER_TEMP/rs" && "$GITHUB_WORKSPACE/target/release/bsr" --root . stats --mode cache)
+          # Each stage is compared on its own: the sounding's outputs are kept for the diff, then the
+          # Python ones are given to both sides, so the later steps start from identical bytes. Otherwise
+          # the seconds-apart `updated_at` changes the stats hash every SVG header carries.
+          for side in py rs; do
+            mkdir -p "$RUNNER_TEMP/stage1/$side"
+            cp "$RUNNER_TEMP/$side/assets/stats.json" "$RUNNER_TEMP/$side/assets/log.json" "$RUNNER_TEMP/stage1/$side/"
+          done
+          cp "$RUNNER_TEMP/py/assets/stats.json" "$RUNNER_TEMP/py/assets/log.json" "$RUNNER_TEMP/rs/assets/"
+
       - name: Python pipeline (the chart job's steps, offline)
         working-directory: ${{ runner.temp }}/py
         run: |
           set -x
-          python3 scripts/build_stats.py --mode cache
           python3 scripts/build_assets.py --heartbeat
           python3 scripts/render_readme.py
           python3 scripts/build_assets.py --no-sounding --heartbeat --out out/pencil --report out/pencil/build-report.json
@@ -73,7 +87,6 @@ jobs:
         run: |
           set -x
           BSR="$GITHUB_WORKSPACE/target/release/bsr"
-          "$BSR" --root . stats --mode cache
           "$BSR" --root . charts --heartbeat
           "$BSR" --root . readme
           "$BSR" --root . charts --no-sounding --heartbeat --out out/pencil --report out/pencil/build-report.json
@@ -101,6 +114,8 @@ jobs:
             mkdir -p "cmp/$side/out"
             cp -r "$side/out/pencil" "$side/out/sheets" "cmp/$side/out/"
             cp "$side-check.txt" "$side-publish.txt" "cmp/$side/"
+            mkdir -p "cmp/$side/sounding"
+            cp stage1/$side/* "cmp/$side/sounding/"
             mask "cmp/$side"
           done
           status=0
