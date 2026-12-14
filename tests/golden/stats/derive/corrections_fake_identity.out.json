@@ -1,0 +1,48 @@
+{
+ "2024": [
+  {
+   "n": 1,
+   "date": "2024-07-01",
+   "title": "Old one"
+  }
+ ],
+ "2026": [
+  {
+   "n": 2,
+   "date": "2026-01-01",
+   "title": "New year fix"
+  },
+  {
+   "n": 5,
+   "date": "2026-03-02",
+   "title": ""
+  },
+  {
+   "n": 6,
+   "date": "2026-03-02",
+   "title": "Same instant as a7"
+  },
+  {
+   "n": 7,
+   "date": "2026-03-02",
+   "title": "Same instant as a6"
+  },
+  {
+   "n": 8,
+   "date": "2026-05-05",
+   "title": "Unicode subject: café — 日本 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  }
+ ],
+ "2025": [
+  {
+   "n": 3,
+   "date": "2025-12-31",
+   "title": "Late fix"
+  },
+  {
+   "n": 4,
+   "date": "2025-12-31",
+   "title": "Merge branch 'x'"
+  }
+ ]
+}

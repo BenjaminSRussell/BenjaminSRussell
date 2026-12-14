@@ -1,0 +1,2691 @@
+{
+ "repos": [
+  {
+   "name": "FashionDB",
+   "aliases": [],
+   "slot": null,
+   "commits": 53,
+   "merges": 16,
+   "coauthored": {
+    "count": 17,
+    "share": 0.321,
+    "agent": 11,
+    "names": {
+     "Claude Sonnet 5.5": 8,
+     "Claude Haiku 5.5": 2,
+     "Claude Opus 5.5": 1
+    }
+   },
+   "all_hands": 84,
+   "others": [
+    {
+     "name": "Claude",
+     "commits": 31,
+     "bot": true
+    }
+   ],
+   "first": "2025-10-29",
+   "last": "2026-12-13",
+   "commit_days": 11,
+   "months_active": 4,
+   "hours": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    1,
+    0,
+    0,
+    2,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0
+   ],
+   "weekdays": [
+    1,
+    0,
+    2,
+    1,
+    2,
+    2,
+    3
+   ],
+   "weeks": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    26,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    9,
+    5
+   ],
+   "week_days": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    2
+   ],
+   "days": [
+    {
+     "d": "2025-10-29",
+     "h": 12,
+     "n": 1
+    },
+    {
+     "d": "2025-11-06",
+     "h": 17,
+     "n": 4
+    },
+    {
+     "d": "2025-11-07",
+     "h": 14,
+     "n": 1
+    },
+    {
+     "d": "2025-11-08",
+     "h": 12,
+     "n": 2
+    },
+    {
+     "d": "2025-11-09",
+     "h": 17,
+     "n": 2
+    },
+    {
+     "d": "2025-11-10",
+     "h": 10,
+     "n": 3
+    },
+    {
+     "d": "2026-10-07",
+     "h": 13,
+     "n": 26
+    },
+    {
+     "d": "2026-12-04",
+     "h": 22,
+     "n": 8
+    },
+    {
+     "d": "2026-12-06",
+     "h": 19,
+     "n": 1
+    },
+    {
+     "d": "2026-12-12",
+     "h": 13,
+     "n": 1
+    },
+    {
+     "d": "2026-12-13",
+     "h": 11,
+     "n": 4
+    }
+   ],
+   "tz_offsets": {
+    "-0400": 27,
+    "-0500": 26
+   },
+   "active": false,
+   "dormant": false,
+   "archived": false,
+   "stale": false,
+   "stale_since": null,
+   "language": "Rust",
+   "stars": 0,
+   "span": "Oct 2025–",
+   "stale_branches": [],
+   "tests": 10,
+   "test_functions": 74,
+   "workflows": 1,
+   "manifest": {
+    "files": [
+     "Cargo.toml"
+    ],
+    "deps": []
+   },
+   "lines": {
+    "Rust": 12058,
+    "HTML": 74
+   },
+   "stale_branch_count": 0,
+   "months": {
+    "2025-10": 1,
+    "2025-11": 3,
+    "2026-12": 1
+   },
+   "first_ns": "2025-10-29",
+   "last_ns": "2026-12-06",
+   "main_language": "Rust"
+  },
+  {
+   "name": "Course_crusader",
+   "aliases": [],
+   "slot": null,
+   "commits": 50,
+   "merges": 17,
+   "coauthored": {
+    "count": 17,
+    "share": 0.34,
+    "agent": 14,
+    "names": {
+     "Claude Sonnet 5.5": 12,
+     "Claude Opus 5.5": 2
+    }
+   },
+   "all_hands": 61,
+   "others": [
+    {
+     "name": "Claude",
+     "commits": 10,
+     "bot": true
+    },
+    {
+     "name": "google-labs-jules[bot]",
+     "commits": 1,
+     "bot": true
+    }
+   ],
+   "first": "2025-11-09",
+   "last": "2026-12-13",
+   "commit_days": 6,
+   "months_active": 3,
+   "hours": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "weekdays": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    2
+   ],
+   "weeks": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    29,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    12,
+    5
+   ],
+   "week_days": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    2
+   ],
+   "days": [
+    {
+     "d": "2025-11-09",
+     "h": 17,
+     "n": 2
+    },
+    {
+     "d": "2025-11-10",
+     "h": 10,
+     "n": 2
+    },
+    {
+     "d": "2026-10-07",
+     "h": 14,
+     "n": 29
+    },
+    {
+     "d": "2026-12-04",
+     "h": 21,
+     "n": 12
+    },
+    {
+     "d": "2026-12-12",
+     "h": 12,
+     "n": 3
+    },
+    {
+     "d": "2026-12-13",
+     "h": 10,
+     "n": 2
+    }
+   ],
+   "tz_offsets": {
+    "-0400": 29,
+    "-0500": 21
+   },
+   "active": false,
+   "dormant": true,
+   "archived": false,
+   "stale": false,
+   "stale_since": null,
+   "language": "Rust",
+   "stars": 0,
+   "span": "Nov 2025–",
+   "stale_branches": [],
+   "tests": 3,
+   "test_functions": 81,
+   "workflows": 1,
+   "manifest": {
+    "files": [
+     "Cargo.toml"
+    ],
+    "deps": [
+     "anyhow",
+     "arrow-array",
+     "arrow-schema",
+     "axum",
+     "chrono",
+     "clap",
+     "fancy-regex",
+     "lopdf",
+     "parquet",
+     "regex",
+     "reqwest",
+     "rusqlite",
+     "scraper",
+     "serde",
+     "serde_json",
+     "sha1",
+     "sha2",
+     "tokio",
+     "url",
+     "jsonschema"
+    ]
+   },
+   "lines": {
+    "Rust": 22962,
+    "Python": 377,
+    "HTML": 237,
+    "Shell": 20
+   },
+   "stale_branch_count": 0,
+   "months": {},
+   "first_ns": null,
+   "last_ns": null,
+   "main_language": "Rust"
+  },
+  {
+   "name": "Ai_code_detector",
+   "aliases": [],
+   "slot": null,
+   "commits": 44,
+   "merges": 5,
+   "coauthored": {
+    "count": 25,
+    "share": 0.568,
+    "agent": 13,
+    "names": {
+     "Claude Sonnet 5": 6,
+     "Claude Sonnet 5.5": 5,
+     "Claude Opus 5.5": 2
+    }
+   },
+   "all_hands": 51,
+   "others": [
+    {
+     "name": "Claude",
+     "commits": 6,
+     "bot": true
+    },
+    {
+     "name": "google-labs-jules[bot]",
+     "commits": 1,
+     "bot": true
+    }
+   ],
+   "first": "2025-11-09",
+   "last": "2026-12-13",
+   "commit_days": 8,
+   "months_active": 5,
+   "hours": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    0,
+    1,
+    0,
+    0,
+    0,
+    2,
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0
+   ],
+   "weekdays": [
+    2,
+    0,
+    1,
+    0,
+    1,
+    1,
+    3
+   ],
+   "weeks": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    17,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    7,
+    5
+   ],
+   "week_days": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    2
+   ],
+   "days": [
+    {
+     "d": "2025-11-09",
+     "h": 16,
+     "n": 2
+    },
+    {
+     "d": "2025-11-10",
+     "h": 10,
+     "n": 1
+    },
+    {
+     "d": "2026-08-02",
+     "h": 16,
+     "n": 17
+    },
+    {
+     "d": "2026-10-07",
+     "h": 19,
+     "n": 12
+    },
+    {
+     "d": "2026-11-30",
+     "h": 18,
+     "n": 2
+    },
+    {
+     "d": "2026-12-04",
+     "h": 21,
+     "n": 5
+    },
+    {
+     "d": "2026-12-12",
+     "h": 12,
+     "n": 3
+    },
+    {
+     "d": "2026-12-13",
+     "h": 10,
+     "n": 2
+    }
+   ],
+   "tz_offsets": {
+    "-0400": 29,
+    "-0500": 15
+   },
+   "active": false,
+   "dormant": false,
+   "archived": false,
+   "stale": false,
+   "stale_since": null,
+   "language": "Rust",
+   "stars": 1,
+   "span": "Nov 2025–",
+   "stale_branches": [],
+   "tests": 35,
+   "test_functions": 158,
+   "workflows": 2,
+   "manifest": {
+    "files": [
+     "Cargo.toml"
+    ],
+    "deps": [
+     "clap",
+     "regex",
+     "serde",
+     "serde_json",
+     "serde_yaml",
+     "sha2",
+     "sha1",
+     "md5",
+     "rusqlite",
+     "chrono",
+     "glob",
+     "tree-sitter",
+     "tree-sitter-python",
+     "tree-sitter-javascript",
+     "tree-sitter-typescript",
+     "tree-sitter-go",
+     "tree-sitter-rust"
+    ]
+   },
+   "lines": {
+    "Rust": 12663,
+    "Python": 10881,
+    "TypeScript": 211,
+    "Go": 184,
+    "HTML": 146,
+    "JavaScript": 84
+   },
+   "stale_branch_count": 0,
+   "months": {
+    "2026-08": 1,
+    "2026-11": 1
+   },
+   "first_ns": "2026-08-02",
+   "last_ns": "2026-11-30",
+   "main_language": "Rust"
+  },
+  {
+   "name": "go_go_go",
+   "aliases": [],
+   "slot": null,
+   "commits": 42,
+   "merges": 10,
+   "coauthored": {
+    "count": 20,
+    "share": 0.476,
+    "agent": 11,
+    "names": {
+     "Claude Sonnet 5.5": 9,
+     "Claude Opus 5.5": 1,
+     "Claude Haiku 5.5": 1
+    }
+   },
+   "all_hands": 47,
+   "others": [
+    {
+     "name": "Claude",
+     "commits": 5,
+     "bot": true
+    }
+   ],
+   "first": "2025-11-09",
+   "last": "2026-12-13",
+   "commit_days": 7,
+   "months_active": 3,
+   "hours": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    2,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0
+   ],
+   "weekdays": [
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    2
+   ],
+   "weeks": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    23,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    9,
+    5
+   ],
+   "week_days": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    2
+   ],
+   "days": [
+    {
+     "d": "2025-11-09",
+     "h": 13,
+     "n": 2
+    },
+    {
+     "d": "2025-11-10",
+     "h": 13,
+     "n": 1
+    },
+    {
+     "d": "2025-11-11",
+     "h": 14,
+     "n": 2
+    },
+    {
+     "d": "2026-10-07",
+     "h": 14,
+     "n": 23
+    },
+    {
+     "d": "2026-12-04",
+     "h": 21,
+     "n": 9
+    },
+    {
+     "d": "2026-12-12",
+     "h": 20,
+     "n": 1
+    },
+    {
+     "d": "2026-12-13",
+     "h": 10,
+     "n": 4
+    }
+   ],
+   "tz_offsets": {
+    "-0400": 23,
+    "-0500": 19
+   },
+   "active": false,
+   "dormant": true,
+   "archived": false,
+   "stale": false,
+   "stale_since": null,
+   "language": "Rust",
+   "stars": 0,
+   "span": "Nov 2025–",
+   "stale_branches": [],
+   "tests": 0,
+   "test_functions": 122,
+   "workflows": 1,
+   "manifest": {
+    "files": [
+     "Cargo.toml",
+     "parity/Cargo.toml"
+    ],
+    "deps": [
+     "anyhow",
+     "arrow-array",
+     "arrow-schema",
+     "chrono",
+     "clap",
+     "csv",
+     "headless_chrome",
+     "hex",
+     "parquet",
+     "rand",
+     "reqwest",
+     "rusqlite",
+     "scraper",
+     "serde",
+     "serde_json",
+     "sha2",
+     "tiny_http",
+     "url",
+     "regex",
+     "tempfile"
+    ]
+   },
+   "lines": {
+    "Rust": 7112,
+    "Shell": 143
+   },
+   "stale_branch_count": 0,
+   "months": {
+    "2025-11": 1
+   },
+   "first_ns": "2025-11-11",
+   "last_ns": "2025-11-11",
+   "main_language": "Rust"
+  },
+  {
+   "name": "Elusive_trades_data",
+   "aliases": [],
+   "slot": null,
+   "commits": 33,
+   "merges": 7,
+   "coauthored": {
+    "count": 22,
+    "share": 0.667,
+    "agent": 13,
+    "names": {
+     "Claude Sonnet 5.5": 6,
+     "Claude Opus 5.5": 5,
+     "Claude Haiku 5.5": 1,
+     "Claude Fable 5": 1
+    }
+   },
+   "all_hands": 37,
+   "others": [
+    {
+     "name": "Claude",
+     "commits": 4,
+     "bot": true
+    }
+   ],
+   "first": "2025-11-09",
+   "last": "2026-12-13",
+   "commit_days": 7,
+   "months_active": 3,
+   "hours": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "weekdays": [
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    2
+   ],
+   "weeks": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    13,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    6,
+    10
+   ],
+   "week_days": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    2
+   ],
+   "days": [
+    {
+     "d": "2025-11-09",
+     "h": 18,
+     "n": 2
+    },
+    {
+     "d": "2025-11-10",
+     "h": 16,
+     "n": 1
+    },
+    {
+     "d": "2026-10-01",
+     "h": 15,
+     "n": 1
+    },
+    {
+     "d": "2026-10-07",
+     "h": 13,
+     "n": 13
+    },
+    {
+     "d": "2026-12-04",
+     "h": 21,
+     "n": 6
+    },
+    {
+     "d": "2026-12-12",
+     "h": 13,
+     "n": 1
+    },
+    {
+     "d": "2026-12-13",
+     "h": 12,
+     "n": 9
+    }
+   ],
+   "tz_offsets": {
+    "-0500": 19,
+    "-0400": 14
+   },
+   "active": false,
+   "dormant": true,
+   "archived": false,
+   "stale": false,
+   "stale_since": null,
+   "language": "Rust",
+   "stars": 0,
+   "span": "Nov 2025–",
+   "stale_branches": [],
+   "tests": 14,
+   "test_functions": 36,
+   "workflows": 2,
+   "manifest": {
+    "files": [
+     "Cargo.toml"
+    ],
+    "deps": [
+     "anyhow",
+     "candle-core",
+     "candle-nn",
+     "chrono",
+     "clap",
+     "eframe",
+     "pdf-extract",
+     "polars",
+     "regex",
+     "reqwest",
+     "rusqlite",
+     "serde",
+     "serde_json",
+     "tokenizers",
+     "walkdir"
+    ]
+   },
+   "lines": {
+    "Rust": 4639,
+    "Lua": 87,
+    "Python": 79
+   },
+   "stale_branch_count": 0,
+   "months": {},
+   "first_ns": null,
+   "last_ns": null,
+   "main_language": "Rust"
+  },
+  {
+   "name": "MLX_convertion",
+   "aliases": [],
+   "slot": null,
+   "commits": 31,
+   "merges": 11,
+   "coauthored": {
+    "count": 8,
+    "share": 0.258,
+    "agent": 5,
+    "names": {
+     "Claude Opus 5.5": 3,
+     "Claude Sonnet 5.5": 2
+    }
+   },
+   "all_hands": 48,
+   "others": [
+    {
+     "name": "Claude",
+     "commits": 17,
+     "bot": true
+    }
+   ],
+   "first": "2025-11-08",
+   "last": "2026-12-13",
+   "commit_days": 8,
+   "months_active": 3,
+   "hours": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    0,
+    1,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    1
+   ],
+   "weekdays": [
+    1,
+    0,
+    1,
+    0,
+    2,
+    2,
+    2
+   ],
+   "weeks": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    8,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    7
+   ],
+   "week_days": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    2
+   ],
+   "days": [
+    {
+     "d": "2025-11-08",
+     "h": 19,
+     "n": 2
+    },
+    {
+     "d": "2025-11-09",
+     "h": 14,
+     "n": 9
+    },
+    {
+     "d": "2025-11-10",
+     "h": 10,
+     "n": 2
+    },
+    {
+     "d": "2025-11-14",
+     "h": 19,
+     "n": 1
+    },
+    {
+     "d": "2026-10-07",
+     "h": 14,
+     "n": 8
+    },
+    {
+     "d": "2026-12-04",
+     "h": 23,
+     "n": 2
+    },
+    {
+     "d": "2026-12-12",
+     "h": 12,
+     "n": 3
+    },
+    {
+     "d": "2026-12-13",
+     "h": 10,
+     "n": 4
+    }
+   ],
+   "tz_offsets": {
+    "-0500": 23,
+    "-0400": 8
+   },
+   "active": false,
+   "dormant": true,
+   "archived": false,
+   "stale": false,
+   "stale_since": null,
+   "language": "Python",
+   "stars": 0,
+   "span": "Nov 2025–",
+   "stale_branches": [],
+   "tests": 6,
+   "test_functions": 86,
+   "workflows": 2,
+   "manifest": {
+    "files": [
+     "Cargo.toml"
+    ],
+    "deps": [
+     "anyhow",
+     "candle-core",
+     "clap",
+     "half",
+     "rusqlite",
+     "serde_json",
+     "sha2",
+     "zip"
+    ]
+   },
+   "lines": {
+    "Python": 7670,
+    "Rust": 5691,
+    "Shell": 237
+   },
+   "stale_branch_count": 0,
+   "months": {
+    "2025-11": 2
+   },
+   "first_ns": "2025-11-08",
+   "last_ns": "2025-11-14",
+   "main_language": "Python"
+  },
+  {
+   "name": "Wheel",
+   "aliases": [],
+   "slot": null,
+   "commits": 28,
+   "merges": 4,
+   "coauthored": {
+    "count": 10,
+    "share": 0.357,
+    "agent": 4,
+    "names": {
+     "Claude Fable 5": 3,
+     "Claude Sonnet 5.5": 1
+    }
+   },
+   "all_hands": 28,
+   "others": [],
+   "first": "2025-10-22",
+   "last": "2026-12-12",
+   "commit_days": 10,
+   "months_active": 3,
+   "hours": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    2,
+    2,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1
+   ],
+   "weekdays": [
+    0,
+    1,
+    3,
+    2,
+    2,
+    1,
+    1
+   ],
+   "weeks": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    9,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    6,
+    1
+   ],
+   "week_days": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "days": [
+    {
+     "d": "2025-10-22",
+     "h": 19,
+     "n": 2
+    },
+    {
+     "d": "2025-10-23",
+     "h": 15,
+     "n": 2
+    },
+    {
+     "d": "2025-10-24",
+     "h": 13,
+     "n": 2
+    },
+    {
+     "d": "2025-10-26",
+     "h": 23,
+     "n": 1
+    },
+    {
+     "d": "2025-10-28",
+     "h": 14,
+     "n": 1
+    },
+    {
+     "d": "2025-10-29",
+     "h": 14,
+     "n": 1
+    },
+    {
+     "d": "2026-10-01",
+     "h": 15,
+     "n": 3
+    },
+    {
+     "d": "2026-10-07",
+     "h": 12,
+     "n": 9
+    },
+    {
+     "d": "2026-12-04",
+     "h": 22,
+     "n": 6
+    },
+    {
+     "d": "2026-12-12",
+     "h": 13,
+     "n": 1
+    }
+   ],
+   "tz_offsets": {
+    "-0400": 21,
+    "-0500": 7
+   },
+   "active": false,
+   "dormant": true,
+   "archived": false,
+   "stale": false,
+   "stale_since": null,
+   "language": "Rust",
+   "stars": 0,
+   "span": "Oct 2025–",
+   "stale_branches": [],
+   "tests": 2,
+   "test_functions": 67,
+   "workflows": 1,
+   "manifest": {
+    "files": [
+     "Cargo.toml",
+     "package.json"
+    ],
+    "deps": [
+     "three"
+    ]
+   },
+   "lines": {
+    "Rust": 2342,
+    "JavaScript": 2041,
+    "HTML": 434,
+    "Shell": 171
+   },
+   "stale_branch_count": 0,
+   "months": {
+    "2025-10": 6
+   },
+   "first_ns": "2025-10-22",
+   "last_ns": "2025-10-29",
+   "main_language": "Rust"
+  },
+  {
+   "name": "2d-swift-widgets",
+   "aliases": [],
+   "slot": null,
+   "commits": 22,
+   "merges": 8,
+   "coauthored": {
+    "count": 10,
+    "share": 0.455,
+    "agent": 6,
+    "names": {
+     "Claude Opus 5.5": 4,
+     "Claude Sonnet 5.5": 1,
+     "Claude Fable 5": 1
+    }
+   },
+   "all_hands": 22,
+   "others": [],
+   "first": "2026-01-15",
+   "last": "2026-12-13",
+   "commit_days": 7,
+   "months_active": 3,
+   "hours": [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    0
+   ],
+   "weekdays": [
+    0,
+    0,
+    1,
+    2,
+    2,
+    1,
+    1
+   ],
+   "weeks": [
+    0,
+    0,
+    0,
+    0,
+    4,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    6,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    9
+   ],
+   "week_days": [
+    0,
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    2
+   ],
+   "days": [
+    {
+     "d": "2026-01-15",
+     "h": 22,
+     "n": 3
+    },
+    {
+     "d": "2026-01-16",
+     "h": 1,
+     "n": 1
+    },
+    {
+     "d": "2026-10-01",
+     "h": 15,
+     "n": 2
+    },
+    {
+     "d": "2026-10-07",
+     "h": 14,
+     "n": 6
+    },
+    {
+     "d": "2026-12-04",
+     "h": 22,
+     "n": 1
+    },
+    {
+     "d": "2026-12-12",
+     "h": 12,
+     "n": 3
+    },
+    {
+     "d": "2026-12-13",
+     "h": 10,
+     "n": 6
+    }
+   ],
+   "tz_offsets": {
+    "-0500": 14,
+    "-0400": 8
+   },
+   "active": false,
+   "dormant": false,
+   "archived": false,
+   "stale": false,
+   "stale_since": null,
+   "language": "TypeScript",
+   "stars": 0,
+   "span": "Jan 2026–",
+   "stale_branches": [],
+   "tests": 6,
+   "test_functions": 6,
+   "workflows": 1,
+   "manifest": {
+    "files": [
+     "package.json"
+    ],
+    "deps": [
+     "clsx",
+     "framer-motion",
+     "lucide-react",
+     "react",
+     "react-dom"
+    ]
+   },
+   "lines": {
+    "TypeScript": 1582,
+    "Rust": 294,
+    "CSS": 147,
+    "JavaScript": 40,
+    "Swift": 36,
+    "HTML": 13
+   },
+   "stale_branch_count": 0,
+   "months": {
+    "2026-01": 2
+   },
+   "first_ns": "2026-01-15",
+   "last_ns": "2026-01-16",
+   "main_language": "TypeScript"
+  }
+ ],
+ "commits": 303,
+ "merges": 78,
+ "coauthored_total": {
+  "count": 129,
+  "share": 0.426,
+  "agent": 77,
+  "agent_share": 0.254,
+  "names": {
+   "Claude Sonnet 5.5": 44,
+   "Claude Opus 5.5": 18,
+   "Claude Sonnet 5": 6,
+   "Claude Fable 5": 5,
+   "Claude Haiku 5.5": 4
+  }
+ },
+ "agent_authored": {
+  "total": 75,
+  "names": {
+   "Claude": 73,
+   "google-labs-jules[bot]": 2
+  },
+  "automation": {}
+ },
+ "all_hands": 378,
+ "first_commit": "2025-10-22",
+ "days_surveyed": 133,
+ "hours": [
+  0,
+  1,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  9,
+  1,
+  8,
+  8,
+  9,
+  4,
+  3,
+  3,
+  2,
+  5,
+  1,
+  4,
+  4,
+  2
+ ],
+ "weekdays": [
+  7,
+  2,
+  11,
+  6,
+  12,
+  10,
+  16
+ ],
+ "hours_basis": "author-local commit-days",
+ "tz_offsets": {
+  "-0400": 159,
+  "-0500": 144
+ },
+ "variation": {
+  "hour": 14,
+  "year": 2026,
+  "prior_hour": null,
+  "annual_change": null,
+  "basis_days": [
+   27,
+   0
+  ],
+  "min_basis_days": 60
+ },
+ "weeks": [
+  {
+   "start": "2025-03-10",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2025-03-17",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2025-03-24",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2025-03-31",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2025-04-07",
+   "n": 4,
+   "days": 0,
+   "sweep": 0,
+   "repos": {
+    "2d-swift-widgets": 4
+   }
+  },
+  {
+   "start": "2025-04-14",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2025-04-21",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2025-04-28",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2025-05-05",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2025-05-12",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2025-05-19",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2025-05-26",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2025-06-02",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2025-06-09",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2025-06-16",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2025-06-23",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2025-06-30",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2025-07-07",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2025-07-14",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2025-07-21",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2025-07-28",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2025-08-04",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2025-08-11",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2025-08-18",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2025-08-25",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2025-09-01",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2025-09-08",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2025-09-15",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2025-09-22",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2025-09-29",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2025-10-06",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2025-10-13",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2025-10-20",
+   "n": 17,
+   "days": 4,
+   "sweep": 0,
+   "repos": {
+    "Ai_code_detector": 17
+   }
+  },
+  {
+   "start": "2025-10-27",
+   "n": 0,
+   "days": 2,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2025-11-03",
+   "n": 0,
+   "days": 4,
+   "sweep": 19,
+   "repos": {}
+  },
+  {
+   "start": "2025-11-10",
+   "n": 0,
+   "days": 3,
+   "sweep": 10,
+   "repos": {}
+  },
+  {
+   "start": "2025-11-17",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2025-11-24",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2025-12-01",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2025-12-08",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2025-12-15",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2025-12-22",
+   "n": 6,
+   "days": 0,
+   "sweep": 0,
+   "repos": {
+    "Elusive_trades_data": 1,
+    "Wheel": 3,
+    "2d-swift-widgets": 2
+   }
+  },
+  {
+   "start": "2025-12-29",
+   "n": 126,
+   "days": 0,
+   "sweep": 0,
+   "repos": {
+    "FashionDB": 26,
+    "Course_crusader": 29,
+    "Ai_code_detector": 12,
+    "go_go_go": 23,
+    "Elusive_trades_data": 13,
+    "MLX_convertion": 8,
+    "Wheel": 9,
+    "2d-swift-widgets": 6
+   }
+  },
+  {
+   "start": "2026-01-05",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-01-12",
+   "n": 0,
+   "days": 2,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-01-19",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-01-26",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-02-02",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-02-09",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-02-16",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-02-23",
+   "n": 52,
+   "days": 0,
+   "sweep": 0,
+   "repos": {
+    "FashionDB": 9,
+    "Course_crusader": 12,
+    "Ai_code_detector": 7,
+    "go_go_go": 9,
+    "Elusive_trades_data": 6,
+    "MLX_convertion": 2,
+    "Wheel": 6,
+    "2d-swift-widgets": 1
+   }
+  },
+  {
+   "start": "2026-03-02",
+   "n": 47,
+   "days": 0,
+   "sweep": 0,
+   "repos": {
+    "FashionDB": 5,
+    "Course_crusader": 5,
+    "Ai_code_detector": 5,
+    "go_go_go": 5,
+    "Elusive_trades_data": 10,
+    "MLX_convertion": 7,
+    "Wheel": 1,
+    "2d-swift-widgets": 9
+   }
+  }
+ ],
+ "tide": {
+  "hw": {
+   "start": "2025-12-29",
+   "n": 126,
+   "cause": "Course_crusader",
+   "cause_days": 0,
+   "cause_share": 0.23,
+   "sweep_share": 0.0
+  },
+  "lw": {
+   "start": "2026-02-16",
+   "n": 0
+  },
+  "median": 0,
+  "slack": {
+   "start": "2026-01-26",
+   "end": "2026-02-22",
+   "month": "2026-02",
+   "n": 0
+  }
+ },
+ "sweeps": [
+  {
+   "date": "2025-11-09",
+   "repos": 6,
+   "names": [
+    "Ai_code_detector",
+    "Course_crusader",
+    "Elusive_trades_data",
+    "FashionDB",
+    "MLX_convertion",
+    "go_go_go"
+   ]
+  },
+  {
+   "date": "2025-11-10",
+   "repos": 6,
+   "names": [
+    "Ai_code_detector",
+    "Course_crusader",
+    "Elusive_trades_data",
+    "FashionDB",
+    "MLX_convertion",
+    "go_go_go"
+   ]
+  },
+  {
+   "date": "2026-10-01",
+   "repos": 3,
+   "names": [
+    "2d-swift-widgets",
+    "Elusive_trades_data",
+    "Wheel"
+   ]
+  },
+  {
+   "date": "2026-10-07",
+   "repos": 8,
+   "names": [
+    "2d-swift-widgets",
+    "Ai_code_detector",
+    "Course_crusader",
+    "Elusive_trades_data",
+    "FashionDB",
+    "MLX_convertion",
+    "Wheel",
+    "go_go_go"
+   ]
+  },
+  {
+   "date": "2026-12-04",
+   "repos": 8,
+   "names": [
+    "2d-swift-widgets",
+    "Ai_code_detector",
+    "Course_crusader",
+    "Elusive_trades_data",
+    "FashionDB",
+    "MLX_convertion",
+    "Wheel",
+    "go_go_go"
+   ]
+  },
+  {
+   "date": "2026-12-12",
+   "repos": 8,
+   "names": [
+    "2d-swift-widgets",
+    "Ai_code_detector",
+    "Course_crusader",
+    "Elusive_trades_data",
+    "FashionDB",
+    "MLX_convertion",
+    "Wheel",
+    "go_go_go"
+   ]
+  },
+  {
+   "date": "2026-12-13",
+   "repos": 7,
+   "names": [
+    "2d-swift-widgets",
+    "Ai_code_detector",
+    "Course_crusader",
+    "Elusive_trades_data",
+    "FashionDB",
+    "MLX_convertion",
+    "go_go_go"
+   ]
+  }
+ ],
+ "sweep_dates": [
+  "2025-11-09",
+  "2025-11-10",
+  "2026-10-01",
+  "2026-10-07",
+  "2026-12-04",
+  "2026-12-12",
+  "2026-12-13"
+ ],
+ "sweep_threshold": 3,
+ "calendar_check": {
+  "clone": 252,
+  "calendar": 183,
+  "disagreement": 0.377,
+  "from": "2025-12-15",
+  "to": "2026-12-13",
+  "basis": "commits by the account on the default branch of the surveyed public repositories, 52 weeks: clones vs GitHub contributionsCollection"
+ }
+}

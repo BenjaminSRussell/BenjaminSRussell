@@ -1,0 +1,21 @@
+{
+ "hw": {
+  "start": "2026-11-02",
+  "n": 8,
+  "cause": "tB",
+  "cause_days": 0,
+  "cause_share": 0.5,
+  "sweep_share": 1.0
+ },
+ "lw": {
+  "start": "2026-11-09",
+  "n": 1
+ },
+ "median": 5,
+ "slack": {
+  "start": "2026-11-09",
+  "end": "2026-12-06",
+  "month": "2026-11",
+  "n": 13
+ }
+}

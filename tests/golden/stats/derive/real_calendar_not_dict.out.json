@@ -1,0 +1,2002 @@
+{
+ "repos": [
+  {
+   "name": "mlx_Qwen_data_entry",
+   "aliases": [],
+   "slot": null,
+   "commits": 20,
+   "merges": 5,
+   "coauthored": {
+    "count": 14,
+    "share": 0.7,
+    "agent": 9,
+    "names": {
+     "Claude Sonnet 5.5": 5,
+     "Claude Haiku 5.5": 3,
+     "Claude Opus 5.5": 1
+    }
+   },
+   "all_hands": 24,
+   "others": [
+    {
+     "name": "Claude",
+     "commits": 4,
+     "bot": true
+    }
+   ],
+   "first": "2025-11-09",
+   "last": "2026-12-13",
+   "commit_days": 6,
+   "months_active": 3,
+   "hours": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    1
+   ],
+   "weekdays": [
+    0,
+    0,
+    1,
+    0,
+    1,
+    2,
+    2
+   ],
+   "weeks": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    5,
+    8
+   ],
+   "week_days": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    2
+   ],
+   "days": [
+    {
+     "d": "2025-11-09",
+     "h": 16,
+     "n": 2
+    },
+    {
+     "d": "2026-10-07",
+     "h": 20,
+     "n": 5
+    },
+    {
+     "d": "2026-12-04",
+     "h": 23,
+     "n": 2
+    },
+    {
+     "d": "2026-12-05",
+     "h": 0,
+     "n": 3
+    },
+    {
+     "d": "2026-12-12",
+     "h": 20,
+     "n": 1
+    },
+    {
+     "d": "2026-12-13",
+     "h": 10,
+     "n": 7
+    }
+   ],
+   "tz_offsets": {
+    "-0500": 15,
+    "-0400": 5
+   },
+   "active": false,
+   "dormant": false,
+   "archived": false,
+   "stale": false,
+   "stale_since": null,
+   "language": "Python",
+   "stars": 0,
+   "span": "Nov 2025–",
+   "stale_branches": [],
+   "tests": 15,
+   "test_functions": 127,
+   "workflows": 2,
+   "manifest": {
+    "files": [
+     "Cargo.toml"
+    ],
+    "deps": [
+     "anyhow",
+     "clap",
+     "pg_query",
+     "regex",
+     "serde_json",
+     "sha2",
+     "similar",
+     "tokio",
+     "tokio-postgres",
+     "uuid"
+    ]
+   },
+   "lines": {
+    "Rust": 6216,
+    "Python": 5990,
+    "SQL": 338,
+    "Shell": 48
+   },
+   "stale_branch_count": 0,
+   "months": {
+    "2026-12": 1
+   },
+   "first_ns": "2026-12-05",
+   "last_ns": "2026-12-05",
+   "main_language": "Rust"
+  },
+  {
+   "name": "rust_llm_logger",
+   "aliases": [],
+   "slot": null,
+   "commits": 18,
+   "merges": 8,
+   "coauthored": {
+    "count": 7,
+    "share": 0.389,
+    "agent": 4,
+    "names": {
+     "Claude Opus 5.5": 3,
+     "Claude Sonnet 5.5": 1
+    }
+   },
+   "all_hands": 21,
+   "others": [
+    {
+     "name": "Claude",
+     "commits": 2,
+     "bot": true
+    },
+    {
+     "name": "google-labs-jules[bot]",
+     "commits": 1,
+     "bot": true
+    }
+   ],
+   "first": "2025-11-09",
+   "last": "2026-12-13",
+   "commit_days": 6,
+   "months_active": 3,
+   "hours": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "weekdays": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    2
+   ],
+   "weeks": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    7,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    7
+   ],
+   "week_days": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    2
+   ],
+   "days": [
+    {
+     "d": "2025-11-09",
+     "h": 18,
+     "n": 2
+    },
+    {
+     "d": "2025-11-10",
+     "h": 10,
+     "n": 1
+    },
+    {
+     "d": "2026-10-07",
+     "h": 11,
+     "n": 7
+    },
+    {
+     "d": "2026-12-04",
+     "h": 23,
+     "n": 1
+    },
+    {
+     "d": "2026-12-12",
+     "h": 12,
+     "n": 3
+    },
+    {
+     "d": "2026-12-13",
+     "h": 10,
+     "n": 4
+    }
+   ],
+   "tz_offsets": {
+    "-0500": 11,
+    "-0400": 7
+   },
+   "active": false,
+   "dormant": true,
+   "archived": false,
+   "stale": false,
+   "stale_since": null,
+   "language": "Rust",
+   "stars": 0,
+   "span": "Nov 2025–",
+   "stale_branches": [],
+   "tests": 3,
+   "test_functions": 45,
+   "workflows": 1,
+   "manifest": {
+    "files": [
+     "Cargo.toml"
+    ],
+    "deps": [
+     "tokio",
+     "axum",
+     "hyper",
+     "hyper-util",
+     "tower-http",
+     "http-body-util",
+     "serde",
+     "serde_json",
+     "tracing",
+     "tracing-subscriber",
+     "bytes",
+     "clap",
+     "chrono",
+     "tokio-stream",
+     "async-trait",
+     "rusqlite",
+     "rand"
+    ]
+   },
+   "lines": {
+    "Rust": 3540
+   },
+   "stale_branch_count": 0,
+   "months": {},
+   "first_ns": null,
+   "last_ns": null,
+   "main_language": "Rust"
+  },
+  {
+   "name": "Spotify_to_apple_music",
+   "aliases": [],
+   "slot": null,
+   "commits": 16,
+   "merges": 4,
+   "coauthored": {
+    "count": 10,
+    "share": 0.625,
+    "agent": 2,
+    "names": {
+     "Claude Fable 5": 2
+    }
+   },
+   "all_hands": 26,
+   "others": [
+    {
+     "name": "Claude",
+     "commits": 10,
+     "bot": true
+    }
+   ],
+   "first": "2025-11-09",
+   "last": "2026-10-07",
+   "commit_days": 4,
+   "months_active": 2,
+   "hours": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0
+   ],
+   "weekdays": [
+    1,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1
+   ],
+   "weeks": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    12,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "week_days": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "days": [
+    {
+     "d": "2025-11-09",
+     "h": 18,
+     "n": 1
+    },
+    {
+     "d": "2025-11-10",
+     "h": 11,
+     "n": 1
+    },
+    {
+     "d": "2026-10-01",
+     "h": 15,
+     "n": 2
+    },
+    {
+     "d": "2026-10-07",
+     "h": 20,
+     "n": 12
+    }
+   ],
+   "tz_offsets": {
+    "-0400": 14,
+    "-0500": 2
+   },
+   "active": false,
+   "dormant": true,
+   "archived": false,
+   "stale": false,
+   "stale_since": null,
+   "language": "Swift",
+   "stars": 0,
+   "span": "Nov 2025–",
+   "stale_branches": [],
+   "tests": 13,
+   "test_functions": null,
+   "workflows": 1,
+   "manifest": {
+    "files": [
+     "Package.swift"
+    ],
+    "deps": [
+     "GRDB.swift",
+     "swift-crypto",
+     "swift-argument-parser"
+    ]
+   },
+   "lines": {
+    "Swift": 11819
+   },
+   "stale_branch_count": 0,
+   "months": {},
+   "first_ns": null,
+   "last_ns": null,
+   "main_language": "Swift"
+  },
+  {
+   "name": "3d-swift-widget",
+   "aliases": [],
+   "slot": null,
+   "commits": 13,
+   "merges": 2,
+   "coauthored": {
+    "count": 6,
+    "share": 0.462,
+    "agent": 1,
+    "names": {
+     "Claude Fable 5": 1
+    }
+   },
+   "all_hands": 13,
+   "others": [],
+   "first": "2026-01-15",
+   "last": "2026-10-07",
+   "commit_days": 5,
+   "months_active": 2,
+   "hours": [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0
+   ],
+   "weekdays": [
+    0,
+    0,
+    1,
+    2,
+    1,
+    1,
+    0
+   ],
+   "weeks": [
+    0,
+    0,
+    0,
+    0,
+    6,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    6,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "week_days": [
+    0,
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "days": [
+    {
+     "d": "2026-01-15",
+     "h": 22,
+     "n": 4
+    },
+    {
+     "d": "2026-01-16",
+     "h": 1,
+     "n": 1
+    },
+    {
+     "d": "2026-01-17",
+     "h": 12,
+     "n": 1
+    },
+    {
+     "d": "2026-10-01",
+     "h": 15,
+     "n": 1
+    },
+    {
+     "d": "2026-10-07",
+     "h": 21,
+     "n": 6
+    }
+   ],
+   "tz_offsets": {
+    "-0400": 7,
+    "-0500": 6
+   },
+   "active": false,
+   "dormant": true,
+   "archived": false,
+   "stale": false,
+   "stale_since": null,
+   "language": "Swift",
+   "stars": 0,
+   "span": "Jan 2026–",
+   "stale_branches": [],
+   "tests": 12,
+   "test_functions": null,
+   "workflows": 1,
+   "manifest": {
+    "files": [
+     "Package.swift"
+    ],
+    "deps": []
+   },
+   "lines": {
+    "Swift": 10556,
+    "Metal": 3342,
+    "C": 329,
+    "Shell": 88,
+    "Python": 31
+   },
+   "stale_branch_count": 0,
+   "months": {},
+   "first_ns": null,
+   "last_ns": null,
+   "main_language": "Swift"
+  },
+  {
+   "name": "excel-and-vba",
+   "aliases": [],
+   "slot": null,
+   "commits": 13,
+   "merges": 3,
+   "coauthored": {
+    "count": 8,
+    "share": 0.615,
+    "agent": 6,
+    "names": {
+     "Claude Sonnet 5.5": 3,
+     "Claude Opus 5.5": 2,
+     "Claude Haiku 5.5": 1
+    }
+   },
+   "all_hands": 13,
+   "others": [],
+   "first": "2026-05-30",
+   "last": "2026-12-13",
+   "commit_days": 6,
+   "months_active": 4,
+   "hours": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0
+   ],
+   "weekdays": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    2,
+    1
+   ],
+   "weeks": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    4,
+    5
+   ],
+   "week_days": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    2
+   ],
+   "days": [
+    {
+     "d": "2026-05-30",
+     "h": 15,
+     "n": 2
+    },
+    {
+     "d": "2026-10-07",
+     "h": 12,
+     "n": 2
+    },
+    {
+     "d": "2026-11-30",
+     "h": 20,
+     "n": 1
+    },
+    {
+     "d": "2026-12-04",
+     "h": 21,
+     "n": 3
+    },
+    {
+     "d": "2026-12-12",
+     "h": 13,
+     "n": 1
+    },
+    {
+     "d": "2026-12-13",
+     "h": 10,
+     "n": 4
+    }
+   ],
+   "tz_offsets": {
+    "-0500": 9,
+    "-0400": 4
+   },
+   "active": false,
+   "dormant": false,
+   "archived": false,
+   "stale": false,
+   "stale_since": null,
+   "language": "Rust",
+   "stars": 0,
+   "span": "May 2026–",
+   "stale_branches": [],
+   "tests": 0,
+   "test_functions": 7,
+   "workflows": 1,
+   "manifest": {
+    "files": [
+     "Cargo.toml"
+    ],
+    "deps": [
+     "calamine",
+     "zip",
+     "rusqlite",
+     "clap",
+     "anyhow"
+    ]
+   },
+   "lines": {
+    "Rust": 1716,
+    "Python": 591
+   },
+   "stale_branch_count": 1,
+   "months": {
+    "2026-05": 1,
+    "2026-11": 1
+   },
+   "first_ns": "2026-05-30",
+   "last_ns": "2026-11-30",
+   "main_language": "Rust"
+  },
+  {
+   "name": "3d-swift-globe-widget",
+   "aliases": [],
+   "slot": null,
+   "commits": 9,
+   "merges": 1,
+   "coauthored": {
+    "count": 1,
+    "share": 0.111,
+    "agent": 0,
+    "names": {}
+   },
+   "all_hands": 9,
+   "others": [],
+   "first": "2026-01-15",
+   "last": "2026-10-07",
+   "commit_days": 4,
+   "months_active": 2,
+   "hours": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   "weekdays": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0
+   ],
+   "weeks": [
+    0,
+    0,
+    0,
+    0,
+    8,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "week_days": [
+    0,
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "days": [
+    {
+     "d": "2026-01-15",
+     "h": 23,
+     "n": 3
+    },
+    {
+     "d": "2026-01-16",
+     "h": 0,
+     "n": 4
+    },
+    {
+     "d": "2026-01-17",
+     "h": 10,
+     "n": 1
+    },
+    {
+     "d": "2026-10-07",
+     "h": 20,
+     "n": 1
+    }
+   ],
+   "tz_offsets": {
+    "-0500": 8,
+    "-0400": 1
+   },
+   "active": false,
+   "dormant": true,
+   "archived": false,
+   "stale": false,
+   "stale_since": null,
+   "language": "Swift",
+   "stars": 0,
+   "span": "Jan 2026–",
+   "stale_branches": [],
+   "tests": 3,
+   "test_functions": null,
+   "workflows": 1,
+   "manifest": {
+    "files": [
+     "Package.swift"
+    ],
+    "deps": []
+   },
+   "lines": {
+    "Swift": 1475
+   },
+   "stale_branch_count": 0,
+   "months": {},
+   "first_ns": null,
+   "last_ns": null,
+   "main_language": "Swift"
+  }
+ ],
+ "commits": 89,
+ "merges": 23,
+ "coauthored_total": {
+  "count": 46,
+  "share": 0.517,
+  "agent": 22,
+  "agent_share": 0.247,
+  "names": {
+   "Claude Sonnet 5.5": 9,
+   "Claude Opus 5.5": 6,
+   "Claude Haiku 5.5": 4,
+   "Claude Fable 5": 3
+  }
+ },
+ "agent_authored": {
+  "total": 17,
+  "names": {
+   "Claude": 16,
+   "google-labs-jules[bot]": 1
+  },
+  "automation": {}
+ },
+ "all_hands": 106,
+ "first_commit": "2025-11-09",
+ "days_surveyed": 399,
+ "hours": [
+  2,
+  1,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  5,
+  2,
+  3,
+  1,
+  0,
+  3,
+  1,
+  0,
+  2,
+  0,
+  5,
+  2,
+  1,
+  3
+ ],
+ "weekdays": [
+  3,
+  0,
+  6,
+  4,
+  5,
+  7,
+  6
+ ],
+ "hours_basis": "author-local commit-days",
+ "tz_offsets": {
+  "-0500": 51,
+  "-0400": 38
+ },
+ "variation": {
+  "hour": 20,
+  "year": 2026,
+  "prior_hour": 18,
+  "annual_change": null,
+  "basis_days": [
+   26,
+   5
+  ],
+  "min_basis_days": 60
+ },
+ "weeks": [
+  {
+   "start": "2025-12-15",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2025-12-22",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2025-12-29",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-01-05",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-01-12",
+   "n": 14,
+   "days": 3,
+   "sweep": 14,
+   "repos": {
+    "3d-swift-widget": 6,
+    "3d-swift-globe-widget": 8
+   }
+  },
+  {
+   "start": "2026-01-19",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-01-26",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-02-02",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-02-09",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-02-16",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-02-23",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-03-02",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-03-09",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-03-16",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-03-23",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-03-30",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-04-06",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-04-13",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-04-20",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-04-27",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-05-04",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-05-11",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-05-18",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-05-25",
+   "n": 2,
+   "days": 1,
+   "sweep": 0,
+   "repos": {
+    "excel-and-vba": 2
+   }
+  },
+  {
+   "start": "2026-06-01",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-06-08",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-06-15",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-06-22",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-06-29",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-07-06",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-07-13",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-07-20",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-07-27",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-08-03",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-08-10",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-08-17",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-08-24",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-08-31",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-09-07",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-09-14",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-09-21",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-09-28",
+   "n": 3,
+   "days": 1,
+   "sweep": 3,
+   "repos": {
+    "Spotify_to_apple_music": 2,
+    "3d-swift-widget": 1
+   }
+  },
+  {
+   "start": "2026-10-05",
+   "n": 33,
+   "days": 1,
+   "sweep": 33,
+   "repos": {
+    "mlx_Qwen_data_entry": 5,
+    "rust_llm_logger": 7,
+    "Spotify_to_apple_music": 12,
+    "3d-swift-widget": 6,
+    "excel-and-vba": 2,
+    "3d-swift-globe-widget": 1
+   }
+  },
+  {
+   "start": "2026-10-12",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-10-19",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-10-26",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-11-02",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-11-09",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-11-16",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-11-23",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
+  },
+  {
+   "start": "2026-11-30",
+   "n": 10,
+   "days": 3,
+   "sweep": 6,
+   "repos": {
+    "mlx_Qwen_data_entry": 5,
+    "rust_llm_logger": 1,
+    "excel-and-vba": 4
+   }
+  },
+  {
+   "start": "2026-12-07",
+   "n": 20,
+   "days": 2,
+   "sweep": 20,
+   "repos": {
+    "mlx_Qwen_data_entry": 8,
+    "rust_llm_logger": 7,
+    "excel-and-vba": 5
+   }
+  }
+ ],
+ "tide": {
+  "hw": {
+   "start": "2026-10-05",
+   "n": 33,
+   "cause": "Spotify_to_apple_music",
+   "cause_days": 1,
+   "cause_share": 0.364,
+   "sweep_share": 1.0
+  },
+  "lw": {
+   "start": "2026-11-23",
+   "n": 0
+  },
+  "median": 0,
+  "slack": {
+   "start": "2026-11-02",
+   "end": "2026-11-29",
+   "month": "2026-11",
+   "n": 0
+  }
+ },
+ "sweeps": [
+  {
+   "date": "2025-11-09",
+   "repos": 3,
+   "names": [
+    "Spotify_to_apple_music",
+    "mlx_Qwen_data_entry",
+    "rust_llm_logger"
+   ]
+  },
+  {
+   "date": "2025-11-10",
+   "repos": 2,
+   "names": [
+    "Spotify_to_apple_music",
+    "rust_llm_logger"
+   ]
+  },
+  {
+   "date": "2026-01-15",
+   "repos": 2,
+   "names": [
+    "3d-swift-globe-widget",
+    "3d-swift-widget"
+   ]
+  },
+  {
+   "date": "2026-01-16",
+   "repos": 2,
+   "names": [
+    "3d-swift-globe-widget",
+    "3d-swift-widget"
+   ]
+  },
+  {
+   "date": "2026-01-17",
+   "repos": 2,
+   "names": [
+    "3d-swift-globe-widget",
+    "3d-swift-widget"
+   ]
+  },
+  {
+   "date": "2026-10-01",
+   "repos": 2,
+   "names": [
+    "3d-swift-widget",
+    "Spotify_to_apple_music"
+   ]
+  },
+  {
+   "date": "2026-10-07",
+   "repos": 6,
+   "names": [
+    "3d-swift-globe-widget",
+    "3d-swift-widget",
+    "Spotify_to_apple_music",
+    "excel-and-vba",
+    "mlx_Qwen_data_entry",
+    "rust_llm_logger"
+   ]
+  },
+  {
+   "date": "2026-12-04",
+   "repos": 3,
+   "names": [
+    "excel-and-vba",
+    "mlx_Qwen_data_entry",
+    "rust_llm_logger"
+   ]
+  },
+  {
+   "date": "2026-12-12",
+   "repos": 3,
+   "names": [
+    "excel-and-vba",
+    "mlx_Qwen_data_entry",
+    "rust_llm_logger"
+   ]
+  },
+  {
+   "date": "2026-12-13",
+   "repos": 3,
+   "names": [
+    "excel-and-vba",
+    "mlx_Qwen_data_entry",
+    "rust_llm_logger"
+   ]
+  }
+ ],
+ "sweep_dates": [
+  "2025-11-09",
+  "2025-11-10",
+  "2026-01-15",
+  "2026-01-16",
+  "2026-01-17",
+  "2026-10-01",
+  "2026-10-07",
+  "2026-12-04",
+  "2026-12-12",
+  "2026-12-13"
+ ],
+ "sweep_threshold": 2
+}
