@@ -24,6 +24,9 @@ on:
       - "chart.toml"
       - "assets/log.json"
       - "requirements.txt"
+      - "src/**"
+      - "Cargo.toml"
+      - "Cargo.lock"
       - ".github/workflows/profile.yml"
   repository_dispatch:
     types: [release-published]
@@ -68,6 +71,16 @@ jobs:
       - name: Unit tests
         run: python3 -m unittest discover -s tests
 
+      # The README is written by the Rust port (`bsr readme`, byte-identical to scripts/render_readme.py:
+      # tests/golden/readme_cases.json and rust.yml check the parity). Built outside the checkout so the
+      # commit and publish steps never see a target/ directory.
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Build bsr (README generator)
+        run: |
+          cargo build --release --locked --target-dir "$RUNNER_TEMP/target"
+          echo "BSR=$RUNNER_TEMP/target/release/bsr" >> "$GITHUB_ENV"
+
       - name: Take the day's soundings (stats.json, log.json)
         id: stats
         env:
@@ -80,7 +93,7 @@ jobs:
 
       - name: Render the README's build-written regions
         id: readme
-        run: python3 scripts/render_readme.py
+        run: '"$BSR" --root . readme'
 
       - name: Gate (check.py, fast and render tiers; exit 2 = warnings only, allowed)
         id: gate
@@ -153,7 +166,7 @@ jobs:
         if: ${{ failure() && steps.stats.outcome == 'failure' && !inputs.dry_run }}
         run: |
           python3 scripts/build_assets.py --no-sounding --heartbeat
-          python3 scripts/render_readme.py
+          "$BSR" --root . readme
           set +e
           python3 scripts/check.py --tier fast,render
           rc=$?
