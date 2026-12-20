@@ -1,8 +1,8 @@
 {
  "schema": 2,
- "updated_at": "2026-12-13T21:41:45Z",
- "taken": "2026-12-13",
- "run_id": "49167543322",
+ "updated_at": "2026-12-20T12:21:48Z",
+ "taken": "2026-12-20",
+ "run_id": "50624366578",
  "provenance": {
   "mode": "live",
   "failed_at": null,
@@ -17,21 +17,17 @@
    "pypi": "live",
    "releases": "live"
   },
-  "graphql_at": "2026-12-13T21:41:48Z"
+  "graphql_at": "2026-12-20T12:21:51Z"
  },
  "login": "BenjaminSRussell",
  "account_since": "2024-10-08",
  "repo_count": 22,
  "followers": 49,
  "stars": 4,
- "calendar_total": 2674,
+ "calendar_total": 3005,
  "calendar_weeks": [
   {
-   "start": "2025-12-15",
-   "n": 5
-  },
-  {
-   "start": "2025-12-21",
+   "start": "2025-12-22",
    "n": 5
   },
   {
@@ -228,35 +224,39 @@
   },
   {
    "start": "2026-11-29",
-   "n": 316
+   "n": 362
   },
   {
    "start": "2026-12-06",
-   "n": 636
+   "n": 709
   },
   {
    "start": "2026-12-13",
-   "n": 187
+   "n": 493
+  },
+  {
+   "start": "2026-12-20",
+   "n": 0
   }
  ],
  "calendar": {
-  "from": "2025-12-15",
-  "to": "2026-12-13",
-  "commits": 2308,
-  "issues": 4114,
-  "pull_requests": 2107,
+  "from": "2025-12-22",
+  "to": "2026-12-20",
+  "commits": 2634,
+  "issues": 4115,
+  "pull_requests": 2200,
   "reviews": 25,
   "restricted": 0,
-  "all": 8561,
+  "all": 8981,
   "commits_by_repo": {
-   "game_engine": 607,
-   "Data_science_dev": 573,
+   "game_engine": 938,
+   "Data_science_dev": 570,
    "Scrapy": 443,
-   "BenjaminSRussell": 184,
+   "BenjaminSRussell": 183,
    "cozy-game": 107,
    "ideal-url-organizer": 60,
-   "Rust-sitemap": 32,
    "Course_crusader": 32,
+   "Rust-sitemap": 31,
    "Data-visualizer": 28,
    "Elusive_trades_data": 27,
    "go_go_go": 27,
@@ -277,36 +277,360 @@
  "languages": [
   {
    "name": "C",
-   "share": 0.4621,
-   "bytes": 29112339
+   "share": 0.4593,
+   "bytes": 30037529
   },
   {
    "name": "JavaScript",
-   "share": 0.1248,
+   "share": 0.1202,
    "bytes": 7864667
   },
   {
    "name": "Python",
-   "share": 0.1219,
-   "bytes": 7677401
-  },
-  {
-   "name": "Swift",
-   "share": 0.1062,
-   "bytes": 6688886
+   "share": 0.1176,
+   "bytes": 7690351
   },
   {
    "name": "Rust",
-   "share": 0.0952,
-   "bytes": 5997715
+   "share": 0.1169,
+   "bytes": 7644040
+  },
+  {
+   "name": "Swift",
+   "share": 0.1023,
+   "bytes": 6688886
   },
   {
    "name": "Other",
-   "share": 0.0899,
-   "bytes": 5663534
+   "share": 0.0838,
+   "bytes": 5479018
   }
  ],
  "repos": [
+  {
+   "name": "game_engine",
+   "aliases": [],
+   "slot": null,
+   "commits": 937,
+   "merges": 288,
+   "coauthored": {
+    "count": 334,
+    "share": 0.356,
+    "agent": 312,
+    "names": {
+     "Claude Opus 5.5": 187,
+     "Claude Haiku 5.5": 119,
+     "Claude Haiku 4.5": 5,
+     "Claude Sonnet 5.5": 1
+    }
+   },
+   "all_hands": 1044,
+   "others": [
+    {
+     "name": "google-labs-jules[bot]",
+     "commits": 95,
+     "bot": true
+    },
+    {
+     "name": "Claude",
+     "commits": 12,
+     "bot": true
+    }
+   ],
+   "first": "2026-01-04",
+   "last": "2026-12-13",
+   "commit_days": 20,
+   "months_active": 4,
+   "hours": [
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    2,
+    2,
+    1,
+    0,
+    3,
+    1,
+    0,
+    2
+   ],
+   "weekdays": [
+    3,
+    4,
+    4,
+    1,
+    2,
+    2,
+    4
+   ],
+   "weeks": [
+    0,
+    1,
+    233,
+    278,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    28,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    91,
+    306,
+    0
+   ],
+   "week_days": [
+    0,
+    1,
+    5,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    5,
+    4,
+    0
+   ],
+   "days": [
+    {
+     "d": "2026-01-04",
+     "h": 8,
+     "n": 1
+    },
+    {
+     "d": "2026-01-05",
+     "h": 12,
+     "n": 9
+    },
+    {
+     "d": "2026-01-06",
+     "h": 8,
+     "n": 6
+    },
+    {
+     "d": "2026-01-07",
+     "h": 14,
+     "n": 16
+    },
+    {
+     "d": "2026-01-09",
+     "h": 9,
+     "n": 1
+    },
+    {
+     "d": "2026-01-11",
+     "h": 17,
+     "n": 201
+    },
+    {
+     "d": "2026-01-12",
+     "h": 8,
+     "n": 32
+    },
+    {
+     "d": "2026-01-13",
+     "h": 16,
+     "n": 246
+    },
+    {
+     "d": "2026-10-13",
+     "h": 23,
+     "n": 5
+    },
+    {
+     "d": "2026-10-14",
+     "h": 0,
+     "n": 21
+    },
+    {
+     "d": "2026-10-15",
+     "h": 18,
+     "n": 2
+    },
+    {
+     "d": "2026-11-30",
+     "h": 20,
+     "n": 1
+    },
+    {
+     "d": "2026-12-02",
+     "h": 21,
+     "n": 2
+    },
+    {
+     "d": "2026-12-04",
+     "h": 23,
+     "n": 37
+    },
+    {
+     "d": "2026-12-05",
+     "h": 0,
+     "n": 9
+    },
+    {
+     "d": "2026-12-06",
+     "h": 20,
+     "n": 42
+    },
+    {
+     "d": "2026-12-08",
+     "h": 20,
+     "n": 59
+    },
+    {
+     "d": "2026-12-09",
+     "h": 17,
+     "n": 10
+    },
+    {
+     "d": "2026-12-12",
+     "h": 11,
+     "n": 1
+    },
+    {
+     "d": "2026-12-13",
+     "h": 16,
+     "n": 236
+    }
+   ],
+   "tz_offsets": {
+    "-0500": 909,
+    "-0400": 28
+   },
+   "active": true,
+   "dormant": false,
+   "archived": false,
+   "stale": false,
+   "stale_since": null,
+   "language": "C",
+   "stars": 0,
+   "span": "Jan 2026–",
+   "stale_branches": [],
+   "tests": 13,
+   "test_functions": 273,
+   "workflows": 2,
+   "manifest": {
+    "files": [
+     "Cargo.toml",
+     "Package.swift"
+    ],
+    "deps": []
+   },
+   "lines": {
+    "C": 207413,
+    "Swift": 87485,
+    "Rust": 50633,
+    "GLSL": 4528,
+    "Python": 4478,
+    "Metal": 3688,
+    "Objective-C": 1498,
+    "Shell": 334,
+    "C++": 308,
+    "Lua": 151
+   },
+   "stale_branch_count": 0,
+   "months": {
+    "2026-01": 8,
+    "2026-10": 2,
+    "2026-12": 3
+   },
+   "first_ns": "2026-01-04",
+   "last_ns": "2026-12-09",
+   "main_language": "C"
+  },
   {
    "name": "Data_science_dev",
    "aliases": [],
@@ -365,7 +689,6 @@
     2
    ],
    "weeks": [
-    5,
     3,
     0,
     1,
@@ -416,10 +739,10 @@
     0,
     0,
     102,
-    213
+    213,
+    0
    ],
    "week_days": [
-    1,
     1,
     0,
     1,
@@ -470,7 +793,8 @@
     0,
     0,
     4,
-    5
+    5,
+    0
    ],
    "days": [
     {
@@ -641,7 +965,7 @@
     "2026-01": 1,
     "2026-09": 7,
     "2026-10": 3,
-    "2026-12": 4
+    "2026-12": 3
    },
    "first_ns": "2025-12-15",
    "last_ns": "2026-12-09",
@@ -767,7 +1091,6 @@
     0,
     0,
     0,
-    0,
     19,
     30,
     0,
@@ -780,10 +1103,10 @@
     0,
     0,
     82,
-    77
+    77,
+    0
    ],
    "week_days": [
-    0,
     0,
     0,
     0,
@@ -834,7 +1157,8 @@
     0,
     0,
     5,
-    6
+    6,
+    0
    ],
    "days": [
     {
@@ -1065,6 +1389,376 @@
      "name": "fix/144-lean-docker-extras",
      "last": "2025-11-09",
      "author": "Benjamin Russell"
+    },
+    {
+     "name": "chore/bump-aiohttp-3.13.1",
+     "last": "2026-09-18",
+     "author": "Benjamin Russell"
+    },
+    {
+     "name": "deps/bump-psutil-7.1.2",
+     "last": "2026-09-18",
+     "author": "Benjamin Russell"
+    },
+    {
+     "name": "deps/bump-redis-7.0.1",
+     "last": "2026-09-18",
+     "author": "Benjamin Russell"
+    },
+    {
+     "name": "fix/142-docker-entrypoints",
+     "last": "2026-09-18",
+     "author": "Benjamin Russell"
+    },
+    {
+     "name": "fix/142-docker-entrypoints-v2",
+     "last": "2026-09-18",
+     "author": "Benjamin Russell"
+    },
+    {
+     "name": "fix/143-pyproject-packaging",
+     "last": "2026-09-18",
+     "author": "Benjamin Russell"
+    },
+    {
+     "name": "fix/145-unify-compose-profiles",
+     "last": "2026-09-18",
+     "author": "Benjamin Russell"
+    },
+    {
+     "name": "fix/146-otel-tracing",
+     "last": "2026-09-18",
+     "author": "Benjamin Russell"
+    },
+    {
+     "name": "fix/146-otel-tracing-rebased",
+     "last": "2026-09-18",
+     "author": "Benjamin Russell"
+    },
+    {
+     "name": "fix/149-harden-ci",
+     "last": "2026-09-18",
+     "author": "Benjamin Russell"
+    },
+    {
+     "name": "fix/149-harden-ci-rebased",
+     "last": "2026-09-18",
+     "author": "Benjamin Russell"
+    },
+    {
+     "name": "fix/150-remove-venv-coverage-junk",
+     "last": "2026-09-18",
+     "author": "Benjamin Russell"
+    },
+    {
+     "name": "fix/151-settings-use-config-yml",
+     "last": "2026-09-18",
+     "author": "Benjamin Russell"
+    },
+    {
+     "name": "fix/154-activity-log-xss-chart-resize",
+     "last": "2026-09-18",
+     "author": "Benjamin Russell"
+    },
+    {
+     "name": "fix/156-metrics-honesty-defaults",
+     "last": "2026-09-18",
+     "author": "Benjamin Russell"
+    },
+    {
+     "name": "fix/294-delta-factory",
+     "last": "2026-09-18",
+     "author": "Benjamin Russell"
+    },
+    {
+     "name": "fix/374-basespider-config-delta-redis",
+     "last": "2026-09-18",
+     "author": "Benjamin Russell"
+    },
+    {
+     "name": "fix/375-js-spider-get-config",
+     "last": "2026-09-18",
+     "author": "Benjamin Russell"
+    },
+    {
+     "name": "fix/376-610-basespider-canonical-import",
+     "last": "2026-09-18",
+     "author": "Benjamin Russell"
+    },
+    {
+     "name": "fix/607-restore-seed-manager",
+     "last": "2026-09-18",
+     "author": "Benjamin Russell"
+    },
+    {
+     "name": "fix/608-register-queue-item-pipeline",
+     "last": "2026-09-18",
+     "author": "Benjamin Russell"
+    },
+    {
+     "name": "fix/609-deltahelper-api-parity",
+     "last": "2026-09-18",
+     "author": "Benjamin Russell"
+    },
+    {
+     "name": "fix/645-js-spider-queue-drain",
+     "last": "2026-09-18",
+     "author": "Benjamin Russell"
+    },
+    {
+     "name": "fix/646-hop-reconciliation-barrier",
+     "last": "2026-09-18",
+     "author": "Benjamin Russell"
+    },
+    {
+     "name": "fix/issue-1000-stop-pause-resume-controls",
+     "last": "2026-09-18",
+     "author": "Benjamin Russell"
+    },
+    {
+     "name": "fix/issue-1001-site-profile-picker",
+     "last": "2026-09-18",
+     "author": "Benjamin Russell"
+    },
+    {
+     "name": "fix/issue-1002-queue-depth-visualization",
+     "last": "2026-09-18",
+     "author": "Benjamin Russell"
+    },
+    {
+     "name": "fix/issue-1042-responsive-chart-heights",
+     "last": "2026-09-18",
+     "author": "Benjamin Russell"
+    },
+    {
+     "name": "fix/issue-1043-ui-format-unit-tests",
+     "last": "2026-09-18",
+     "author": "Benjamin Russell"
+    },
+    {
+     "name": "fix/issue-1044-overview-visual-regression",
+     "last": "2026-09-18",
+     "author": "Benjamin Russell"
+    },
+    {
+     "name": "fix/issue-1045-contributor-styleguide",
+     "last": "2026-09-18",
+     "author": "Benjamin Russell"
+    },
+    {
+     "name": "fix/issue-1046-dashboard-threat-model",
+     "last": "2026-09-18",
+     "author": "Benjamin Russell"
+    },
+    {
+     "name": "fix/issue-1047-feature-flag-window",
+     "last": "2026-09-18",
+     "author": "Benjamin Russell"
+    },
+    {
+     "name": "fix/issue-1048-environment-context-breadcrumb",
+     "last": "2026-09-18",
+     "author": "Benjamin Russell"
+    },
+    {
+     "name": "fix/issue-1049-replace-decorative-emoji",
+     "last": "2026-09-18",
+     "author": "Benjamin Russell"
+    },
+    {
+     "name": "fix/issue-1050-safe-activity-url-linking",
+     "last": "2026-09-18",
+     "author": "Benjamin Russell"
+    },
+    {
+     "name": "fix/issue-1051-deduplicate-activity-feed",
+     "last": "2026-09-18",
+     "author": "Benjamin Russell"
+    },
+    {
+     "name": "fix/issue-1052-scrape-target-host-card",
+     "last": "2026-09-18",
+     "author": "Benjamin Russell"
+    },
+    {
+     "name": "fix/issue-1053-milestone-success-badge",
+     "last": "2026-09-18",
+     "author": "Benjamin Russell"
+    },
+    {
+     "name": "fix/issue-1054-accessibility-pr-checklist",
+     "last": "2026-09-18",
+     "author": "Benjamin Russell"
+    },
+    {
+     "name": "fix/issue-1067-dashboard-deep-link-tabs",
+     "last": "2026-09-18",
+     "author": "Benjamin Russell"
+    },
+    {
+     "name": "fix/issue-1068-dashboard-pause-refresh",
+     "last": "2026-09-18",
+     "author": "Benjamin Russell"
+    },
+    {
+     "name": "fix/issue-1069-connection-status-chrome",
+     "last": "2026-09-18",
+     "author": "Benjamin Russell"
+    },
+    {
+     "name": "fix/issue-1070-flash-changed-metrics",
+     "last": "2026-09-18",
+     "author": "Benjamin Russell"
+    },
+    {
+     "name": "fix/issue-1071-dashboard-set-aria-busy-on-main-while-metrics-fetc",
+     "last": "2026-09-18",
+     "author": "Benjamin Russell"
+    },
+    {
+     "name": "fix/issue-1072-dashboard-noscript-fallback-when-control-center-js",
+     "last": "2026-09-18",
+     "author": "Benjamin Russell"
+    },
+    {
+     "name": "fix/issue-1073-dashboard-mobile-tab-strip-overflow-scroll-edge-fa",
+     "last": "2026-09-18",
+     "author": "Benjamin Russell"
+    },
+    {
+     "name": "fix/issue-1074-dashboard-scroll-padding-so-sticky-refresh-bar-doe",
+     "last": "2026-09-18",
+     "author": "Benjamin Russell"
+    },
+    {
+     "name": "fix/issue-1075-dashboard-announce-metrics-reconnect-to-assistive",
+     "last": "2026-09-18",
+     "author": "Benjamin Russell"
+    },
+    {
+     "name": "fix/issue-1076-dashboard-suppress-chart-legend-tooltips-until-fir",
+     "last": "2026-09-18",
+     "author": "Benjamin Russell"
+    },
+    {
+     "name": "fix/issue-1077-dashboard-responsive-topbar-title-truncation-with",
+     "last": "2026-09-18",
+     "author": "Benjamin Russell"
+    },
+    {
+     "name": "fix/issue-1078-dashboard-move-focus-into-tabpanel-on-tab-activati",
+     "last": "2026-09-18",
+     "author": "Benjamin Russell"
+    },
+    {
+     "name": "fix/issue-1079-dashboard-pause-activity-auto-scroll-when-user-has",
+     "last": "2026-09-18",
+     "author": "Benjamin Russell"
+    },
+    {
+     "name": "fix/issue-1080-dashboard-clear-activity-log-control",
+     "last": "2026-09-18",
+     "author": "Benjamin Russell"
+    },
+    {
+     "name": "fix/issue-1081-dashboard-stop-tabs-overflow-from-clipping-focus-r",
+     "last": "2026-09-18",
+     "author": "Benjamin Russell"
+    },
+    {
+     "name": "fix/issue-1082-dashboard-tabular-nums-on-live-metric-values",
+     "last": "2026-09-18",
+     "author": "Benjamin Russell"
+    },
+    {
+     "name": "fix/issue-1083-dashboard-uptime-label-shows-session-time-not-pipe",
+     "last": "2026-09-18",
+     "author": "Benjamin Russell"
+    },
+    {
+     "name": "fix/issue-1084-dashboard-gate-card-hover-lift-behind-fine-pointer",
+     "last": "2026-09-18",
+     "author": "Benjamin Russell"
+    },
+    {
+     "name": "fix/issue-1085-dashboard-activity-feed-should-use-list-semantics",
+     "last": "2026-09-18",
+     "author": "Benjamin Russell"
+    },
+    {
+     "name": "fix/issue-1086-dashboard-relative-last-updated-ticking-in-refresh",
+     "last": "2026-09-18",
+     "author": "Benjamin Russell"
+    },
+    {
+     "name": "fix/issue-1087-dashboard-chart-history-midnight-labels-reset-cont",
+     "last": "2026-09-18",
+     "author": "Benjamin Russell"
+    },
+    {
+     "name": "fix/issue-1088-dashboard-overview-stage-card-sparklines-from-hist",
+     "last": "2026-09-18",
+     "author": "Benjamin Russell"
+    },
+    {
+     "name": "fix/issue-1089-dashboard-export-activity-log-as-json-csv",
+     "last": "2026-09-18",
+     "author": "Benjamin Russell"
+    },
+    {
+     "name": "fix/issue-1090-dashboard-chart-data-table-fallback-keyboard-legen",
+     "last": "2026-09-18",
+     "author": "Benjamin Russell"
+    },
+    {
+     "name": "fix/issue-1091-dashboard-prevent-metric-value-overflow-wrap-in-ca",
+     "last": "2026-09-18",
+     "author": "Benjamin Russell"
+    },
+    {
+     "name": "fix/issue-1092-dashboard-preconnect-chart-js-cdn-or-self-host",
+     "last": "2026-09-18",
+     "author": "Benjamin Russell"
+    },
+    {
+     "name": "fix/issue-1093-dashboard-throttled-aria-status-for-refresh-countd",
+     "last": "2026-09-18",
+     "author": "Benjamin Russell"
+    },
+    {
+     "name": "fix/issue-1094-dashboard-clarify-stage-4-compression-ratio-semant",
+     "last": "2026-09-18",
+     "author": "Benjamin Russell"
+    },
+    {
+     "name": "fix/issue-1095-dashboard-set-type-button-on-tab-controls",
+     "last": "2026-09-18",
+     "author": "Benjamin Russell"
+    },
+    {
+     "name": "fix/issue-1096-dashboard-announce-system-health-tile-state-change",
+     "last": "2026-09-18",
+     "author": "Benjamin Russell"
+    },
+    {
+     "name": "fix/issue-1097-packaged-observability-stack-prometheus",
+     "last": "2026-09-18",
+     "author": "Benjamin Russell"
+    },
+    {
+     "name": "fix/issue-1098-retire-temp-scripts-single",
+     "last": "2026-09-18",
+     "author": "Benjamin Russell"
+    },
+    {
+     "name": "fix/issue-1099-cross-repo-delta-schema",
+     "last": "2026-09-18",
+     "author": "Benjamin Russell"
+    },
+    {
+     "name": "fix/ui-a11y-control-center-tabs-153",
+     "last": "2026-09-18",
+     "author": "Benjamin Russell"
     }
    ],
    "tests": 569,
@@ -1124,16 +1818,16 @@
     "CSS": 311,
     "SQL": 232
    },
-   "stale_branch_count": 1,
+   "stale_branch_count": 75,
    "ci": {
-    "workflow": "CI Markdown Links",
-    "conclusion": "success",
+    "workflow": "CI/CD Pipeline",
+    "conclusion": "failure",
     "date": "2026-12-13",
-    "url": "https://github.com/BenjaminSRussell/Scrapy/actions/runs/49167306128",
+    "url": "https://github.com/BenjaminSRussell/Scrapy/actions/runs/49167306210",
     "recent": [
-     "success",
-     "success",
      "failure",
+     "success",
+     "success",
      "failure",
      "failure"
     ]
@@ -1143,313 +1837,11 @@
     "2025-10": 15,
     "2026-09": 3,
     "2026-10": 4,
-    "2026-12": 6
+    "2026-12": 5
    },
    "first_ns": "2025-09-25",
    "last_ns": "2026-12-11",
    "main_language": "Python"
-  },
-  {
-   "name": "game_engine",
-   "aliases": [],
-   "slot": null,
-   "commits": 608,
-   "merges": 109,
-   "coauthored": {
-    "count": 72,
-    "share": 0.118,
-    "agent": 50,
-    "names": {
-     "Claude Haiku 5.5": 41,
-     "Claude Haiku 4.5": 5,
-     "Claude Opus 5.5": 3,
-     "Claude Sonnet 5.5": 1
-    }
-   },
-   "all_hands": 704,
-   "others": [
-    {
-     "name": "google-labs-jules[bot]",
-     "commits": 95,
-     "bot": true
-    },
-    {
-     "name": "Claude",
-     "commits": 1,
-     "bot": true
-    }
-   ],
-   "first": "2026-01-04",
-   "last": "2026-12-13",
-   "commit_days": 16,
-   "months_active": 4,
-   "hours": [
-    1,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    3,
-    1,
-    0,
-    1,
-    1,
-    0,
-    1,
-    0,
-    2,
-    1,
-    1,
-    1,
-    1,
-    1,
-    0,
-    1
-   ],
-   "weekdays": [
-    3,
-    4,
-    3,
-    1,
-    1,
-    1,
-    3
-   ],
-   "weeks": [
-    0,
-    0,
-    1,
-    233,
-    278,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    28,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    3,
-    65
-   ],
-   "week_days": [
-    0,
-    0,
-    1,
-    5,
-    2,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    3,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    2,
-    3
-   ],
-   "days": [
-    {
-     "d": "2026-01-04",
-     "h": 8,
-     "n": 1
-    },
-    {
-     "d": "2026-01-05",
-     "h": 12,
-     "n": 9
-    },
-    {
-     "d": "2026-01-06",
-     "h": 8,
-     "n": 6
-    },
-    {
-     "d": "2026-01-07",
-     "h": 14,
-     "n": 16
-    },
-    {
-     "d": "2026-01-09",
-     "h": 9,
-     "n": 1
-    },
-    {
-     "d": "2026-01-11",
-     "h": 17,
-     "n": 201
-    },
-    {
-     "d": "2026-01-12",
-     "h": 8,
-     "n": 32
-    },
-    {
-     "d": "2026-01-13",
-     "h": 16,
-     "n": 246
-    },
-    {
-     "d": "2026-10-13",
-     "h": 23,
-     "n": 5
-    },
-    {
-     "d": "2026-10-14",
-     "h": 0,
-     "n": 21
-    },
-    {
-     "d": "2026-10-15",
-     "h": 18,
-     "n": 2
-    },
-    {
-     "d": "2026-11-30",
-     "h": 20,
-     "n": 1
-    },
-    {
-     "d": "2026-12-02",
-     "h": 21,
-     "n": 2
-    },
-    {
-     "d": "2026-12-08",
-     "h": 19,
-     "n": 39
-    },
-    {
-     "d": "2026-12-12",
-     "h": 11,
-     "n": 1
-    },
-    {
-     "d": "2026-12-13",
-     "h": 16,
-     "n": 25
-    }
-   ],
-   "tz_offsets": {
-    "-0500": 580,
-    "-0400": 28
-   },
-   "active": true,
-   "dormant": false,
-   "archived": false,
-   "stale": false,
-   "stale_since": null,
-   "language": "C",
-   "stars": 0,
-   "span": "Jan 2026–",
-   "stale_branches": [],
-   "tests": 7,
-   "test_functions": null,
-   "workflows": 1,
-   "manifest": {
-    "files": [
-     "Package.swift"
-    ],
-    "deps": []
-   },
-   "lines": {
-    "C": 181485,
-    "Swift": 87485,
-    "GLSL": 4528,
-    "Python": 4478,
-    "Metal": 3688,
-    "Objective-C": 1498,
-    "Shell": 334,
-    "C++": 308,
-    "Lua": 151
-   },
-   "stale_branch_count": 0,
-   "months": {
-    "2026-01": 8,
-    "2026-10": 2,
-    "2026-12": 2
-   },
-   "first_ns": "2026-01-04",
-   "last_ns": "2026-12-08",
-   "main_language": "C"
   },
   {
    "name": "BenjaminSRussell",
@@ -1466,11 +1858,11 @@
      "Claude Opus 5.5": 1
     }
    },
-   "all_hands": 195,
+   "all_hands": 196,
    "others": [
     {
      "name": "github-actions[bot]",
-     "commits": 2,
+     "commits": 3,
      "bot": true
     },
     {
@@ -1521,7 +1913,6 @@
    "weeks": [
     1,
     1,
-    1,
     0,
     0,
     0,
@@ -1570,12 +1961,12 @@
     0,
     0,
     1,
-    6
+    6,
+    0
    ],
    "week_days": [
     1,
     1,
-    1,
     0,
     0,
     0,
@@ -1624,7 +2015,8 @@
     0,
     0,
     1,
-    2
+    2,
+    0
    ],
    "days": [
     {
@@ -1813,7 +2205,6 @@
     2
    ],
    "weeks": [
-    1,
     0,
     0,
     0,
@@ -1864,10 +2255,10 @@
     0,
     0,
     2,
-    10
+    10,
+    0
    ],
    "week_days": [
-    1,
     0,
     0,
     0,
@@ -1918,7 +2309,8 @@
     0,
     0,
     2,
-    2
+    2,
+    0
    ],
    "days": [
     {
@@ -2204,7 +2596,6 @@
    ],
    "weeks": [
     0,
-    0,
     1,
     6,
     0,
@@ -2254,10 +2645,10 @@
     0,
     0,
     4,
-    6
+    6,
+    0
    ],
    "week_days": [
-    0,
     0,
     1,
     2,
@@ -2308,7 +2699,8 @@
     0,
     0,
     2,
-    1
+    1,
+    0
    ],
    "days": [
     {
@@ -2505,7 +2897,6 @@
     0,
     0,
     0,
-    0,
     14,
     0,
     0,
@@ -2524,10 +2915,10 @@
     0,
     0,
     21,
-    30
+    30,
+    0
    ],
    "week_days": [
-    0,
     0,
     0,
     0,
@@ -2578,7 +2969,8 @@
     0,
     0,
     3,
-    5
+    5,
+    0
    ],
    "days": [
     {
@@ -2690,7 +3082,7 @@
    "months": {
     "2025-11": 2,
     "2026-08": 2,
-    "2026-12": 4
+    "2026-12": 3
    },
    "first_ns": "2025-11-11",
    "last_ns": "2026-12-11",
@@ -2801,7 +3193,6 @@
     0,
     0,
     0,
-    0,
     4,
     28,
     0,
@@ -2812,7 +3203,8 @@
     0,
     0,
     9,
-    9
+    9,
+    0
    ],
    "week_days": [
     0,
@@ -2855,7 +3247,6 @@
     0,
     0,
     0,
-    0,
     1,
     1,
     0,
@@ -2866,7 +3257,8 @@
     0,
     0,
     1,
-    2
+    2,
+    0
    ],
    "days": [
     {
@@ -3067,7 +3459,6 @@
     0,
     0,
     0,
-    0,
     26,
     0,
     0,
@@ -3077,10 +3468,10 @@
     0,
     0,
     9,
-    5
+    5,
+    0
    ],
    "week_days": [
-    0,
     0,
     0,
     0,
@@ -3131,7 +3522,8 @@
     0,
     0,
     2,
-    2
+    2,
+    0
    ],
    "days": [
     {
@@ -3195,7 +3587,7 @@
     "-0500": 26
    },
    "active": false,
-   "dormant": false,
+   "dormant": true,
    "archived": false,
    "stale": false,
    "stale_since": null,
@@ -3219,11 +3611,10 @@
    "stale_branch_count": 0,
    "months": {
     "2025-10": 1,
-    "2025-11": 3,
-    "2026-12": 1
+    "2025-11": 3
    },
    "first_ns": "2025-10-29",
-   "last_ns": "2026-12-06",
+   "last_ns": "2025-11-08",
    "main_language": "Rust"
   },
   {
@@ -3335,7 +3726,6 @@
     0,
     0,
     0,
-    0,
     29,
     0,
     0,
@@ -3345,7 +3735,8 @@
     0,
     0,
     12,
-    5
+    5,
+    0
    ],
    "week_days": [
     0,
@@ -3389,7 +3780,6 @@
     0,
     0,
     0,
-    0,
     1,
     0,
     0,
@@ -3399,7 +3789,8 @@
     0,
     0,
     1,
-    2
+    2,
+    0
    ],
    "days": [
     {
@@ -3588,7 +3979,6 @@
     0,
     0,
     0,
-    0,
     17,
     0,
     0,
@@ -3608,10 +3998,10 @@
     0,
     0,
     7,
-    5
+    5,
+    0
    ],
    "week_days": [
-    0,
     0,
     0,
     0,
@@ -3662,7 +4052,8 @@
     0,
     0,
     2,
-    2
+    2,
+    0
    ],
    "days": [
     {
@@ -3867,7 +4258,6 @@
     0,
     0,
     0,
-    0,
     23,
     0,
     0,
@@ -3877,7 +4267,8 @@
     0,
     0,
     9,
-    5
+    5,
+    0
    ],
    "week_days": [
     0,
@@ -3921,7 +4312,6 @@
     0,
     0,
     0,
-    0,
     1,
     0,
     0,
@@ -3931,7 +4321,8 @@
     0,
     0,
     1,
-    2
+    2,
+    0
    ],
    "days": [
     {
@@ -4131,7 +4522,6 @@
     0,
     0,
     0,
-    0,
     1,
     13,
     0,
@@ -4142,7 +4532,8 @@
     0,
     0,
     6,
-    10
+    10,
+    0
    ],
    "week_days": [
     0,
@@ -4185,7 +4576,6 @@
     0,
     0,
     0,
-    0,
     1,
     1,
     0,
@@ -4196,7 +4586,8 @@
     0,
     0,
     1,
-    2
+    2,
+    0
    ],
    "days": [
     {
@@ -4388,7 +4779,6 @@
     0,
     0,
     0,
-    0,
     8,
     0,
     0,
@@ -4398,7 +4788,8 @@
     0,
     0,
     2,
-    7
+    7,
+    0
    ],
    "week_days": [
     0,
@@ -4442,7 +4833,6 @@
     0,
     0,
     0,
-    0,
     1,
     0,
     0,
@@ -4452,7 +4842,8 @@
     0,
     0,
     1,
-    2
+    2,
+    0
    ],
    "days": [
     {
@@ -4637,7 +5028,6 @@
     0,
     0,
     0,
-    0,
     3,
     9,
     0,
@@ -4648,7 +5038,8 @@
     0,
     0,
     6,
-    1
+    1,
+    0
    ],
    "week_days": [
     0,
@@ -4691,7 +5082,6 @@
     0,
     0,
     0,
-    0,
     1,
     1,
     0,
@@ -4702,7 +5092,8 @@
     0,
     0,
     1,
-    1
+    1,
+    0
    ],
    "days": [
     {
@@ -4856,7 +5247,6 @@
     0,
     0,
     0,
-    0,
     4,
     0,
     0,
@@ -4904,10 +5294,10 @@
     0,
     0,
     1,
-    9
+    9,
+    0
    ],
    "week_days": [
-    0,
     0,
     0,
     0,
@@ -4958,7 +5348,8 @@
     0,
     0,
     1,
-    2
+    2,
+    0
    ],
    "days": [
     {
@@ -5146,7 +5537,6 @@
     0,
     0,
     0,
-    0,
     5,
     0,
     0,
@@ -5156,10 +5546,10 @@
     0,
     0,
     5,
-    8
+    8,
+    0
    ],
    "week_days": [
-    0,
     0,
     0,
     0,
@@ -5210,7 +5600,8 @@
     0,
     0,
     2,
-    2
+    2,
+    0
    ],
    "days": [
     {
@@ -5398,7 +5789,6 @@
     0,
     0,
     0,
-    0,
     7,
     0,
     0,
@@ -5408,7 +5798,8 @@
     0,
     0,
     1,
-    7
+    7,
+    0
    ],
    "week_days": [
     0,
@@ -5452,7 +5843,6 @@
     0,
     0,
     0,
-    0,
     1,
     0,
     0,
@@ -5462,7 +5852,8 @@
     0,
     0,
     1,
-    2
+    2,
+    0
    ],
    "days": [
     {
@@ -5647,9 +6038,9 @@
     0,
     0,
     0,
-    0,
     2,
     12,
+    0,
     0,
     0,
     0,
@@ -5701,9 +6092,9 @@
     0,
     0,
     0,
+    1,
+    1,
     0,
-    1,
-    1,
     0,
     0,
     0,
@@ -5830,7 +6221,6 @@
     0,
     0,
     0,
-    0,
     6,
     0,
     0,
@@ -5878,10 +6268,10 @@
     0,
     0,
     0,
+    0,
     0
    ],
    "week_days": [
-    0,
     0,
     0,
     0,
@@ -5924,6 +6314,7 @@
     0,
     1,
     1,
+    0,
     0,
     0,
     0,
@@ -6078,7 +6469,6 @@
     0,
     0,
     0,
-    0,
     2,
     0,
     0,
@@ -6107,10 +6497,10 @@
     0,
     0,
     4,
-    5
+    5,
+    0
    ],
    "week_days": [
-    0,
     0,
     0,
     0,
@@ -6161,7 +6551,8 @@
     0,
     0,
     2,
-    2
+    2,
+    0
    ],
    "days": [
     {
@@ -6292,7 +6683,6 @@
     0,
     0,
     0,
-    0,
     8,
     0,
     0,
@@ -6340,10 +6730,10 @@
     0,
     0,
     0,
+    0,
     0
    ],
    "week_days": [
-    0,
     0,
     0,
     0,
@@ -6386,6 +6776,7 @@
     0,
     0,
     1,
+    0,
     0,
     0,
     0,
@@ -7585,16 +7976,16 @@
    "first": null
   }
  ],
- "commits": 3099,
- "merges": 660,
+ "commits": 3428,
+ "merges": 839,
  "coauthored_total": {
-  "count": 1262,
-  "share": 0.407,
-  "agent": 583,
-  "agent_share": 0.188,
+  "count": 1524,
+  "share": 0.445,
+  "agent": 845,
+  "agent_share": 0.246,
   "names": {
-   "Claude Haiku 5.5": 368,
-   "Claude Opus 5.5": 79,
+   "Claude Haiku 5.5": 446,
+   "Claude Opus 5.5": 263,
    "Claude Sonnet 5.5": 72,
    "Claude Sonnet 5": 45,
    "Claude Fable 5": 10,
@@ -7605,21 +7996,21 @@
   }
  },
  "agent_authored": {
-  "total": 324,
+  "total": 335,
   "names": {
-   "Claude": 177,
+   "Claude": 188,
    "google-labs-jules[bot]": 147
   },
   "automation": {
    "dependabot[bot]": 9,
-   "github-actions[bot]": 3
+   "github-actions[bot]": 4
   }
  },
- "all_hands": 3435,
+ "all_hands": 3776,
  "first_commit": "2025-09-25",
- "days_surveyed": 444,
+ "days_surveyed": 451,
  "hours": [
-  7,
+  8,
   3,
   0,
   1,
@@ -7636,27 +8027,27 @@
   25,
   13,
   16,
-  14,
-  18,
-  13,
+  15,
   18,
   12,
+  20,
+  12,
   10,
-  12
+  13
  ],
  "weekdays": [
   33,
   24,
-  43,
+  44,
   29,
+  40,
   39,
-  38,
-  46
+  47
  ],
  "hours_basis": "author-local commit-days",
  "tz_offsets": {
-  "-0400": 1668,
-  "-0500": 1431
+  "-0500": 1760,
+  "-0400": 1668
  },
  "variation": {
   "hour": 20,
@@ -7664,23 +8055,12 @@
   "prior_hour": 14,
   "annual_change": 6,
   "basis_days": [
-   171,
-   81
+   172,
+   84
   ],
   "min_basis_days": 60
  },
  "weeks": [
-  {
-   "start": "2025-12-15",
-   "n": 7,
-   "days": 2,
-   "sweep": 0,
-   "repos": {
-    "Rust-sitemap": 1,
-    "BenjaminSRussell": 1,
-    "Data_science_dev": 5
-   }
-  },
   {
    "start": "2025-12-22",
    "n": 4,
@@ -8098,9 +8478,9 @@
   },
   {
    "start": "2026-11-30",
-   "n": 286,
+   "n": 374,
    "days": 5,
-   "sweep": 183,
+   "sweep": 362,
    "repos": {
     "Scrapy": 82,
     "Data-visualizer": 9,
@@ -8117,7 +8497,7 @@
     "rust_llm_logger": 1,
     "BenjaminSRussell": 1,
     "Data_science_dev": 102,
-    "game_engine": 3,
+    "game_engine": 91,
     "cozy-game": 4,
     "2d-swift-widgets": 1,
     "excel-and-vba": 4
@@ -8125,9 +8505,9 @@
   },
   {
    "start": "2026-12-07",
-   "n": 483,
+   "n": 724,
    "days": 6,
-   "sweep": 272,
+   "sweep": 483,
    "repos": {
     "Scrapy": 77,
     "Data-visualizer": 9,
@@ -8144,11 +8524,18 @@
     "rust_llm_logger": 7,
     "BenjaminSRussell": 6,
     "Data_science_dev": 213,
-    "game_engine": 65,
+    "game_engine": 306,
     "cozy-game": 6,
     "2d-swift-widgets": 9,
     "excel-and-vba": 5
    }
+  },
+  {
+   "start": "2026-12-14",
+   "n": 0,
+   "days": 0,
+   "sweep": 0,
+   "repos": {}
   }
  ],
  "tide": {
@@ -8271,7 +8658,7 @@
   },
   {
    "date": "2026-12-04",
-   "repos": 17,
+   "repos": 18,
    "names": [
     "2d-swift-widgets",
     "Ai_code_detector",
@@ -8286,6 +8673,7 @@
     "Wheel",
     "cozy-game",
     "excel-and-vba",
+    "game_engine",
     "go_go_go",
     "ideal-url-organizer",
     "mlx_Qwen_data_entry",
@@ -8294,14 +8682,26 @@
   },
   {
    "date": "2026-12-05",
-   "repos": 6,
+   "repos": 7,
    "names": [
     "BenjaminSRussell",
     "Data_science_dev",
     "Scrapy",
     "cozy-game",
+    "game_engine",
     "ideal-url-organizer",
     "mlx_Qwen_data_entry"
+   ]
+  },
+  {
+   "date": "2026-12-06",
+   "repos": 5,
+   "names": [
+    "Data_science_dev",
+    "FashionDB",
+    "Scrapy",
+    "game_engine",
+    "ideal-url-organizer"
    ]
   },
   {
@@ -8362,16 +8762,17 @@
   "2026-11-30",
   "2026-12-04",
   "2026-12-05",
+  "2026-12-06",
   "2026-12-12",
   "2026-12-13"
  ],
  "sweep_threshold": 5,
  "calendar_check": {
-  "clone": 2752,
-  "calendar": 2293,
-  "disagreement": 0.2,
-  "from": "2025-12-15",
-  "to": "2026-12-13",
+  "clone": 3074,
+  "calendar": 2619,
+  "disagreement": 0.174,
+  "from": "2025-12-22",
+  "to": "2026-12-20",
   "basis": "commits by the account on the default branch of the surveyed public repositories, 52 weeks: clones vs GitHub contributionsCollection"
  }
 }
